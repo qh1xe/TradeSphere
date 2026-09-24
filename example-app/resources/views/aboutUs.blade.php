@@ -40,12 +40,9 @@
 
     <div class="textContainerShort">
     <p> 
-    Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. </br>
-    In id cursus mi pretium tellus duis convallis. 
-    Tempus leo eu aenean sed diam urna tempor. 
-    Pulvinar vivamus fringilla lacus nec metus bibendum egestas. 
-    Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. 
-    Ad litora torquent per conubia nostra inceptos himenaeos. 
+    Trading has gotten very popular over the years. People see all the succes stories and think they can achieve the same in a short amount of time.</br>
+    Although it isnt as glamorous as they think it is. It is way harder to learn and it takes a lot of time and research. We as TradeSphere are here to help you find trustworthy
+    recourses and guides so you can take the easy way intro trading. We are prepared to help you allong the way and give you the best learning advice.
     </p>
     </div>
 
@@ -53,23 +50,57 @@
 
 </div>
 
-<div class="StoryAboutUs"> 
-
-    <h2>
-    "Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. 
-    In id cursus mi pretium tellus duis convallis. </br>
-    Tempus leo eu aenean sed diam urna tempor.
-    Pulvinar vivamus fringilla lacus nec metus bibendum egestas. 
-    Iaculis massa nisl malesuada lacinia integer nunc posuere." 
-    </h2>
-
-</div>
-
-<img src="{{ asset('pictures/AboutUS2.jpg') }}" alt="About Us2">
+<section class="StoryAboutUs">
+    <img src="{{ asset('pictures/AboutUS2.png') }}" alt="About Us2">
+    <div class="StoryAboutUs-box">
+        <h2>
+        "We at TradeSphere have been trading for some time now, and we have noticed that there are a lot of untrustworthy sources that actually make learning to trade harder than it should be.
+        Thats why we have made sure we share and make usefull courses and sources so its easier for you to learn. </br> It wont cut the learning time in half, but it will make sure you
+        dont spend more time than necessary to learn the ins and outs of trading."
+        </h2>
+    </div>
+</section>
 
 
 
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"></div>
+      <p>Helping new traders find their way, one lesson at a time.</p>
+    </div>
 
+    <div class="footer-links">
+      <h4>Explore</h4>
+      <a href="#">Home</a>
+      <a href="#">Community</a>
+      <a href="#">Learn to Trade</a>
+      <a href="#">About us</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>Support</h4>
+      <a href="#">Help centre</a>
+      <a href="#">Contact us</a>
+      <a href="#">FAQ</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>Follow</h4>
+      <a href="#">Twitter / X</a>
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 TradeSphere. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>

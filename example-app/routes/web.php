@@ -20,3 +20,13 @@ Route::get('/', function () {
 Route::get('/about-us', function () {
     return view('aboutUs'); // resources/views/aboutUs.blade.php
 });
+
+Route::get('/community', function () {
+    return view('community'); // resources/views/aboutUs.blade.php
+});
+
+Route::get('/learn-to-trade', function () {
+    return view('learnToTrade'); // resources/views/aboutUs.blade.php
+});
+
+
