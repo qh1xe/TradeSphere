@@ -1,0 +1,42 @@
+:root {
+    color-scheme: light;
+    font-family: Arial, sans-serif;
+    background: #e2e2e2;
+    color: #283124;
+}
+
+* { box-sizing: border-box; }
+.auth-page { margin: 0; min-width: 280px; min-height: 100vh; display: flex; flex-direction: column; }
+.auth-page main { flex: 1; min-height: 80vh; padding: 90px 24px 140px; }
+.auth-page .site-footer { margin-top: 0; }
+.auth-card { width: 100%; max-width: 880px; margin: 0 auto; padding: 36px 20px 24px; border-radius: 10px; background: #c4c4c4; }
+h1, label, button, .auth-switch, .auth-note { font-family: 'Bebas Neue', 'Arial Narrow', sans-serif; }
+h1 { margin: 0 0 36px; color: #53613c; font-size: 30px; font-weight: 400; }
+.auth-field { margin-bottom: 42px; }
+label { display: block; margin-bottom: 9px; color: #45532e; font-size: 17px; }
+input { display: block; width: 100%; height: 42px; padding: 8px 12px; border: 1px solid #899276; border-radius: 5px; background: #cececa; color: #20271d; font: 16px Arial, sans-serif; }
+input:hover { border-color: #536447; }
+:focus-visible { outline: 3px solid #456a30; outline-offset: 4px; }
+.navbar a:focus-visible { outline-color: #b3d995; }
+.auth-password { margin-bottom: 14px; }
+.auth-field-error { margin: 8px 6px 0; color: #a3342b; font-size: 14px; line-height: 1.5; }
+.auth-field input[aria-invalid="true"] { border: 2px solid #a3342b; }
+.auth-switch { margin: 0 6px 12px; font-size: 14px; color: #252b20; }
+.auth-switch a { color: inherit; text-underline-offset: 3px; }
+button { display: block; width: 100%; min-height: 46px; padding: 10px 16px; border: 0; border-radius: 16px; background: #536747; color: #fff; font-size: 18px; cursor: pointer; }
+button:hover { background: #405437; }
+button:disabled { opacity: .65; cursor: not-allowed; }
+.auth-switch-bottom { margin: 14px 0 0; text-align: center; }
+.auth-note { margin: 10px 0 0; text-align: center; font-size: 12px; color: #45532e; }
+.auth-status { padding: 12px; border-left: 3px solid #536747; background: #e2e6dc; font-size: 14px; line-height: 1.5; }
+@media (max-width: 900px) {
+    .auth-page .navbar { padding: 24px 16px; flex-direction: column; gap: 24px; }
+    .auth-page .navbar-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .auth-page .navbar-links li a { line-height: 1.4; }
+}
+@media (max-width: 650px) {
+    .auth-page main { padding: 36px 16px 60px; }
+    .auth-card { padding: 24px 18px 16px; }
+    h1 { margin-bottom: 28px; }
+    .auth-field { margin-bottom: 24px; }
+}

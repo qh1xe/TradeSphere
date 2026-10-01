@@ -1,0 +1,202 @@
+.community-layout { background: #e2e2e2; min-height: 680px; }
+.community-page .sidenav { width: 230px; padding: 24px 30px 16px; }
+.community-page .community-menu a,
+.community-page .community-menu button { min-height: 42px; gap: 20px; font-size: 18px; }
+.community-page .community-menu svg { width: 30px; height: 30px; }
+.community-page .sidebar-section { margin-top: 26px; padding-top: 14px; }
+.community-page .sidebar-section h2 { font-size: 16px; line-height: 1.4; }
+.community-page .sidebar-placeholders { gap: 12px; }
+.community-page .avatar-placeholder { width: 35px; height: 35px; }
+.community-page .person-placeholder { gap: 18px; }
+.community-page .name-placeholder,
+.community-page .community-placeholder { height: 34px; }
+.community-page .sidebar-communities { padding-bottom: 24px; }
+.community-feed { box-sizing: border-box; flex: 1; min-width: 0; padding: 56px clamp(24px, 7.3vw, 104px) 76px; font-family: Arial, sans-serif; color: #111; }
+.community-search-label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.community-search { display: block; box-sizing: border-box; width: 100%; max-width: 700px; height: 54px; padding: 14px 24px; border: 0; border-radius: 18px; background: #fff; font: inherit; font-size: 18px; text-align: center; }
+.community-search::placeholder { color: #757575; opacity: 1; }
+.community-search:focus-visible,
+.community-post-actions button:focus-visible { outline: 3px solid #536746; outline-offset: 4px; }
+.community-post { box-sizing: border-box; max-width: 700px; margin-top: 56px; padding: 18px 44px 12px; border-radius: 36px; background: #c4c4c4; box-shadow: 0 8px 40px #00000018; }
+.community-post[hidden] { display: none; }
+.community-post-header { display: flex; align-items: center; gap: 18px; }
+.post-avatar { flex-shrink: 0; width: 42px; height: 42px; background: #ccd5dc; border-radius: 50%; }
+.post-author { width: 114px; height: 34px; border-radius: 24px; background: #808080; }
+.community-post h1 { margin: 0; padding-left: 12px; border-left: 2px solid #111; font-size: 21px; font-weight: 400; }
+.community-post > p { margin: 10px 0 18px; font-size: 15px; line-height: 1.45; }
+.post-media-placeholder { aspect-ratio: 600 / 255; background: white; }
+.community-post-actions { display: flex; gap: 14px; margin-top: 12px; }
+.community-post-actions button { display: inline-flex; align-items: center; justify-content: center; width: 68px; height: 36px; padding: 6px; border: 0; border-radius: 24px; color: #080808; background: #ccd5dc; cursor: pointer; }
+.community-post-actions button:disabled { opacity: 1; cursor: default; }
+.community-post-actions button[aria-pressed="true"] { color: #fff; background: #536746; }
+.community-post-actions svg { width: 24px; height: 24px; }
+.community-post-actions button:first-child svg { fill: currentColor; }
+.community-empty { margin-top: 40px; }
+.demo-user-label { padding: 4px 8px; border-radius: 12px; background: #e7ecdf; color: #4c5848; font: 12px Arial, sans-serif; }
+#community-signin-dialog { box-sizing: border-box; width: min(440px, 92vw); padding: 30px; border: 1px solid #d6dccf; border-radius: 20px; background: #fafbf8; color: #364034; font-family: Arial, sans-serif; }
+#community-signin-dialog::backdrop { background: #18201699; }
+#community-signin-title { margin-top: 0; }
+#community-signin-description { line-height: 1.6; }
+.signin-dialog-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.signin-dialog-actions a, .signin-dialog-actions button { padding: 12px 18px; border: 0; border-radius: 9px; background: #394932; color: white; font: inherit; text-decoration: none; cursor: pointer; }
+.signin-dialog-actions button { background: #e7ecdf; color: #364034; }
+.community-menu [aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.community-menu button:not(:disabled) { cursor: pointer; }
+#community-topics button, .community-person button { border: 0; border-radius: 16px; padding: 8px 12px; background: #e2e6dc; color: #22301f; cursor: pointer; font: inherit; overflow-wrap: anywhere; }
+#community-topics { display: grid; gap: 10px; }
+#community-topics [aria-pressed="true"] { background: #394932; color: white; }
+.community-person { display: grid; gap: 6px; margin-bottom: 16px; }
+.community-person button:first-child { background: transparent; text-align: left; }
+#community-people { max-height: 320px; overflow-y: auto; }
+.community-post .post-avatar { display: inline-flex; align-items: center; justify-content: center; }
+.community-post time { display: block; margin-top: 12px; font-size: 12px; }
+.community-post p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.community-post-header strong { overflow-wrap: anywhere; min-width: 0; }
+.community-post-actions { flex-wrap: wrap; }
+.community-post-actions button { width: auto; min-width: 68px; padding: 6px 12px; }
+.post-comments { margin-top: 20px; border-top: 1px solid #8c9488; padding-top: 20px; }
+.post-comments label, #post-form label { display: block; margin: 12px 0 6px; }
+.post-comments textarea, #post-form textarea, #post-form select { display: block; box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #717e68; border-radius: 8px; font: inherit; }
+.post-comments button, #post-form button { margin: 12px 8px 0 0; border: 0; border-radius: 8px; padding: 10px 16px; background: #394932; color: white; cursor: pointer; }
+#post-dialog { box-sizing: border-box; width: min(540px, 92vw); max-height: 90vh; overflow: auto; border: 0; border-radius: 20px; padding: 28px; font-family: Arial, sans-serif; }
+#post-dialog::backdrop { background: #0008; }
+#edit-post-dialog { box-sizing: border-box; width: min(540px, 92vw); max-height: 90vh; overflow: auto; border: 0; border-radius: 20px; padding: 28px; font-family: Arial, sans-serif; }
+#edit-post-dialog::backdrop { background: #0008; }
+#edit-post-form label { display: block; margin: 12px 0 6px; }
+#edit-post-body { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #717e68; border-radius: 8px; font: inherit; resize: vertical; }
+#edit-post-form button { margin: 12px 8px 0 0; border: 0; border-radius: 8px; padding: 10px 16px; background: #394932; color: white; cursor: pointer; }
+#edit-post-form button:disabled { opacity: .6; cursor: wait; }
+.post-options { position: relative; margin-left: auto; flex-shrink: 0; }
+.post-options summary { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; color: #364034; cursor: pointer; list-style: none; font-size: 28px; font-weight: 700; }
+.post-options summary::-webkit-details-marker { display: none; }
+.post-options summary:hover, .post-options[open] summary { background: #e2e6dc; }
+.post-options summary:focus-visible { outline: 3px solid #536746; outline-offset: 3px; }
+.post-options-dropdown { position: absolute; top: 44px; right: 0; z-index: 5; width: 160px; padding: 6px; border: 1px solid #d6dccf; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px #0002; }
+.post-options-dropdown button { display: block; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: transparent; color: #364034; text-align: left; font: inherit; cursor: pointer; }
+.post-options-dropdown button:last-child { color: #a3342b; }
+.post-options-dropdown button:hover { background: #f2f4ee; }
+#delete-post-dialog { box-sizing: border-box; width: min(440px, 92vw); max-height: 90vh; overflow: auto; padding: 30px; border: 1px solid #d6dccf; border-radius: 20px; background: #fafbf8; color: #364034; box-shadow: 0 20px 70px #0003; font-family: Arial, sans-serif; }
+#delete-post-dialog::backdrop { background: #18201699; }
+#delete-post-title { margin: 0 0 14px; font-size: 25px; }
+#delete-post-description { margin: 0; color: #596353; line-height: 1.6; }
+#delete-post-error { color: #a3342b; }
+.delete-dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.delete-dialog-actions button { padding: 12px 18px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; }
+#cancel-delete-post { background: #e7ecdf; color: #364034; }
+#confirm-delete-post { background: #a3342b; color: #fff; }
+.delete-dialog-actions button:disabled { opacity: .6; cursor: wait; }
+.community-post-photo { display: block; width: 100%; max-height: 520px; object-fit: contain; border-radius: 10px; background: #edf0e9; }
+#post-photo {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #bcc4b3;
+  border-radius: 12px;
+  background: #f2f4ee;
+  color: #4c5848;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+#post-photo::file-selector-button {
+  margin-right: 12px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #394932;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#post-photo:not(:disabled):hover::file-selector-button { background: #536746; }
+#post-photo:focus-visible { outline: 3px solid #536746; outline-offset: 3px; }
+#post-photo:disabled { opacity: .6; cursor: wait; }
+#post-photo:disabled::file-selector-button { cursor: wait; }
+#post-photo-image { display: block; max-width: 100%; max-height: 240px; margin-top: 12px; border-radius: 8px; }
+#post-photo-help { font-size: 13px; color: #4c5848; }
+#post-form button:disabled { opacity: .6; cursor: wait; }
+.community-page button:focus-visible { outline: 3px solid #536746; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .community-page .navbar { flex-wrap: wrap; gap: 24px; padding: 24px; }
+  .community-page .navbar-links { flex-wrap: wrap; justify-content: center; gap: 16px 20px; }
+  .community-feed { padding: 36px 24px; }
+  .community-post { padding: 20px; margin-top: 32px; border-radius: 24px; }
+}
+@media (max-width: 600px) {
+  .community-layout { flex-direction: column; }
+  .community-page .sidenav { width: 100%; padding: 16px 20px; }
+  .community-menu { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .community-page .community-menu a,
+  .community-page .community-menu button { width: auto; gap: 8px; font-size: 14px; }
+  .community-page .community-menu svg { width: 22px; height: 22px; }
+  .community-page .sidebar-section { display: block; }
+  .community-feed { padding: 28px 16px 40px; }
+  .community-post-header { gap: 10px; }
+  .post-author { width: 72px; }
+  .community-post h1 { font-size: 18px; }
+}
+/* Polished community layout; isolated from the other pages. */
+.community-page{background:#f5f7f4;color:#283a2e;font-family:'Segoe UI',Arial,sans-serif}
+.community-page *{box-sizing:border-box}.community-page [hidden]{display:none!important}
+.community-page .navbar{background:#5d655e;border-bottom:1px solid #5d655e;padding:20px 4%;justify-content:space-between;gap:30px}
+.community-page .navbar-logo{height:38px}.community-page .navbar-links{margin:0;align-items:center;gap:26px}
+.community-page .navbar-links li a{font:500 14px/1.5 'Segoe UI',Arial,sans-serif;text-transform:none;color:#f1f4ee}
+.community-page .navbar-links li a.active{color:#fff;text-decoration:none;font-weight:700}
+.community-intro{max-width:1380px;margin:auto;padding:42px 24px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.community-eyebrow{font-size:10px;font-weight:700;letter-spacing:1.6px;color:#6d7c6e}
+.community-intro h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1.2px;line-height:1.2;margin:10px 0;font-weight:650}
+.community-intro p{margin:0;color:#6c776f;font-size:14px;line-height:1.6}
+.primary-post-button{border:0;border-radius:9px;padding:14px 22px;background:#31523c;color:white;font:600 14px 'Segoe UI',sans-serif;cursor:pointer;white-space:nowrap}
+.community-layout{display:grid;grid-template-columns:200px minmax(0,1fr) 280px;gap:28px;width:100%;max-width:1380px;margin:auto;padding:0 24px 64px;background:transparent;align-items:start}
+.community-page .sidenav{width:auto;background:transparent;padding:4px 0;color:#5f6d62;font-family:inherit}
+.community-page .community-menu{display:grid;gap:6px}
+.community-page .community-menu a,.community-page .community-menu button{padding:12px 14px;gap:13px;border-radius:9px;font-size:14px;min-height:44px}
+.community-page .community-menu svg{width:19px;height:19px}
+.community-menu [aria-current="page"]{background:#e4ecdf;color:#31523c;text-decoration:none}
+.community-menu button:hover,.community-menu a:hover{background:#eaf0e7}
+.community-page .sidebar-section{border-top:1px solid #dfe5db;margin-top:24px;padding-top:22px}
+.community-page .sidebar-section h2{font-size:11px;text-transform:uppercase;letter-spacing:1px;text-align:left;font-weight:700;margin-bottom:18px}
+.community-person{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;margin-bottom:14px;font-size:12px}
+.community-person button{padding:7px 8px;border-radius:6px}.community-person button:first-child{padding-left:0;font-weight:600}
+#community-topics{display:flex;flex-wrap:wrap;gap:8px}#community-topics button{font-size:12px;padding:7px 11px;border-radius:6px}
+.community-feed{padding:0;color:#28372e;font-family:inherit}
+.community-search{max-width:none;height:46px;border:1px solid #dfe5dc;border-radius:9px;font-size:13px;text-align:left;padding:12px 17px;background:white}
+.feed-heading{display:flex;justify-content:space-between;align-items:center;margin:27px 0 20px;gap:16px}
+#feed-title{margin:6px 0 0;font-size:23px;letter-spacing:-.6px;line-height:1.3}.feed-heading-mark{color:#879b7a;font-size:32px}
+.feed-composer{display:flex;width:100%;align-items:center;gap:13px;background:white;border:1px solid #dfe5dc;border-radius:12px;padding:18px;font:13px 'Segoe UI',sans-serif;text-align:left;color:#69766c;cursor:pointer}
+.composer-avatar{display:grid;place-items:center;width:38px;height:38px;flex-shrink:0;background:#e9eee3;border-radius:50%;font-size:22px;color:#526947}
+.composer-action{margin-left:auto;color:#31523c;font-size:11px;font-weight:700;white-space:nowrap}
+.feed-tabs{display:flex;gap:28px;border-bottom:1px solid #dce3d8;margin-top:12px}
+.feed-tabs button{border:0;border-bottom:2px solid transparent;padding:16px 2px 13px;color:#708074;background:transparent;font:600 13px 'Segoe UI',sans-serif;cursor:pointer}
+.feed-tabs [aria-current="page"]{color:#31523c;border-bottom-color:#31523c}
+#community-status:empty{display:none}#community-status,#community-login,#community-explore{font-size:12px;line-height:1.6;color:#61715f}
+#community-login{padding:11px 14px;background:#eaf0e5;border-radius:8px}#community-login a{color:#31523c;font-weight:600}
+.community-post{max-width:none;margin-top:16px;padding:22px;border-radius:12px;background:white;border:1px solid #e0e6dd;box-shadow:0 2px 5px #233c2403}
+.community-post-header{gap:11px;font-size:13px;flex-wrap:wrap}
+.community-post .post-avatar{width:37px;height:37px;background:#e7edde;color:#50693c;font-size:14px;font-weight:700}
+.community-post:nth-child(even) .post-avatar{background:#e4eceb;color:#426961}
+.demo-user-label{margin-left:auto;font-size:10px;padding:4px 7px;border:1px solid #e5e9e0;background:#f6f8f3;color:#6f7a66;border-radius:5px}
+.community-post time{color:#7a857b;font-size:11px;margin:9px 0 16px}
+.community-post>p{font-size:14px;line-height:1.8;margin:0 0 20px;color:#435248}
+.community-post-actions{border-top:1px solid #edf0e9;padding-top:12px;gap:12px}
+.community-post-actions button{min-width:44px;height:32px;background:#f3f6ef;color:#61715b;border-radius:6px;font:12px 'Segoe UI',sans-serif}
+.community-post-actions button:last-child{margin-left:auto;background:transparent}.community-post-actions button:hover{background:#e7eedf}
+.community-post-actions button[aria-pressed="true"]{background:#31523c;color:white}
+.community-post-photo{margin-bottom:16px}.post-comments{border-top-color:#e1e7dc;font-size:13px}
+.community-discover{display:grid;gap:20px}.discovery-card{padding:23px 20px 10px;background:white;border:1px solid #dfe5dc;border-radius:12px}
+.discovery-card h2,.community-note h2{font-size:20px;line-height:1.35;letter-spacing:-.5px;margin:10px 0}
+.discovery-card p,.community-note p{font-size:12px;color:#64735f;line-height:1.7;margin-bottom:18px}
+.discovery-card button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid #edf0e9;background:transparent;padding:17px 0;text-align:left;color:#344c35;font:inherit;cursor:pointer}
+.discovery-card button:hover,.discovery-card button[aria-pressed="true"]{background:#f0f5eb}.discovery-card button>span:last-child{margin-left:auto}
+.topic-icon{display:grid;place-items:center;width:33px;height:33px;border-radius:8px;background:#eef2e8;font-size:19px;flex-shrink:0}
+.discovery-card strong{display:block;font-size:12px}.discovery-card small{display:block;color:#65715f;margin-top:5px;font-size:10px;line-height:1.4}
+.community-note{padding:24px;border-radius:12px;background:#e6eddd}.community-note a{display:inline-block;color:#345037;font-size:12px;font-weight:700;text-decoration:none;border-bottom:1px solid #99ad8e;padding-bottom:5px}
+.community-guidance{padding:0 12px;margin:0;color:#687461;font-size:11px;line-height:1.8}
+.community-page .site-footer{background:#e8ede4;padding-top:35px}
+@media(max-width:1150px){.community-layout{grid-template-columns:175px minmax(0,1fr);gap:24px}.community-discover{display:none}.community-page .navbar-links{gap:18px}}
+@media(max-width:700px){.community-page .navbar{padding:16px 20px;justify-content:center;gap:16px;flex-wrap:wrap}.community-page .navbar-links{flex-wrap:wrap;gap:12px 18px;justify-content:center}.community-page .navbar-links li a{font-size:12px}.community-intro{padding:28px 18px 22px;align-items:flex-start;flex-direction:column;gap:18px}.community-layout{grid-template-columns:minmax(0,1fr);padding:0 16px 36px;gap:20px}.community-page .sidenav{padding:0;width:auto}.community-page .community-menu{display:flex;gap:5px;flex-wrap:wrap}.community-page .community-menu a,.community-page .community-menu button{width:auto;padding:10px;font-size:12px;gap:7px}.community-page .community-menu svg{width:16px;height:16px}.community-page .sidebar-section{display:none}.community-feed{padding:0}.community-post{padding:18px;margin-top:14px;border-radius:12px}.composer-action{display:none}.feed-composer{padding:14px}.feed-heading{margin-top:22px}}
+.community-intro{width:100%}
+@media(max-width:700px){.community-page .sidebar-communities{display:block;margin-top:14px;padding:12px 0 0}.community-page .sidebar-communities h2{display:none}}

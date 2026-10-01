@@ -1,0 +1,47 @@
+/* Shared navigation and footer across every TradeSphere page. */
+:root body .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    gap: 30px;
+    padding: 20px 4%;
+    background: #5d655e;
+    border-bottom: 1px solid #5d655e;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    box-sizing: border-box;
+}
+:root body .navbar-logo { height: 38px; width: auto; }
+:root body .navbar-links { display: flex; margin: 0; padding: 0; align-items: center; gap: 26px; list-style: none; }
+:root body .navbar-links li a {
+    font: 500 14px/1.5 'Segoe UI', Arial, sans-serif;
+    text-transform: none;
+    text-decoration: none;
+    color: #f1f4ee;
+    margin-top: 0;
+}
+:root body .navbar-links li a.active { color: #fff; text-decoration: none; font-weight: 700; }
+:root body .navbar-links li a:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+:root body .site-footer {
+    background: #5d655e;
+    color: #f1f4ee;
+    padding: 35px 24px 20px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+:root body .footer-brand p, :root body .footer-links a, :root body .footer-bottom, :root body .footer-legal a { color: #f1f4ee; }
+:root body .footer-links h4 { color: #fff; }
+:root body .footer-top { border-bottom-color: #ffffff30; }
+:root body .site-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+:root body .navbar a:focus-visible, :root body .site-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; border-radius: 2px; }
+@media (max-width: 1150px) {
+    :root body .navbar-links { gap: 18px; }
+}
+@media (max-width: 900px) {
+    :root body .navbar { flex-wrap: wrap; }
+    :root body .navbar-links { flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 700px) {
+    :root body .navbar { padding: 16px 20px; justify-content: center; gap: 16px; flex-direction: row; }
+    :root body .navbar-links { gap: 12px 18px; }
+    :root body .navbar-links li a { font-size: 12px; line-height: 1.5; }
+}
