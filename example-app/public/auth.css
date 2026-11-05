@@ -16,6 +16,7 @@ h1 { margin: 0 0 36px; color: #53613c; font-size: 30px; font-weight: 400; }
 label { display: block; margin-bottom: 9px; color: #45532e; font-size: 17px; }
 input { display: block; width: 100%; height: 42px; padding: 8px 12px; border: 1px solid #899276; border-radius: 5px; background: #cececa; color: #20271d; font: 16px Arial, sans-serif; }
 input:hover { border-color: #536447; }
+.auth-field select { display: block; width: 100%; height: 42px; padding: 8px 12px; border: 1px solid #899276; border-radius: 5px; background: #cececa; color: #20271d; font: 16px Arial, sans-serif; }
 :focus-visible { outline: 3px solid #456a30; outline-offset: 4px; }
 .navbar a:focus-visible { outline-color: #b3d995; }
 .auth-password { margin-bottom: 14px; }
@@ -27,6 +28,11 @@ button { display: block; width: 100%; min-height: 46px; padding: 10px 16px; bord
 button:hover { background: #405437; }
 button:disabled { opacity: .65; cursor: not-allowed; }
 .auth-switch-bottom { margin: 14px 0 0; text-align: center; }
+.auth-card .auth-google { display: flex; align-items: center; justify-content: center; gap: 12px; background: #fff; color: #283124; border: 1px solid #899276; font: 600 16px Arial, sans-serif; border-radius: 8px; }
+.auth-google-icon { flex: 0 0 20px; }
+.auth-card .auth-google:hover { background: #eef1e9; }
+.auth-divider { display: flex; align-items: center; gap: 14px; margin: 24px 0; color: #45532e; font-size: 14px; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: #899276; }
 .auth-note { margin: 10px 0 0; text-align: center; font-size: 12px; color: #45532e; }
 .auth-status { padding: 12px; border-left: 3px solid #536747; background: #e2e6dc; font-size: 14px; line-height: 1.5; }
 @media (max-width: 900px) {

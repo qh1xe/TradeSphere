@@ -1,0 +1,18 @@
+.faq-shell { max-width:1000px; margin:auto; padding:48px 24px 72px; }
+.faq-heading { padding:40px; margin-bottom:36px; border-radius:24px; background:#263f30; }
+.faq-page .faq-heading h1 { color:#fffdf7; margin:12px 0 20px; }
+.faq-heading p { color:#dbe5d8; margin:12px 0 0; }
+.faq-heading .faq-eyebrow { color:#b9cea9; font-size:11px; font-weight:700; letter-spacing:1.6px; }
+.faq-heading .faq-placeholder-note { font-size:13px; }
+.faq-questions h2 { margin:0 0 24px; }
+.faq-item { border:1px solid #e6e0d6; border-radius:14px; background:#fffdf9; margin-bottom:12px; overflow:hidden; }
+.faq-item summary { padding:22px 24px; cursor:pointer; font-size:17px; font-weight:600; line-height:1.5; }
+.faq-item summary:hover { background:#eef2e8; }
+.faq-item summary:focus-visible { outline:3px solid #6b8961; outline-offset:-4px; }
+.faq-item p { padding:0 24px 24px; margin:0; color:#647368; }
+.faq-contact { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px; padding:28px; margin-top:32px; background:#e6eddd; border-radius:18px; }
+.faq-contact h2 { margin:0 0 8px; }
+.faq-contact p { margin:0; color:#647368; }
+:root body.faq-page main .faq-contact a { padding:12px 20px; border-radius:9px; background:#31523c; color:#fff; text-decoration:none; font-weight:600; }
+body.faq-page main .faq-contact a:hover { background:#23422e; }
+@media(max-width:600px) { .faq-shell { padding:24px 16px 40px; } .faq-heading { padding:28px 24px; border-radius:18px; } .faq-item summary { padding:20px 18px; } .faq-item p { padding:0 18px 20px; } }

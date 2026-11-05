@@ -12,13 +12,14 @@
     @vite('resources/js/app.js')
     <link rel="stylesheet" href="{{ asset('site-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('site-chrome.css') }}">
+    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
 </head>
 <body>
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
     <div class="navbar-brand">
         <a href="{{ url('home') }}">
-            <img src="{{ asset('pictures/tradesphere-logo.svg') }}" alt="TradeSphere" class="navbar-logo">
+            <img src="{{ asset('pictures/tradesphere-logo-dark.svg') }}" alt="TradeSphere" class="navbar-logo">
         </a>
     </div>
  
@@ -33,20 +34,20 @@
 
  
 <main class="learning-shell">
-<h1>Build your knowledge. One lesson at a time.</h1>
-<p id="progress-label" aria-live="polite"></p><progress id="course-progress" max="12" value="0" aria-labelledby="progress-label"></progress>
-<p id="save-status">Progress is saved in this browser.</p>
-<div id="course-list"></div>
-<noscript>Enable JavaScript to view the lessons and knowledge checks.</noscript>
+<a href="{{ route('course.library') }}">&larr; All courses</a>
+<p class="learn-eyebrow">TradeSphere learning</p>
+<h1>{{ $course['title'] }}</h1>
+<p>{{ $course['description'] }}</p>
+<div class="course-toolbar">
+    <p id="course-status" role="status">Ready to start</p>
+    <button class="learning-action" id="start-course" type="button">Start course</button>
+</div>
+<p id="save-status">Progress is saved in this browser, on this device. The course requires an internet connection.</p>
+<div id="course-player" hidden data-course-url="{{ asset('courses/'.$courseId.'/index.html') }}" data-course-id="{{ $courseId }}" data-course-title="{{ $course['title'] }}" data-launch-data="{{ $course['launch_data'] }}"></div>
+<noscript>Enable JavaScript to start the course and save your progress.</noscript>
 <p>These lessons are educational and do not provide investment recommendations.</p>
 </main>
-<dialog id="lesson-dialog" aria-labelledby="lesson-title">
-<button id="close-lesson" type="button" aria-label="Close lesson">Close &times;</button>
-<h2 id="lesson-title"></h2><p id="lesson-content"></p>
-<form id="lesson-quiz"><fieldset><legend id="quiz-question"></legend><div id="quiz-options"></div></fieldset>
-<p id="quiz-feedback" role="status"></p><button class="learning-action" type="submit">Check answer</button></form>
-</dialog>
-<script src="{{ asset('learning.js') }}" defer></script>
+
 <footer class="site-footer">
   <div class="footer-top">
     <div class="footer-brand">
@@ -64,9 +65,8 @@
 
     <div class="footer-links">
       <h4>Support</h4>
-      <a href="#">Help centre</a>
-      <a href="#">Contact us</a>
-      <a href="#">FAQ</a>
+      <a href="{{ route('contact') }}">Contact us</a>
+      <a href="{{ route('faq') }}">FAQ</a>
     </div>
 
     <div class="footer-links">

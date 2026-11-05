@@ -12,13 +12,15 @@
     @vite('resources/js/app.js')
     <link rel="stylesheet" href="{{ asset('site-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('site-chrome.css') }}">
+    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('learn-intro-layout.css') }}">
 </head>
 <body class="learn-intro-page">
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
     <div class="navbar-brand">
         <a href="{{ url('home') }}">
-            <img src="{{ asset('pictures/tradesphere-logo.svg') }}" alt="TradeSphere" class="navbar-logo">
+            <img src="{{ asset('pictures/tradesphere-logo-dark.svg') }}" alt="TradeSphere" class="navbar-logo">
         </a>
     </div>
 
@@ -41,9 +43,12 @@
         <p class="learn-eyebrow">TradeSphere learning</p>
         <h1>Learn to trade</h1>
         <p class="learn-intro-lead">Build your knowledge. Find your own pace.</p>
-        <p>New to trading? Start with the foundations. Get familiar with financial markets, explore how charts work, and discover why managing risk belongs in every trading plan.</p>
-        <a class="learning-action" href="{{ route('courses') }}">Go to the learning platform <span aria-hidden="true">&rarr;</span></a>
+        <p>Start Trading Basics for Complete Beginners. Learn what trading is, how candlesticks work, and how to read your first price chart with examples from stocks and crypto.</p>
+        <a class="learning-action" href="{{ route('course.library') }}">Browse all courses &rarr;</a>
+        <a class="learning-action" data-beginner-course href="{{ route('courses') }}">Start the beginner course <span aria-hidden="true">&rarr;</span></a>
     </header>
+
+
 
     <section class="learn-approach" aria-labelledby="learn-purpose-title">
         <div>
@@ -73,8 +78,8 @@
             </article>
             <article class="learn-topic-card">
                 <span class="learn-topic-number" aria-hidden="true">03</span>
-                <h3>Risk and planning</h3>
-                <p>Learn about risk, trading plans, and the role of discipline before putting your knowledge into practice.</p>
+                <h3>Read your first chart</h3>
+                <p>Understand bullish and bearish movements, practise reading a chart, and check what you have learned.</p>
             </article>
         </div>
     </section>
@@ -86,7 +91,30 @@
         </div>
         <p>Work through short lessons, check your understanding with knowledge checks, and revisit topics whenever you need a refresher. You do not need any previous trading experience to get started.</p>
     </section>
+    <section class="learn-topics" aria-labelledby="available-courses-title">
+        <p class="learn-eyebrow">Your course library</p>
+        <h2 id="available-courses-title"><a class="course-library-heading-link" href="{{ route('course.library') }}">Available courses <span aria-hidden="true">&rarr;</span></a></h2>
+        <p class="course-library-hint" id="course-library-hint">Scroll sideways to explore all courses &rarr;</p>
+        <div class="learn-topic-grid course-library-track" tabindex="0" role="region" aria-labelledby="available-courses-title" aria-describedby="course-library-hint">
+            @foreach(config('courses') as $courseId => $course)
+            <article class="learn-topic-card">
+                <h3>{{ $course['title'] }}</h3>
+                <p>{{ $course['description'] }}</p>
+                <a class="learning-action" href="{{ route('course.show', ['courseId' => $courseId]) }}">Open course &rarr;</a>
+            </article>
+            @endforeach
+            @for($upcoming = 1; $upcoming <= 3; $upcoming++)
+            <article class="learn-topic-card course-upcoming">
+                <span class="course-coming-status">In the works</span>
+                <h3>More to learn, coming soon</h3>
+                <p>We are putting together another course to help you take your trading knowledge further. Stay tuned.</p>
+                <span class="course-coming-footer">Coming soon</span>
+            </article>
+            @endfor
+        </div>
+    </section>
 </main>
+<script src="{{ asset('course-intro.js') }}" defer></script>
 
 <!-- Footer -->
 <footer class="site-footer">
@@ -106,9 +134,8 @@
 
     <div class="footer-links">
       <h4>Support</h4>
-      <a href="#">Help centre</a>
-      <a href="#">Contact us</a>
-      <a href="#">FAQ</a>
+      <a href="{{ route('contact') }}">Contact us</a>
+      <a href="{{ route('faq') }}">FAQ</a>
     </div>
 
     <div class="footer-links">

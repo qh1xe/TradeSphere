@@ -3,22 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My profile | TradeSphere</title>
+    <title>{{ ($settingsPage ?? false) ? 'Profile & account settings' : 'My profile' }} | TradeSphere</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('main.css') }}">
     <link rel="stylesheet" href="{{ asset('auth.css') }}">
     <link rel="stylesheet" href="{{ asset('profile.css') }}">
+    <link rel="stylesheet" href="{{ asset('profile-stats.css') }}">
+    <link rel="stylesheet" href="{{ asset('moderation.css') }}">
+    <link rel="stylesheet" href="{{ asset('community.css') }}">
+    <link rel="stylesheet" href="{{ asset('profile-activity.css') }}">
     @vite('resources/js/app.js')
     <link rel="stylesheet" href="{{ asset('site-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('site-chrome.css') }}">
+    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('profile-layout.css') }}">
 </head>
-<body class="auth-page">
+<body class="auth-page profile-page">
 <nav class="navbar" aria-label="Main navigation">
     <div class="navbar-brand">
         <a href="{{ url('home') }}">
-            <img src="{{ asset('pictures/tradesphere-logo.svg') }}" alt="TradeSphere" class="navbar-logo">
+            <img src="{{ asset('pictures/tradesphere-logo-dark.svg') }}" alt="TradeSphere" class="navbar-logo">
         </a>
     </div>
  
@@ -33,32 +39,125 @@
 
     <main>
         <section class="profile-shell" aria-labelledby="page-title">
+            @if($settingsPage ?? false)
+            <a class="profile-settings-back" href="{{ route('profile') }}">&larr; Back to my profile</a>
+            <p class="profile-eyebrow">MAKE IT YOURS</p>
+            <h1 id="page-title">Profile &amp; account settings</h1><p class="profile-page-intro">Manage your social links and private account details.</p>
+            @else
             <p class="profile-eyebrow">YOUR TRADESPHERE</p>
-            <h1 id="page-title">My profile</h1>
+            <h1 id="page-title">My profile</h1><p class="profile-page-intro">Your space in the community. View your activity, connections and learning.</p>
+            @endif
             <p id="profile-status" role="status">Loading your profile…</p>
             <noscript><p>Enable JavaScript to view your profile. <a href="/login">Log in</a></p></noscript>
             <div id="profile-content" class="profile-grid" hidden>
+                <div class="profile-owner-tools">@include('partials.owner-tools')</div>
                 <aside class="profile-summary">
-                    <div id="profile-avatar" class="profile-avatar" aria-hidden="true"></div>
-                    <h2 id="profile-heading"></h2>
-                    <p id="profile-handle" style="overflow-wrap: anywhere"></p>
-                    <p class="profile-member">TradeSphere member</p>
+<section id="avatar-picker" class="avatar-picker" hidden aria-label="Your profile picture">
+<span data-avatar-preview class="account-picture" aria-hidden="true"></span>
+<details class="profile-photo-options"><summary>Change photo</summary><label for="account-picture-file">Profile picture</label>
+<input id="account-picture-file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="avatar-help">
+<p id="avatar-help">JPG, PNG or WebP, up to 5 MB. Visible to signed-in members.</p>
+<button type="button" disabled>Save picture</button><p role="status" aria-live="polite"></p></details></section>
+                    <div class="profile-identity"><p class="profile-card-label">YOUR TRADER PROFILE</p>
+                    <details class="profile-identity-editor" data-identity-editor="display_name">
+                        <summary title="Change display name"><h2 id="profile-heading"></h2><span class="identity-edit-hint" aria-hidden="true">Edit</span></summary>
+                        <form class="identity-edit-form">
+                            <label for="profile-name">Display name</label><input id="profile-name" autocomplete="nickname" maxlength="255" required>
+                            <div class="identity-edit-actions"><button type="submit">Save</button><button type="button" data-identity-cancel>Cancel</button></div>
+                            <p role="status" aria-live="polite"></p>
+                        </form>
+                    </details>
+                    <span id="community-owner-badge" class="owner-badge" hidden>Site owner</span>
+                    <span id="profile-trusted-badge"></span>
+                    <details class="profile-identity-editor" data-identity-editor="username">
+                        <summary title="Change username"><span id="profile-handle" style="overflow-wrap: anywhere"></span><span class="identity-edit-hint" aria-hidden="true">Edit</span></summary>
+                        <form class="identity-edit-form">
+                            <label for="profile-username">Username</label><input id="profile-username" autocomplete="username" maxlength="50" required aria-describedby="profile-username-note" autocapitalize="none" spellcheck="false">
+                            <p id="profile-username-note"></p>
+                            <div class="identity-edit-actions"><button type="submit">Save</button><button type="button" data-identity-cancel>Cancel</button></div>
+                            <p role="status" aria-live="polite"></p>
+                        </form>
+                    </details>
+                    <p class="profile-member">TradeSphere member</p></div>
+                    <dl class="profile-stats" aria-label="Your community stats" aria-live="polite">
+                        <div><dt>Following</dt><dd data-profile-stat="following">…</dd></div>
+                        <div><dt>Followers</dt><dd data-profile-stat="followers">…</dd></div>
+                        <div><dt>Likes</dt><dd data-profile-stat="likes" title="Likes received on your posts">…</dd></div>
+                    </dl>
                     <div class="profile-email"><span>Account email · Only visible to you</span><p id="profile-email"></p></div>
                     <a class="profile-community" href="{{ url('community') }}">Explore the community &rarr;</a>
+                    <a class="profile-community" href="{{ route('messages') }}">Your messages &rarr;</a>
+                    @unless($settingsPage ?? false)
+                    <a class="profile-settings-button" href="{{ route('profile.settings') }}">Profile &amp; account settings &rarr;</a>
+                    @endunless
+                    @unless($settingsPage ?? false)
+                    <section class="profile-learning" data-profile-learning aria-labelledby="profile-learning-title">
+                        <h2 id="profile-learning-title">Your learning</h2>
+                        <div class="profile-learning-list">
+                            @foreach(config('courses') as $courseId => $course)
+                            <article class="profile-learning-course" data-learning-course="{{ $courseId }}">
+                                <h3>{{ $course['title'] }}</h3>
+                                <a data-learning-action href="{{ route('course.show', ['courseId' => $courseId]) }}">Open course &rarr;</a>
+                            </article>
+                            @endforeach
+                        </div>
+                        <a class="profile-learning-all" href="{{ route('course.library') }}">View all courses &rarr;</a>
+                    </section>
+                    @endunless
                     <button id="profile-signout" type="button" class="profile-logout">Log out</button>
                 </aside>
-                <form id="profile-form" class="profile-editor">
-                    <h2>Make yourself known</h2>
+                @unless($settingsPage ?? false)
+                <details class="profile-about-dropdown">
+                <summary><span>Make yourself known</span><span class="profile-about-chevron" aria-hidden="true">&#8964;</span></summary>
+                <form id="profile-form" class="profile-editor profile-about-editor">
+                    <p class="profile-card-label">PUBLIC PROFILE</p>
                     <p class="profile-intro" id="profile-note">Your username, display name, bio and trading interests are visible to other signed-in members. Display names do not have to be unique.</p>
-                    <div class="auth-field"><label for="profile-username">Username</label><input id="profile-username" autocomplete="username" maxlength="50" required aria-describedby="profile-username-note" autocapitalize="none" spellcheck="false"><p id="profile-username-note" class="profile-intro"></p></div>
-                    <div class="auth-field"><label for="profile-name">Display name</label><input id="profile-name" autocomplete="nickname" maxlength="255" required></div>
                     <div class="auth-field"><label for="profile-bio">About you</label><textarea id="profile-bio" rows="4" maxlength="2000" placeholder="Tell the community a little about yourself…" aria-describedby="profile-note"></textarea></div>
                     <div class="auth-field"><label for="profile-interests">Trading interests</label><textarea id="profile-interests" rows="2" maxlength="1000" placeholder="For example: forex, stocks, technical analysis"></textarea></div>
                     <button id="profile-save" type="submit" disabled>Save changes</button>
                 </form>
+                </details>
+                @include('partials.profile-activity')
+                @endunless
+                @if($settingsPage ?? false)
+                <div class="profile-settings-grid">
+                <header class="profile-settings-header"><div><p class="profile-eyebrow">MAKE IT YOURS</p><h2>Profile &amp; account settings</h2></div><nav class="profile-section-links" aria-label="Profile settings sections"><a href="{{ route('profile') }}#profile-form">About you</a><a href="#contact-settings">Email &amp; phone</a><a href="#social-links-form">Social links</a></nav></header>
+                <section id="contact-settings" class="profile-editor profile-contacts" aria-labelledby="contact-heading">
+                    <p class="profile-card-label">PRIVATE ACCOUNT DETAILS</p><h2 id="contact-heading">Email &amp; phone</h2>
+                    <p><a href="{{ route('password.request') }}">Reset your password</a></p>
+                    <p class="profile-intro">Only visible to you. Changes require verification before your new contact details become active.</p>
+                    <p id="contact-status" role="status" aria-live="polite"></p>
+                    <form id="contact-email-form"><h3>Email address</h3>
+                        <p id="contact-current-email"></p>
+                        <p id="contact-pending-email" role="status"></p>
+                        <div class="auth-field"><label for="contact-email">New email address</label><input id="contact-email" type="email" autocomplete="email" required maxlength="254"></div>
+                        <button type="submit">Send confirmation email</button>
+                    </form>
+                    <form id="contact-phone-form"><h3>Phone number</h3>
+                        <p id="contact-current-phone"></p>
+                        <div class="auth-field"><label for="contact-country">Your country</label><select id="contact-country" autocomplete="country" required><option value="">Select your country</option></select></div>
+                        <div class="auth-field"><label for="contact-phone">Phone number</label><input id="contact-phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+31612345678" aria-describedby="contact-phone-help"><p id="contact-phone-help" class="profile-intro">Include your country code. To resend a code, submit the same number again.</p></div>
+                        <button type="submit">Send verification code</button>
+                        <p class="profile-intro">The number must match your selected country and be able to receive text messages.</p>
+                    </form>
+                    <form id="contact-verify-form" hidden>
+                        <p id="contact-pending-phone"></p>
+                        <div class="auth-field"><label for="contact-code">SMS verification code</label><input id="contact-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" minlength="6" maxlength="10" required></div>
+                        <button type="submit">Verify phone number</button>
+                    </form>
+                </section>
+                <form id="social-links-form" class="profile-editor" aria-labelledby="social-links-heading">
+                    <p class="profile-card-label">CONNECTIONS</p><h2 id="social-links-heading">Find me on</h2>
+                    <p class="profile-intro">Add links to your social profiles. These are visible to signed-in members. Use a full HTTPS URL; clear a field to remove a link. For Discord, use a profile or server invite link.</p>
+                    <button type="submit" disabled>Save social links</button>
+                    <p role="status" aria-live="polite"></p>
+                </form>
+                </div>
+                @endif
             </div>
         </section>
     </main>
+    @include('partials.moderation-dialog')
 
 <footer class="site-footer">
   <div class="footer-top">
@@ -77,9 +176,8 @@
 
     <div class="footer-links">
       <h4>Support</h4>
-      <a href="#">Help centre</a>
-      <a href="#">Contact us</a>
-      <a href="#">FAQ</a>
+      <a href="{{ route('contact') }}">Contact us</a>
+      <a href="{{ route('faq') }}">FAQ</a>
     </div>
 
     <div class="footer-links">

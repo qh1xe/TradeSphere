@@ -1,5 +1,5 @@
 /* Shared visual language, matching the community feed. */
-:root { --ts-bg:#f5f7f4; --ts-ink:#283a2e; --ts-muted:#647368; --ts-line:#dfe5dc; --ts-green:#31523c; --ts-soft:#e6eddd; color-scheme:light; }
+:root { --ts-bg:#f8f5ef; --ts-ink:#283a2e; --ts-muted:#647368; --ts-line:#e6e0d6; --ts-green:#31523c; --ts-soft:#e6eddd; color-scheme:light; }
 body { background:var(--ts-bg); color:var(--ts-ink); font-family:'Segoe UI',Arial,sans-serif; }
 *, *::before, *::after { box-sizing:border-box; }
 body:not(.community-page) h1, body:not(.community-page) h2, body:not(.community-page) h3 { font-family:'Segoe UI',Arial,sans-serif; font-style:normal; text-transform:none; color:var(--ts-ink); font-weight:650; line-height:1.2; letter-spacing:-.7px; }

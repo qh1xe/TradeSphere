@@ -1,15 +1,19 @@
 import { getSupabase } from './supabase';
-import { submitCredentials, ensureProfile, INVALID_EMAIL_MESSAGE } from './auth-service';
+import { populateCountries } from './phone.mjs';
+import { submitCredentials, signInWithGoogle, ensureProfile, INVALID_EMAIL_MESSAGE } from './auth-service';
 
 const form = document.getElementById('auth-form');
 if (form) initializeAuth();
 
 async function initializeAuth() {
     const submit = document.getElementById('auth-submit');
+    const google = document.getElementById('auth-google');
     const status = document.getElementById('auth-status');
     const panel = document.getElementById('auth-session');
     const logout = document.getElementById('auth-signout');
     const originalLabel = submit.textContent;
+    const country = document.getElementById('country');
+    if (country) populateCountries(country);
     const email = document.getElementById('email');
     const emailError = document.getElementById('email-error');
     const showEmailError = (message) => {
@@ -47,6 +51,7 @@ async function initializeAuth() {
         if (!client || busy || !form.reportValidity()) return;
         busy = true;
         submit.disabled = true;
+        google.disabled = true;
         submit.textContent = 'Please wait…';
         status.hidden = true;
         showEmailError('');
@@ -56,10 +61,11 @@ async function initializeAuth() {
                 password: document.getElementById('password').value,
                 name: document.getElementById('name')?.value,
                 phone: document.getElementById('phone')?.value,
-            }, new URL('/login', window.location.origin).href);
+                country: country?.value,
+            }, new URL('/profile?verify=phone', window.location.origin).href);
             document.getElementById('password').value = '';
-            if (data.session) window.location.assign('/profile');
-            else showStatus('Check your email for a confirmation link before logging in. If you already have an account, use Log in.');
+            if (data.session) window.location.assign(data.session.user?.phone_confirmed_at ? '/profile' : '/profile?verify=phone');
+            else showStatus('Check your email for a confirmation link before logging in. You can then verify your phone by SMS from your profile. If you already have an account, use Log in.');
         } catch (error) {
             if (form.dataset.mode === 'register' && error.code === 'email_address_invalid') {
                 showEmailError(error.message);
@@ -68,7 +74,24 @@ async function initializeAuth() {
         } finally {
             busy = false;
             submit.disabled = false;
+            google.disabled = false;
             submit.textContent = originalLabel;
+        }
+    });
+
+    google.addEventListener('click', async () => {
+        if (!client || busy) return;
+        busy = true;
+        submit.disabled = true;
+        google.disabled = true;
+        showStatus('Redirecting to Google…');
+        try {
+            await signInWithGoogle(client, window.location.origin);
+        } catch (error) {
+            showStatus(error.message || 'Google sign-in could not start. Please try again.');
+            busy = false;
+            submit.disabled = false;
+            google.disabled = false;
         }
     });
 
@@ -91,12 +114,19 @@ async function initializeAuth() {
         const { data, error } = await client.auth.getSession();
         if (error) throw error;
         await showSession(data.session);
-        const callbackError = new URLSearchParams(window.location.hash.slice(1)).get('error_description');
+        const query = new URLSearchParams(window.location.search);
+        const callbackError = new URLSearchParams(window.location.hash.slice(1)).get('error_description')
+            || query.get('error_description');
         if (callbackError) {
             showStatus(callbackError);
             history.replaceState(null, '', window.location.pathname);
         }
+        if (!callbackError && data.session && query.get('oauth') === 'google') {
+            window.location.replace(data.session.user?.phone_confirmed_at ? '/profile' : '/profile?verify=phone');
+            return;
+        }
         submit.disabled = false;
+        google.disabled = false;
         client.auth.onAuthStateChange((event, session) => {
             // Keep database requests outside the auth callback's session lock.
             if (event === 'SIGNED_OUT') {

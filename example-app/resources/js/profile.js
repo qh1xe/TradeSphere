@@ -1,76 +1,42 @@
+import { initializeProfileActivity } from './profile-activity';
+import { initializeSocialEditor } from './social-links.mjs';
+import { initializeProfileStats } from './profile-stats.mjs';
+import { trustedTraders, trustedTraderBadge } from './trusted-traders.mjs';
+import { initializeModeration } from './moderation';
+import { initializeAvatarPicker, queryWithAvatar } from './avatar.mjs';
 import { getSupabase } from './supabase';
 import { ensureProfile } from './auth-service';
-import { normalizeUsername, validUsername, usernameAvailableAt, usernameError } from './username.mjs';
+import { initializeContactSettings } from './contact-settings';
+import { initializeIdentityEditor } from './profile-identity.mjs';
 
 const form = document.getElementById('profile-form');
-if (form) initializeProfile();
+if (document.getElementById('profile-content')) initializeProfile();
 
 async function initializeProfile() {
     const status = document.getElementById('profile-status');
     const content = document.getElementById('profile-content');
     const save = document.getElementById('profile-save');
     const logout = document.getElementById('profile-signout');
-    const name = document.getElementById('profile-name');
-    const username = document.getElementById('profile-username');
-    const usernameNote = document.getElementById('profile-username-note');
-    let currentUsername;
-    let changedAt;
-    const renderUsername = (profile) => {
-        currentUsername = profile.username;
-        changedAt = profile.username_changed_at;
-        username.value = currentUsername;
-        document.getElementById('profile-handle').textContent = `@${currentUsername}`;
-        updateCooldown();
-    };
-    const updateCooldown = () => {
-        const availableAt = usernameAvailableAt(changedAt);
-        username.readOnly = Boolean(availableAt && availableAt.getTime() > Date.now());
-        usernameNote.textContent = username.readOnly
-            ? `You can change your username again on ${availableAt.toLocaleString()}.`
-            : 'Unique to you. Use 3–50 letters, numbers or underscores. After a change, you must wait 14 days to change it again.';
-    };
-    window.addEventListener('focus', updateCooldown);
-    username.addEventListener('focus', updateCooldown);
     const bio = document.getElementById('profile-bio');
     const interests = document.getElementById('profile-interests');
     let client;
     let user;
     const showStatus = (message) => { status.textContent = message; };
-    const renderName = (value) => {
-        document.getElementById('profile-heading').textContent = value;
-        document.getElementById('profile-avatar').textContent = Array.from(value)[0]?.toUpperCase() || 'T';
-    };
 
-    form.addEventListener('submit', async (event) => {
+    form?.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!user || save.disabled || !form.reportValidity()) return;
-        if (!name.value.trim()) {
-            showStatus('Please enter a display name.');
-            name.focus();
-            return;
-        }
-        const requestedUsername = normalizeUsername(username.value);
-        const usernameChanged = requestedUsername !== normalizeUsername(currentUsername);
-        if (usernameChanged && !validUsername(requestedUsername)) {
-            showStatus('Use 3–50 letters, numbers or underscores for your username.');
-            username.focus();
-            return;
-        }
         save.disabled = true;
         showStatus('Saving your profile…');
         try {
-            const { data: savedProfile, error } = await client.from('profiles').update({
-                ...(usernameChanged ? { username: requestedUsername } : {}),
-                display_name: name.value.trim(), bio: bio.value.trim(),
+            const { error } = await client.from('profiles').update({
+                bio: bio.value.trim(),
                 trading_interests: interests.value.trim(), updated_at: new Date().toISOString(),
             }).eq('id', user.id).select('username, username_changed_at').single();
             if (error) throw error;
-            renderUsername(savedProfile);
-            renderName(name.value.trim());
-            const { error: metadataError } = await client.auth.updateUser({ data: { display_name: name.value.trim() } });
-            showStatus(metadataError ? 'Profile saved. Your navigation name could not be updated; save again to retry.' : 'Your profile has been saved.');
+            showStatus('Your profile has been saved.');
         } catch (error) {
-            showStatus(usernameError(error));
+            showStatus('Your profile could not be saved. Please try again.');
         } finally {
             save.disabled = false;
         }
@@ -104,19 +70,32 @@ async function initializeProfile() {
         }
         user = data.user;
         await ensureProfile(client, user);
-        const { data: profile, error: profileError } = await client.from('profiles')
-            .select('username, username_changed_at, display_name, bio, trading_interests').eq('id', user.id).single();
+        const { data: profile, error: profileError, avatarsAvailable } = await queryWithAvatar(includeAvatar => client.from('profiles')
+            .select('username, username_changed_at, display_name, bio, trading_interests' + (includeAvatar ? ',avatar_path' : '')).eq('id', user.id).single());
         if (profileError) throw profileError;
         if (!user) return;
-        name.value = profile.display_name;
-        renderUsername(profile);
-        bio.value = profile.bio || '';
-        interests.value = profile.trading_interests || '';
-        renderName(profile.display_name);
+        initializeAvatarPicker(document.getElementById('avatar-picker'), client, user, profile, () => {}, avatarsAvailable);
+        initializeIdentityEditor(client, user, profile);
+        if (bio) bio.value = profile.bio || '';
+        if (interests) interests.value = profile.trading_interests || '';
         document.getElementById('profile-email').textContent = user.email;
+        if (document.getElementById('contact-settings')) initializeContactSettings(client, user);
+        initializeSocialEditor(client, user.id);
         content.hidden = false;
-        save.disabled = false;
+        trustedTraders(client).then(trusted => {
+            if (trusted?.has(user.id)) document.getElementById('profile-trusted-badge').append(trustedTraderBadge());
+        });
+        if (save) save.disabled = false;
         showStatus('');
+        initializeProfileStats(document.querySelector('.profile-stats'), client, user.id);
+        const activity = document.querySelector('[data-profile-activity]');
+        if (activity) initializeProfileActivity(activity, client, user.id, user.id);
+        // Optional moderation setup must never prevent the account form from loading.
+        initializeModeration(client, user).catch(() => {
+            const notice = document.getElementById('moderation-notices');
+            notice.hidden = false;
+            notice.textContent = 'Owner tools could not load. Refresh to retry.';
+        });
     } catch {
         showStatus('Your profile could not be loaded. Please refresh to try again.');
     }

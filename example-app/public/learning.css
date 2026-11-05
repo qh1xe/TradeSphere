@@ -1,6 +1,9 @@
 .learning-shell { max-width: 960px; margin: 0 auto; padding: 48px 24px; font-family: Arial, sans-serif; color: #364034; }
 .learning-shell p { line-height: 1.7; }
-.learning-shell progress { width: 100%; accent-color: #536746; }
+.course-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 20px; border: 1px solid #bcc4b3; border-radius: 12px; }
+.course-toolbar p { margin: 0; font-weight: bold; }
+#course-player { margin-top: 24px; border: 1px solid #bcc4b3; border-radius: 12px; overflow: hidden; background: white; }
+#course-player iframe { display: block; width: 100%; height: max(650px, 80vh); border: 0; }
 .learning-action { display: inline-block; padding: 12px 20px; background: #394932; color: white; border: 0; border-radius: 8px; text-decoration: none; cursor: pointer; font: inherit; }
 .learning-action:hover { background: #536746; }
 .learning-shell button:focus-visible, .learning-action:focus-visible, dialog button:focus-visible { outline: 3px solid #9d6b16; outline-offset: 4px; }
@@ -41,3 +44,41 @@
     .learn-intro-page .navbar-links { flex-wrap: wrap; justify-content: center; gap: 16px 20px; }
     .learn-intro-page .navbar-links li a { font-size: 16px; }
 }
+
+.learning-action[data-beginner-course][hidden] { display: none; }
+
+/* Keep the course library in one sideways-scrolling row at every screen size. */
+.learn-intro .course-library-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 4px 4px 18px;
+    scroll-snap-type: x proximity;
+    scrollbar-color: #83957a #e8ede4;
+}
+.course-library-track > .learn-topic-card {
+    box-sizing: border-box;
+    flex: 0 0 min(360px, 85%);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    scroll-snap-align: start;
+}
+.course-library-track .learn-topic-card p { margin-bottom: 24px; }
+.course-library-track .learning-action,
+.course-library-track .course-coming-footer { margin-top: auto; }
+.course-library-hint { margin: -8px 0 18px; color: #64735f; font-size: 14px; }
+.course-library-track:focus-visible { outline: 2px solid #536746; outline-offset: 4px; border-radius: 12px; }
+.course-coming-status { display: inline-block; padding: 7px 12px; border-radius: 20px; background: #e8ede4; color: #536746; font-size: 12px; font-weight: 700; }
+.course-library-track .course-upcoming { background: #f8faf6; border-style: dashed; }
+.course-coming-footer { padding: 12px 0; color: #64735f; font-size: 14px; font-weight: 600; }
+
+.course-catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.course-catalog-grid .learn-topic-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.course-catalog-grid .learn-topic-card h3 { margin: 0; }
+.course-catalog-grid .learning-action { margin-top: auto; }
+.learning-shell [hidden] { display: none !important; }
+@media (max-width: 700px) { .course-catalog-grid { grid-template-columns: 1fr; } }

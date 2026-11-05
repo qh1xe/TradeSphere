@@ -14,6 +14,7 @@ return [
     */
 
     'default' => env('MAIL_MAILER', 'smtp'),
+    'contact_to' => env('CONTACT_MAIL_TO', 'tradesphere@info.com'),
 
     /*
     |--------------------------------------------------------------------------

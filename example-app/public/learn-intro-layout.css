@@ -1,0 +1,107 @@
+/* Landing-page layout only; course players retain their existing styles. */
+.learn-intro-page .learn-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1240px;
+    padding: 48px 32px 72px;
+}
+.learn-intro-page .learn-intro > * { min-width: 0; }
+.learn-intro-page .learn-intro-hero {
+    margin: 0;
+    padding: 48px;
+    border: 0;
+    border-radius: 24px;
+    background: #263f30;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 12px;
+}
+.learn-intro-page .learn-intro-hero > p,
+.learn-intro-page .learn-intro-hero > h1 { flex-basis: 100%; margin: 0; }
+.learn-intro-page .learn-intro-hero h1 {
+    color: #fffdf7;
+    font-size: clamp(40px, 4.6vw, 64px);
+    letter-spacing: -2px;
+}
+.learn-intro-page .learn-intro-hero p { color: #dbe5d8; }
+.learn-intro-page .learn-intro-hero .learn-eyebrow { color: #b9cea9; }
+.learn-intro-page .learn-intro-hero .learn-intro-lead { color: #fffdf7; font-size: 21px; }
+.learn-intro-page .learn-intro-hero .learning-action {
+    margin-top: 12px;
+    background: #e6eddd;
+    color: #263f30;
+}
+.learn-intro-page .learn-intro-hero .learning-action:hover { background: #fffdf7; }
+.learn-intro-page .learn-intro-hero [data-beginner-course] {
+    background: transparent;
+    color: #fffdf7;
+    border: 1px solid #819680;
+}
+.learn-intro-page .learn-intro-hero [data-beginner-course]:hover { background: #38523f; }
+.learn-intro-page .learn-approach[aria-labelledby="learn-purpose-title"] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 24px;
+    margin: 0;
+    padding: 36px;
+    border: 1px solid var(--ts-line);
+    border-radius: 24px;
+    background: #efeade;
+}
+.learn-intro-page .learn-approach h2 { font-size: 28px; }
+.learn-intro-page .learn-topics { grid-column: 1 / -1; padding-top: 28px; }
+.learn-intro-page .learn-topics > h2 { margin-bottom: 24px; }
+.learn-intro-page .learn-topic-grid { gap: 18px; }
+.learn-intro-page .learn-topic-card { border-radius: 18px; padding: 30px; }
+.learn-intro-page .learn-topic-number {
+    padding: 0 0 16px;
+    border-radius: 0;
+    border-bottom: 2px solid #a7ba96;
+    background: transparent;
+    font-size: 22px;
+}
+.learn-intro-page .learn-topic-card h3 { margin-top: 20px; }
+.learn-intro-page .learn-approach[aria-labelledby="learn-approach-title"] {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 48px;
+    margin: 8px 0 0;
+    padding: 32px 36px;
+    border: 0;
+    border-radius: 18px;
+    background: #e6eddd;
+}
+.learn-intro-page .learn-topics[aria-labelledby="available-courses-title"] {
+    padding: 32px;
+    border: 1px solid var(--ts-line);
+    border-radius: 24px;
+    background: #f0eee7;
+}
+.learn-intro-page .course-library-track { gap: 18px; padding-bottom: 20px; }
+.learn-intro-page .course-library-heading-link { text-decoration: none; }
+.learn-intro-page .course-library-heading-link:hover { text-decoration: underline; }
+.learn-intro-page .course-library-heading-link span { display: inline-block; margin-left: 8px; }
+.learn-intro-page .course-library-track > .learn-topic-card { flex-basis: min(330px, 85%); }
+.learn-intro-page .course-library-track h3 { margin-top: 16px; }
+@media (max-width: 900px) {
+    .learn-intro-page .learn-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .learn-intro-page .learn-intro-hero { padding: 36px; }
+    .learn-intro-page .learn-topic-grid:not(.course-library-track) { grid-template-columns: minmax(0, 1fr); }
+    .learn-intro-page .learn-approach[aria-labelledby="learn-purpose-title"] { padding: 28px; }
+}
+@media (max-width: 600px) {
+    :root .learn-intro-page .learn-intro { padding: 24px 16px 40px; gap: 20px; }
+    :root .learn-intro-page .learn-intro-hero { padding: 28px 24px; margin: 0; border-radius: 18px; }
+    .learn-intro-page .learn-intro-hero .learning-action { width: 100%; text-align: center; }
+    .learn-intro-page .learn-approach[aria-labelledby="learn-purpose-title"],
+    .learn-intro-page .learn-approach[aria-labelledby="learn-approach-title"],
+    .learn-intro-page .learn-topics[aria-labelledby="available-courses-title"] { padding: 24px; border-radius: 18px; }
+    .learn-intro-page .learn-approach[aria-labelledby="learn-approach-title"] { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .learn-intro-page .learn-topics { padding-top: 16px; }
+    :root .learn-intro-page .learn-topic-card { padding: 24px; }
+    .learn-intro-page .course-library-track > .learn-topic-card { flex-basis: 90%; }
+}

@@ -1,4 +1,15 @@
+import { normalizePhone } from './phone.mjs';
+
 export const INVALID_EMAIL_MESSAGE = 'Please enter a valid email address, such as name@domain.com.';
+
+export async function signInWithGoogle(client, origin) {
+    const { data, error } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: new URL('/login?oauth=google', origin).href },
+    });
+    if (error) throw error;
+    return data;
+}
 
 export async function submitCredentials(client, mode, fields, redirectTo) {
     const credentials = { email: fields.email.trim(), password: fields.password };
@@ -10,7 +21,7 @@ export async function submitCredentials(client, mode, fields, redirectTo) {
             ...credentials,
             options: {
                 emailRedirectTo: redirectTo,
-                data: { display_name: fields.name.trim(), phone: fields.phone.trim() },
+                data: { display_name: fields.name.trim(), phone: normalizePhone(fields.phone, fields.country || ''), country: fields.country },
             },
         })
         : await client.auth.signInWithPassword(credentials);
@@ -35,7 +46,8 @@ export async function ensureProfile(client, user) {
     const { error: insertError } = await client.from('profiles').upsert({
         id: user.id,
         username: `trader_${user.id.replaceAll('-', '')}`,
-        display_name: user.user_metadata?.display_name?.trim() || 'Trader',
+        display_name: user.user_metadata?.display_name?.trim()
+            || user.user_metadata?.full_name?.trim() || 'Trader',
     }, { onConflict: 'id', ignoreDuplicates: true });
     if (insertError) throw insertError;
 }

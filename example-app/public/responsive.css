@@ -1,0 +1,170 @@
+/* Shared device layout fixes, loaded after page styles. */
+img, video { max-width: 100%; }
+:where(main, section, article, aside, form, .community-feed, .profile-settings-grid) { min-width: 0; }
+:where(p, h1, h2, h3, a) { overflow-wrap: anywhere; }
+.profile-grid { grid-template-columns: 320px minmax(0, 1fr); }
+.community-post-actions { flex-wrap: wrap; }
+.community-post .member-profile-link { max-width: 100%; }
+.profile-activity-tabs { flex-wrap: wrap; }
+:root body .navbar-links a { display: inline-flex; align-items: center; min-height: 44px; }
+:root body .footer-links a { display: flex; align-items: center; min-height: 36px; }
+dialog { max-width: calc(100vw - 32px); max-height: 90dvh; }
+@media (max-width: 1000px) {
+    .profile-grid { grid-template-columns: 260px minmax(0, 1fr); gap: 20px; }
+    .profile-summary { padding: 24px 20px; }
+    .profile-activity { padding: 20px; }
+    .Introduction { gap: 32px; }
+    .member-page .member-profile-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; }
+}
+@media (max-width: 760px) {
+    .profile-grid { grid-template-columns: minmax(0, 1fr); }
+    .profile-grid > .profile-activity { grid-column: 1 / -1; }
+    .profile-settings-grid { grid-template-columns: minmax(0, 1fr); }
+    .member-page .member-profile-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .member-profile-details { padding-top: 0; }
+    .ShortIntroAboutUs :is(h3, h2, .textContainerShort, img) { grid-column: 1; }
+    .StoryAboutUs img { width: 100%; object-fit: cover; }
+    .community-post-actions button { min-height: 44px; height: auto; }
+    .post-options summary { width: 44px; height: 44px; }
+    .course-toolbar { align-items: flex-start; }
+    #course-player iframe { height: 80dvh; min-height: 480px; }
+    :root body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) { font-size: 16px; }
+    :root body .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+@media (max-width: 480px) {
+    :root body .navbar { padding: 16px; gap: 10px; }
+    :root body .navbar-links { width: 100%; gap: 4px 16px; }
+    :root body .navbar-links li a { font-size: 13px; }
+    .member-page { padding: 24px 16px; }
+    .profile-activity { padding: 16px; }
+    .profile-summary, .profile-editor { padding: 24px 18px; }
+    .community-post-header { gap: 8px; }
+    .feed-tabs { gap: 16px; }
+    .feed-tabs button { min-width: 0; }
+    .resource-form { padding: 14px; }
+    .course-toolbar .learning-action { width: 100%; }
+    .footer-legal { flex-wrap: wrap; }
+}
+
+/* Comfortable layouts and controls on touch devices and narrow windows. */
+@media (max-width: 1024px) {
+    .learning-shell, .contact-shell, .member-page { width: 100%; }
+    .community-layout { grid-template-columns: 160px minmax(0, 1fr); gap: 20px; }
+    .community-discover { display: block; grid-column: 2; }
+    .community-discover .discovery-card { margin-bottom: 16px; }
+    .learn-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    :root body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select) { font-size: 16px; }
+    :root body .footer-links a { min-height: 44px; margin-bottom: 2px; }
+    dialog { overflow-y: auto; overscroll-behavior: contain; max-height: calc(100dvh - 32px); }
+}
+@media (max-width: 760px) {
+    .community-layout { grid-template-columns: minmax(0, 1fr); padding: 0 16px 36px; }
+    .community-page .sidenav { width: 100%; padding: 0; }
+    .community-page .community-menu { display: flex; flex-wrap: wrap; gap: 6px; }
+    .community-page .community-menu :is(a, button) { width: auto; min-height: 44px; padding: 10px 12px; font-size: 13px; }
+    .community-page .sidebar-section { display: none; }
+    .community-page .sidebar-communities { display: block; }
+    .community-discover { grid-column: 1; }
+    .community-intro { padding: 28px 16px 22px; flex-wrap: wrap; }
+    .community-intro h1 { font-size: clamp(28px, 7vw, 36px); }
+    .community-post { padding: 18px; }
+    .feed-tabs { gap: 16px; }
+    .feed-tabs button { min-height: 44px; }
+    .community-post-actions { gap: 8px; }
+    .learn-topic-grid, .learn-approach { grid-template-columns: minmax(0, 1fr); }
+    .learn-intro-hero { margin-bottom: 28px; }
+    .learn-intro .learn-intro-lead { font-size: 18px; }
+    .learning-action { min-height: 44px; max-width: 100%; white-space: normal; }
+    .course-toolbar { padding: 16px; }
+    #lesson-dialog { padding: 22px 18px; }
+    .member-page .member-heading-details { min-width: 0; }
+    .member-page .member-socials a { display: inline-flex; align-items: center; min-height: 44px; }
+    .member-page .profile-activity-tabs button { min-height: 48px; }
+    :root body .footer-top { gap: 24px 18px; }
+    :root body .footer-brand { grid-column: 1 / -1; }
+    :root body .footer-brand p { max-width: 360px; }
+    :root body .footer-bottom { align-items: flex-start; flex-direction: column; gap: 8px; }
+    :root body .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 480px) {
+    .learn-intro-hero { padding: 22px 18px; }
+    .learn-topic-card, .course-module { padding: 20px 18px; }
+    .learning-shell { padding: 28px 16px; }
+    .contact-card { padding: 28px 20px; }
+    .community-intro .primary-post-button { width: 100%; }
+    .feed-heading { flex-wrap: wrap; gap: 10px; }
+    .community-search { width: 100%; min-width: 0; }
+    .auth-card { padding: 24px 20px; }
+    :root body .auth-card h1 { font-size: 28px; }
+    dialog { padding: 22px 18px; }
+    .delete-dialog-actions, .signin-dialog-actions { flex-wrap: wrap; }
+    .StoryAboutUs-box { padding: 24px 20px; }
+}
+@media (max-height: 540px) and (max-width: 1100px) {
+    :root body .navbar-links { max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; }
+    #course-player iframe { height: 85dvh; min-height: 280px; }
+}
+
+/* A denser reading scale for phones and tablets, without changing browser zoom. */
+@media (max-width: 1200px) {
+    :root body { font-size: 14px; }
+    :root body h1 { font-size: 30px; letter-spacing: -.6px; }
+    :root body h2 { font-size: 22px; letter-spacing: -.4px; }
+    :root body h3 { font-size: 16px; }
+    :root body main p, :root body .Introduction p, :root body .offer p, :root body .ShortIntroAboutUs p { font-size: 14px; line-height: 1.65; }
+    :root body .learning-shell { padding-top: 32px; padding-bottom: 32px; }
+    :root body .learn-intro-hero { padding: 26px; margin-bottom: 28px; }
+    :root body .learn-intro-lead { font-size: 17px; }
+    :root body .learn-topic-card { padding: 22px; }
+    :root body .Introduction { gap: 28px; padding-top: 40px; padding-bottom: 40px; }
+    :root body .offer-card, :root body .offers { padding: 24px; font-size: 16px; }
+    :root body .hero h1 { font-size: clamp(28px, 3.5vw, 40px); }
+    :root body .hero p { font-size: 14px; }
+    :root body.auth-page main { padding-top: 32px; }
+    :root body .profile-shell h1 { font-size: 30px; }
+    :root body .profile-page-intro { font-size: 13px; margin-bottom: 24px; }
+    :root body .profile-settings-header h2 { font-size: 22px; }
+    :root body .profile-editor h2 { font-size: 20px; }
+    :root body .profile-editor .profile-intro { font-size: 12px; }
+    :root body .community-intro { padding-top: 22px; padding-bottom: 18px; }
+    :root body .community-intro h1 { font-size: 28px; }
+    :root body .community-intro p { font-size: 12px; }
+    :root body #feed-title { font-size: 21px; }
+    :root body .community-post > p { font-size: 13px; line-height: 1.65; }
+    :root body .community-post-header { font-size: 12px; }
+    :root body .discovery-card h2, :root body .community-note h2 { font-size: 17px; }
+    :root body .community-feed .feed-heading { padding: 16px 18px 12px; }
+    :root body .community-feed .feed-composer { padding: 14px 18px; font-size: 13px; }
+    :root body #community-posts > .community-post { padding: 18px; }
+    :root body .member-heading-details h1 { font-size: 28px; }
+}
+@media (max-width: 600px) {
+    :root body { font-size: 13px; }
+    :root body h1, :root body .profile-shell h1, :root body .auth-card h1 { font-size: 26px; }
+    :root body h2 { font-size: 20px; }
+    :root body h3 { font-size: 15px; }
+    :root body main p, :root body .Introduction p, :root body .offer p, :root body .ShortIntroAboutUs p { font-size: 13px; line-height: 1.65; }
+    :root body .hero h1 { font-size: 28px; }
+    :root body .hero p { font-size: 13px; }
+    :root body.home-page .hero { min-height: 480px; height: 72svh; padding: 96px 20px 86px; }
+    :root body .Introduction { padding: 28px 16px; gap: 20px; }
+    :root body .offer { padding-inline: 16px; }
+    :root body .offers, :root body .offer-card { padding: 20px; font-size: 15px; }
+    :root body .learn-intro-hero { padding: 20px 18px; }
+    :root body .learn-intro-lead { font-size: 16px; }
+    :root body .learn-topic-card { padding: 18px; }
+    :root body .contact-email { font-size: 17px; }
+    :root body .community-intro h1 { font-size: 24px; }
+    :root body .community-intro p { font-size: 12px; }
+    :root body #feed-title { font-size: 20px; }
+    :root body .community-post > p { font-size: 13px; }
+    :root body #community-posts > .community-post { padding: 16px 14px; }
+    :root body .community-post .post-avatar { width: 32px; height: 32px; }
+    :root body .community-feed .feed-composer { padding: 12px 14px; font-size: 12px; }
+    :root body .composer-avatar { width: 34px; height: 34px; }
+    :root body .profile-page-intro { font-size: 12px; }
+    :root body .profile-editor h2, :root body .profile-settings-header h2 { font-size: 20px; }
+    :root body .profile-learning h2 { font-size: 18px; }
+    :root body .member-heading-details h1 { font-size: 24px; }
+    :root body .footer-brand p, :root body .footer-links a { font-size: 12px; }
+}

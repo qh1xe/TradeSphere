@@ -1,0 +1,43 @@
+.profile-activity { min-width: 0; padding: 24px; background: white; border: 1px solid #dfe5db; border-radius: 12px; }
+.profile-grid > .profile-activity { grid-column: 2; align-self: stretch; contain: size; display: flex; flex-direction: column; }
+.profile-activity [data-activity-posts] { max-height: min(var(--profile-posts-height, 42rem), 70vh); overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; }
+.profile-grid > .profile-activity > [data-activity-posts] { flex: 1; min-height: 0; max-height: none; }
+.profile-grid > .profile-activity > :not([data-activity-posts]) { flex-shrink: 0; }
+.profile-activity [data-activity-posts]:focus-visible { outline: 2px solid #536747; outline-offset: 4px; }
+.profile-activity-tabs { display: flex; gap: 12px; padding-bottom: 20px; }
+.profile-activity-tabs button, [data-activity-more] { padding: 10px 20px; border: 1px solid #b8c6ae; border-radius: 8px; background: #f3f6ef; color: #35482b; cursor: pointer; font: inherit; }
+.profile-activity-tabs button[aria-pressed="true"] { color: white; background: #35482b; }
+/* Use the same card classes as the community feed. */
+.profile-activity .community-post { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+.profile-activity .community-post > p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.profile-activity .community-post time { display: block; }
+.profile-activity .community-post-header { display: flex; align-items: center; }
+.profile-activity .member-profile-link { text-decoration: none; }
+.profile-activity .post-avatar { display: grid; place-items: center; flex-shrink: 0; overflow: hidden; border-radius: 50%; }
+.profile-activity .post-avatar img { width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 50%; }
+.profile-activity .community-post-actions a { color: #31523c; font-size: 12px; font-weight: 600; text-decoration: none; }
+.profile-activity .community-post-actions a:hover { text-decoration: underline; }
+.profile-activity .community-post-actions a:focus-visible { outline: 2px solid #536747; outline-offset: 4px; }
+.profile-repost-note { margin-bottom: 14px; color: #7a857b; font-size: 11px; }
+.profile-activity [hidden] { display: none; }
+.profile-activity .community-post-actions { flex-wrap: wrap; align-items: center; }
+.profile-post-menu { position: relative; margin-left: auto; flex-shrink: 0; }
+.profile-post-menu summary { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 6px; color: #35482b; cursor: pointer; list-style: none; font-size: 26px; line-height: 1; }
+.profile-post-menu summary::-webkit-details-marker { display: none; }
+.profile-post-menu summary:hover, .profile-post-menu[open] summary { background: #f3f6ef; }
+.profile-post-menu summary:focus-visible, .profile-post-menu-options button:focus-visible { outline: 2px solid #536747; outline-offset: 2px; }
+.profile-post-menu-options { position: absolute; top: 100%; right: 0; z-index: 5; min-width: 140px; padding: 6px; background: white; border: 1px solid #dfe5db; border-radius: 8px; box-shadow: 0 6px 20px #0002; }
+.profile-post-menu-options button { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 4px; background: transparent; color: #35482b; text-align: left; font: inherit; font-size: 13px; cursor: pointer; }
+.profile-post-menu-options button:hover { background: #f3f6ef; }
+.profile-post-menu-options button:disabled { opacity: .6; cursor: wait; }
+.profile-post-editor, .profile-post-delete { margin-top: 14px; padding: 12px; background: #f3f6ef; border-radius: 8px; }
+.profile-post-editor label { display: block; font-size: 13px; }
+.profile-post-editor textarea, .profile-post-feedback input { display: block; box-sizing: border-box; width: 100%; margin: 8px 0; padding: 10px; border: 1px solid #b8c6ae; border-radius: 6px; font: inherit; }
+.profile-post-editor textarea { resize: vertical; }
+.profile-post-editor button, .profile-post-delete button { margin: 4px 8px 0 0; padding: 8px 12px; border: 1px solid #b8c6ae; border-radius: 6px; background: white; color: #35482b; font: inherit; cursor: pointer; }
+.profile-post-editor button:disabled, .profile-post-delete button:disabled { opacity: .6; cursor: wait; }
+.profile-post-feedback { font-size: 13px; color: #35482b; }
+@media (max-width: 760px) {
+    .profile-grid > .profile-activity { grid-column: 1 / -1; contain: none; }
+    .profile-grid > .profile-activity > [data-activity-posts] { flex: auto; max-height: min(var(--profile-posts-height, 42rem), 70vh); }
+}

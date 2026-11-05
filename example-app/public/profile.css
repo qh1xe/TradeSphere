@@ -1,5 +1,7 @@
 .profile-shell { max-width: 1080px; margin: auto; }
 .profile-eyebrow { color: #536747; font-size: 12px; letter-spacing: 3px; font-weight: bold; }
+.trusted-trader-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border-radius: 20px; background: #e6f4e7; color: #256539; font: 600 10px/1.3 'Segoe UI', sans-serif; }
+.trusted-trader-badge > span { display: inline-grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; background: #328347; color: white; }
 .profile-shell h1 { font-size: 48px; margin-bottom: 24px; }
 .profile-grid { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; }
 .profile-grid[hidden] { display: none; }
@@ -9,6 +11,10 @@
 .profile-avatar { width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 22px; background: #536747; color: white; display: grid; place-items: center; font-size: 36px; }
 .profile-shell h2 { font-size: 24px; margin: 0 0 12px; overflow-wrap: anywhere; }
 .profile-member, .profile-intro { color: #53604c; font-size: 14px; line-height: 1.6; }
+.profile-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 24px 0; padding: 18px 0; border-top: 1px solid #bdc4b6; border-bottom: 1px solid #bdc4b6; }
+.profile-stats > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.profile-stats dt { font-size: 12px; color: #53604c; }
+.profile-stats dd { order: -1; margin: 0; font-size: 24px; font-weight: 700; color: #35482b; overflow-wrap: anywhere; }
 .profile-intro { margin-bottom: 30px; }
 .profile-email { text-align: left; border-top: 1px solid #aab59f; margin: 28px 0; padding-top: 22px; overflow-wrap: anywhere; font-size: 14px; }
 .profile-email span { font-size: 12px; color: #485640; }
@@ -17,6 +23,46 @@
 .profile-logout:hover { color: white; }
 .profile-editor .auth-field { margin-bottom: 24px; }
 .profile-editor input, .profile-editor textarea { background: #f8f9f5; }
+.profile-settings-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.profile-settings-grid > .profile-editor { min-width: 0; }
+@media (max-width: 900px) { .profile-settings-grid { grid-template-columns: minmax(0, 1fr); } }
+.profile-contacts form + form { margin-top: 28px; padding-top: 24px; border-top: 1px solid #bdc4b6; }
+.profile-contacts p { overflow-wrap: anywhere; line-height: 1.6; }
+.profile-contacts [hidden] { display: none; }
+#contact-status:not(:empty) { border-left: 3px solid #536747; padding: 12px; }
 .profile-editor textarea { width: 100%; padding: 12px; border: 1px solid #899276; border-radius: 5px; color: #20271d; font: 16px/1.5 Arial, sans-serif; resize: vertical; }
 #profile-status:not(:empty) { background: #eef1e9; border-left: 3px solid #536747; padding: 14px; line-height: 1.5; }
 @media (max-width: 760px) { .profile-grid { grid-template-columns: 1fr; } .profile-summary, .profile-editor { padding: 24px; } }
+
+.avatar-picker { padding: 16px; margin-bottom: 20px; border: 1px solid #ccd6d2; border-radius: 12px; }
+.avatar-picker label { display: block; margin: 12px 0 8px; font-weight: 600; }
+.avatar-picker input[type="file"] { display: block; width: 100%; min-width: 0; box-sizing: border-box; padding: 0; border: 0; border-radius: 6px; background: transparent; box-shadow: none; color: #53604c; font-family: inherit; font-size: 12px; line-height: 1.5; }
+.avatar-picker input[type="file"]::file-selector-button { display: block; width: 100%; min-height: 40px; margin: 0 0 6px; padding: 10px 12px; border: 0; border-radius: 6px; background: #536747; color: #fff; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color .15s ease; }
+.avatar-picker input[type="file"]:not(:disabled)::file-selector-button:hover { background: #35482b; }
+.avatar-picker input[type="file"]:focus-visible { outline: 3px solid #536747; outline-offset: 3px; }
+.avatar-picker input[type="file"]:disabled { opacity: .55; }
+.avatar-picker input[type="file"]:disabled::file-selector-button { cursor: not-allowed; }
+.avatar-picker p { font-size: 13px; line-height: 1.5; }
+.avatar-picker button { padding: 9px 14px; cursor: pointer; }
+.avatar-picker button:disabled { opacity: .55; cursor: default; }
+.account-picture { display: inline-flex; width: 64px; height: 64px; border-radius: 50%; background: #dce9e3; align-items: center; justify-content: center; overflow: hidden; }
+.account-picture img, .profile-avatar img, .post-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.post-avatar { overflow: hidden; flex-shrink: 0; }
+
+.avatar-cropper { min-width: 0; margin: 16px 0; padding: 0; border: 0; text-align: left; }
+.avatar-cropper[hidden] { display: none; }
+.avatar-cropper legend { padding: 0 0 12px; font-size: 13px; font-weight: 600; color: #405735; }
+.avatar-cropper > canvas { display: block; width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; margin: auto; border-radius: 50%; background: #dce7d5; }
+.avatar-cropper label { font-size: 12px; }
+.avatar-cropper input[type="range"] { display: block; width: 100%; min-height: 28px; margin: 4px 0; padding: 0; accent-color: #536747; cursor: pointer; }
+.account-picture canvas { width: 100%; height: 100%; border-radius: inherit; }
+
+.profile-learning { margin: 24px 0; padding: 22px 0; border-top: 1px solid #aab59f; border-bottom: 1px solid #aab59f; text-align: left; }
+.profile-shell .profile-learning h2 { font-size: 20px; margin-bottom: 8px; }
+.profile-learning-list { display: grid; gap: 12px; }
+.profile-learning-course { min-width: 0; padding: 14px; background: #eef1e9; border: 1px solid #bdc4b6; border-radius: 10px; }
+.profile-learning-course h3 { margin: 0 0 8px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.profile-learning-course p { margin: 0 0 8px; font-size: 12px; color: #53604c; }
+.profile-learning a { color: #35482b; font-size: 13px; font-weight: 600; }
+.profile-learning-all { display: inline-block; margin-top: 4px; }
+.profile-learning a:focus-visible { outline: 3px solid #536747; outline-offset: 3px; }

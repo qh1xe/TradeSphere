@@ -11,18 +11,20 @@
     @vite('resources/js/app.js')
     <link rel="stylesheet" href="{{ asset('site-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('site-chrome.css') }}">
+    <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('home-hero.css') }}">
 </head>
-<body>
+<body class="home-page">
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
     <div class="navbar-brand">
         <a href="{{ url('home') }}">
-            <img src="{{ asset('pictures/tradesphere-logo.svg') }}" alt="TradeSphere" class="navbar-logo">
+            <img src="{{ asset('pictures/tradesphere-logo-dark.svg') }}" alt="TradeSphere" class="navbar-logo">
         </a>
     </div>
  
     <ul class="navbar-links">
-        <li><a href="{{ url('home') }}">Home</a></li>
+        <li><a class="active" aria-current="page" href="{{ url('home') }}">Home</a></li>
         <li><a href="{{ url('community') }}">Community</a></li>
         <li><a href="{{ url('learn-to-trade') }}">Learn to Trade</a></li>
         <li><a href="{{ url('about-us') }}">About Us</a></li>
@@ -31,91 +33,85 @@
 </nav>
 
  
-<div class="hero-wrap">
-  <div class="hero">
-    <div class="hero-slides">
-      <div class="hero-slide active" style="background-image:url('{{ asset('pictures/hero-1.png') }}')"></div>
-      <div class="hero-slide" style="background-image:url('{{ asset('pictures/hero-2.jpg') }}')"></div>
-      <div class="hero-slide" style="background-image:url('{{ asset('pictures/hero-1.png') }}')"></div>
-      <div class="hero-slide" style="background-image:url('{{ asset('pictures/hero-4.jpg') }}')"></div>
+<div class="home-quote-wrap">
+  <section class="home-quote" aria-labelledby="home-quote-title">
+    <div class="home-quote-orbit" aria-hidden="true"></div>
+    <div class="home-quote-content">
+      <p class="home-quote-eyebrow">A shared perspective on trading</p>
+      <h1 id="home-quote-title">Patience is a<br><em>position too.</em></h1>
+      <p class="home-quote-description">Take a breath. Find your perspective. Connect with a community of traders learning together.</p>
+      <a class="home-quote-link" href="{{ url('community') }}">Explore the community <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="hero-overlay"></div>
-    <div class="hero-box">
-        <div class="hero-content">
-        <h1>Patience is a position too.</h1>
-        <p>Discuss the markets, share your perspective, and connect with a community of traders.</p>
-        </div>
-    </div>
-
-  </div>
+    <div class="home-quote-bottom" aria-hidden="true"><span>TradeSphere / Learn. Share. Grow.</span><span>Take your time. ↓</span></div>
+  </section>
 </div>
 
-<section class="Introduction">
-  <div class="intro-content">
-  <h2>Who we are</h2>
-  <p>We are a group of traders who want to help people get into trading. We want to help new traders with their journey to become advanced and succesfull traders. Our goal is to make your journey easier, not shorter. Trading takes time, and we want to make that time easier for you. </br>
-</p>
-<a href="{{ url('about-us') }}"><span class="underline" >more about us -></span></a>
+<nav class="home-bridge-bar" aria-label="Explore TradeSphere">
+  <div class="home-bridge-inner">
+    <p>Your next step starts here.</p>
+    <a href="{{ url('community') }}">Join the conversation <span aria-hidden="true">↗</span></a>
+    <a href="{{ url('learn-to-trade') }}">Learn the basics <span aria-hidden="true">↗</span></a>
   </div>
-  <img class="intro-image" src="{{ asset('pictures/intro.jpg') }}" alt="About Us">
-</section>
- 
-<section class="offer">
-  <h2>What we offer</h2>
-  <div class="offer-grid">
-    <div class="offer-card">A community to share ideas and ask questions.</div>
-    <div class="offer-card">Conversations with traders at every experience level.</div>
-  </div>
- 
+</nav>
 
-<section class="offers">
-  <h2>Our community</h2>
-  <p>
-    At TradeSphere we dont only aim to help you grow as a trader, but also want to build a helpful and fun community full of traders!
-    Everyone is welcome wether you just started trading or have been doing it for years. In our community everyone and anyone is welcome to join.
-    Its an open space where you can ask any question relating to trading, showing your trades and sharing your thoughts on things that effect the market.
+<main class="home-main">
+  <section class="home-about home-container" aria-labelledby="home-about-title">
+    <div class="home-about-visual">
+      <img src="{{ asset('pictures/intro.jpg') }}" alt="A workspace for studying the markets" loading="lazy">
+      <p class="home-image-caption">A place to learn. People to learn with.</p>
+    </div>
+    <div class="home-about-copy">
+      <p class="home-kicker">01 / Who we are</p>
+      <h2 id="home-about-title">Your journey.<br>Our shared perspective.</h2>
+      <p>We’re a group of traders helping people find their feet in the markets. From your first question to your next breakthrough, there’s room for you here.</p>
+      <p>Our goal is to make your journey easier, not shorter. Trading takes time. We believe that time is better spent learning together.</p>
+      <a class="home-text-link" href="{{ url('about-us') }}">Get to know TradeSphere <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 
-  </br>
-</p>
-  <a href="{{ url('community') }}"><span class="underline" >community page-></span></a>
-  
-</section>
+  <section class="home-offer home-container" aria-labelledby="home-offer-title">
+    <div class="home-section-heading">
+      <p class="home-kicker">What we offer</p>
+      <h2 id="home-offer-title">Two ways to move forward.</h2>
+      <p>Build your understanding, then bring your perspective to the conversation.</p>
+    </div>
+    <div class="home-offer-grid">
+      <a class="home-offer-item" href="{{ url('community') }}"><span class="home-offer-number">01</span><div><h3>A community to grow with</h3><p>Share ideas, ask questions, and talk with traders at every experience level.</p></div><span aria-hidden="true">↗</span></a>
+      <a class="home-offer-item" href="{{ url('learn-to-trade') }}"><span class="home-offer-number">02</span><div><h3>Knowledge to build on</h3><p>Explore the basics through courses and resources curated by our trusted traders.</p></div><span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 
-<section class="offers">
-  <h2>Our learning courses </h2>
-  <p>
-    We have created a learning platfom to make new traders learning journey a lot easier.
-    Our trusted traders have curated a learning course that new traders can use to learn the basics of trading. They also share other resources 
-    that they have used in their learning journey that they know is trustworthy. And thats something that is very important to us.
-    
+  <section class="home-community" aria-labelledby="home-community-title">
+    <div class="home-container home-community-grid">
+      <div class="home-community-copy">
+        <p class="home-kicker">02 / Our community</p>
+        <h2 id="home-community-title">The markets move.<br>The conversation keeps going.</h2>
+        <p>A space for your questions, your trades, and the things you’re noticing in the markets. Everyone is welcome, whether you’re just starting out or have years of experience.</p>
+        <a class="home-button" href="{{ url('community') }}">Explore the community <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="home-community-topics" aria-label="Ways to take part">
+        <div><span>01</span><h3>Ask a question</h3><p>Bring something you’re working through.</p></div>
+        <div><span>02</span><h3>Share your perspective</h3><p>Talk about a trade, an idea, or a lesson learned.</p></div>
+        <div><span>03</span><h3>Find your people</h3><p>Connect with others who share your curiosity.</p></div>
+      </div>
+    </div>
+  </section>
 
-  </br>
-</p>
-  <a href="{{ url('learn-to-trade') }}"><span class="underline" >Our learning page-></span></a>
-  
-</section>
+  <section class="home-learning home-container" aria-labelledby="home-learning-title">
+    <div class="home-learning-copy">
+      <p class="home-kicker">03 / Our learning courses</p>
+      <h2 id="home-learning-title">Start with the basics.<br>Keep your curiosity.</h2>
+      <p>Make sense of trading, one step at a time. Our trusted traders have curated courses to help new traders build their foundations, alongside resources they’ve used in their own learning journeys.</p>
+      <a class="home-text-link" href="{{ url('learn-to-trade') }}">Explore the learning platform <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-learning-visual">
+      <img src="{{ asset('pictures/offer-2.jpg') }}" alt="Learning about trading and the financial markets" loading="lazy">
+      <div class="home-learning-note"><span>Keep building</span><strong>One idea at a time.</strong></div>
+    </div>
+  </section>
+</main>
 
 
-
-
-
- 
-
-
-</section>
-
-<script>
-  // Hero slideshow
-  const slides = document.querySelectorAll('.hero-slide');
-  let currentSlide = 0;
-  if (slides.length > 1) {
-    setInterval(() => {
-      slides[currentSlide].classList.remove('active');
-      currentSlide = (currentSlide + 1) % slides.length;
-      slides[currentSlide].classList.add('active');
-    }, 4000);
-  }
-</script>
 
 <!-- Footer -->
 <footer class="site-footer">
@@ -127,17 +123,16 @@
 
     <div class="footer-links">
       <h4>Explore</h4>
-      <a href="#">Home</a>
-      <a href="#">Community</a>
+      <a href="{{ url('home') }}">Home</a>
+      <a href="{{ url('community') }}">Community</a>
       <a href="{{ url('learn-to-trade') }}">Learn to Trade</a>
-      <a href="#">About us</a>
+      <a href="{{ url('about-us') }}">About us</a>
     </div>
 
     <div class="footer-links">
       <h4>Support</h4>
-      <a href="#">Help centre</a>
-      <a href="#">Contact us</a>
-      <a href="#">FAQ</a>
+      <a href="{{ route('contact') }}">Contact us</a>
+      <a href="{{ route('faq') }}">FAQ</a>
     </div>
 
     <div class="footer-links">
