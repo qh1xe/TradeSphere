@@ -1,0 +1,60 @@
+{
+  "name": "TradeSphere - Disciplined Trading Community & Academy",
+  "short_name": "TradeSphere",
+  "description": "Zero-noise educational community, structured roadmaps, and verified peer mentorship for disciplined traders.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e17",
+  "theme_color": "#06b6d4",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["finance", "education", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Trading Basics",
+      "short_name": "Basics",
+      "description": "Foundational market mechanics and beginner curricula",
+      "url": "/learntrading/trading-basics",
+      "icons": [{ "src": "/icons/shortcut-basics.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Market Structure",
+      "short_name": "Order Flow",
+      "description": "Deconstruct resting order books, sweeps, and liquidity pools",
+      "url": "/learntrading/market-structure",
+      "icons": [{ "src": "/icons/shortcut-market.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "My Profile",
+      "short_name": "Profile",
+      "description": "View trader identity, learning telemetry, and account settings",
+      "url": "/profile",
+      "icons": [{ "src": "/icons/shortcut-profile.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Create Post",
+      "short_name": "New Post",
+      "description": "Submit a trade review or start a disciplined community discussion",
+      "url": "/community/new",
+      "icons": [{ "src": "/icons/shortcut-post.png", "sizes": "96x96" }]
+    }
+  ]
+}

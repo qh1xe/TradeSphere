@@ -36,6 +36,8 @@ class ContactController extends Controller
             return back()->withInput()->withErrors(['delivery' => 'Your message could not be sent. Please try again or email tradesphere@info.com directly.']);
         }
 
-        return redirect()->route('contact')->with('contact_sent', true);
+        $destination = $request->input('return_to') === 'about' ? url('/about-us#inquiry') : route('contact');
+
+        return redirect()->to($destination)->with('contact_sent', true);
     }
 }

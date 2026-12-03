@@ -28,6 +28,7 @@ Route::get('/about-us', function () {
 Route::get('/community', function () {
     return view('community'); // resources/views/aboutUs.blade.php
 });
+Route::redirect('/community/new', '/community?compose=1');
 
 
 Route::view('/contact-us', 'contact')->name('contact');
@@ -35,6 +36,7 @@ Route::view('/faq', 'faq')->name('faq');
 Route::post('/contact-us', [\App\Http\Controllers\ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.send');
 Route::view('/learn-to-trade', 'learnToTrade');
 Route::view('/learn-to-trade/courses', 'courses')->name('course.library');
+Route::redirect('/courses', '/learn-to-trade/courses');
 Route::get('/learntrading', fn () => view('learntrading', ['courseId' => 'trading-basics', 'course' => config('courses.trading-basics')]))->name('courses');
 Route::get('/learntrading/{courseId}', function (string $courseId) {
     $course = config('courses')[$courseId] ?? null;
@@ -53,3 +55,12 @@ Route::view('/forgot-password', 'password-recovery', ['reset' => false])->name('
 Route::view('/reset-password', 'password-recovery', ['reset' => true])->name('password.reset');
 Route::get('/members/{member}', fn (string $member) => view('member', ['member' => $member]))
     ->whereUuid('member')->name('member');
+
+Route::view('/questions-answers', 'community', ['questionsPage' => true])->name('questions');
+Route::view('/mentors', 'mentors')->name('mentors');
+Route::view('/guidelines', 'guidelines')->name('guidelines');
+Route::redirect('/learning-space', '/learn-to-trade/courses');
+Route::redirect('/community-feed', '/community');
+Route::redirect('/about-contact', '/about-us');
+Route::redirect('/auth', '/login');
+Route::redirect('/learning', '/learn-to-trade/courses');

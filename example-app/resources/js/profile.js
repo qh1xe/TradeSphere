@@ -1,4 +1,5 @@
 import { initializeProfileActivity } from './profile-activity';
+import { initializeProfileLearning } from './profile-learning';
 import { initializeSocialEditor } from './social-links.mjs';
 import { initializeProfileStats } from './profile-stats.mjs';
 import { trustedTraders, trustedTraderBadge } from './trusted-traders.mjs';
@@ -88,6 +89,10 @@ async function initializeProfile() {
         if (save) save.disabled = false;
         showStatus('');
         initializeProfileStats(document.querySelector('.profile-stats'), client, user.id);
+        initializeProfileLearning(document.querySelector('[data-profile-learning]'), client, user.id);
+        document.querySelector('[data-open-owner-panel]')?.addEventListener('click', () => {
+            document.getElementById('owner-panel').open = true;
+        });
         const activity = document.querySelector('[data-profile-activity]');
         if (activity) initializeProfileActivity(activity, client, user.id, user.id);
         // Optional moderation setup must never prevent the account form from loading.

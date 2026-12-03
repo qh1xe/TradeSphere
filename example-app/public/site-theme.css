@@ -7,7 +7,7 @@ body:not(.community-page) h1 { font-size:clamp(30px,4.5vw,52px); }
 body:not(.community-page) h2 { font-size:clamp(24px,3vw,32px); }
 body:not(.community-page) p { line-height:1.75; }
 body:not(.community-page) :is(input,textarea,select,button,label) { font-family:inherit; }
-body:not(.community-page) :is(main,.Introduction,.offer,.ShortIntroAboutUs) a:not(.learning-action) { color:var(--ts-green); text-underline-offset:4px; }
+body:not(.community-page) :is(main,.Introduction,.offer,.ShortIntroAboutUs) a:not(.learning-action,.platform-primary) { color:var(--ts-green); text-underline-offset:4px; }
 body:not(.community-page) :is(button,a,input,textarea,select):focus-visible { outline:3px solid #6b8961; outline-offset:4px; }
 /* Home */
 .hero-wrap { max-width:1280px; margin:auto; padding:32px 24px 0; }

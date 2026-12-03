@@ -7,12 +7,13 @@
     <link rel="stylesheet" href="{{ asset('site-theme.css') }}"><link rel="stylesheet" href="{{ asset('site-chrome.css') }}">
     @vite('resources/js/app.js')
     <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+    @include('partials.theme')
 </head>
 <body class="auth-page">
 <nav class="navbar" aria-label="Main navigation">
     <div class="navbar-brand">
         <a href="{{ url('home') }}">
-            <img src="{{ asset('pictures/tradesphere-logo-dark.svg') }}" alt="TradeSphere" class="navbar-logo">
+            @include('partials.navbar-logo')
         </a>
     </div>
  

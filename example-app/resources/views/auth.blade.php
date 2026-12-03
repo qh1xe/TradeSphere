@@ -13,26 +13,25 @@
     <link rel="stylesheet" href="{{ asset('site-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('site-chrome.css') }}">
     <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('terminal.css') }}">
+    @include('partials.theme')
 </head>
-<body class="auth-page">
-<nav class="navbar" aria-label="Main navigation">
-    <div class="navbar-brand">
-        <a href="{{ url('home') }}">
-            <img src="{{ asset('pictures/tradesphere-logo-dark.svg') }}" alt="TradeSphere" class="navbar-logo">
-        </a>
-    </div>
- 
-    <ul class="navbar-links">
-        <li><a href="{{ url('home') }}">Home</a></li>
-        <li><a href="{{ url('community') }}">Community</a></li>
-        <li><a href="{{ url('learn-to-trade') }}">Learn to Trade</a></li>
-        <li><a href="{{ url('about-us') }}">About Us</a></li>
-        <li><a data-account-link href="{{ url('login-register') }}" class="active" aria-current="page">Login/Register</a></li>
-    </ul>
-</nav>
+<body class="auth-page terminal-page platform-auth">
+@include('partials.terminal-nav')
 
     <main>
+        <div class="platform-auth-shell">
+            <aside class="platform-auth-intro" aria-labelledby="auth-intro-title">
+                <p class="platform-label">TradeSphere community</p>
+                <h2 id="auth-intro-title">Build your trading skills with other traders.</h2>
+                <p>Sign in to pick up where you left off and take part in the community.</p>
+                <ul><li>Save and resume course progress</li><li>Ask questions and share trade reviews</li><li>Connect with trusted traders</li></ul>
+            </aside>
         <section class="auth-card" aria-labelledby="auth-title">
+            <nav class="platform-auth-tabs" aria-label="Account access">
+                <a href="{{ route('login') }}" @unless($register) aria-current="page" @endunless>Sign in</a>
+                <a href="{{ route('register') }}" @if($register) aria-current="page" @endif>Create account</a>
+            </nav>
             <h1 id="auth-title">{{ $register ? 'Register' : 'Log in' }}</h1>
             <form id="auth-form" data-mode="{{ $register ? 'register' : 'login' }}" aria-describedby="auth-note">
                 @if ($register)
@@ -90,6 +89,7 @@
                 <button type="button" id="auth-signout">Log out</button>
             </div>
         </section>
+    </div>
     </main>
 
 <footer class="site-footer">

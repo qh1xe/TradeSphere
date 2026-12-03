@@ -1,0 +1,494 @@
+:root {
+    --theme-bg: #0b0f18;
+    --theme-panel: #121722;
+    --theme-input: #1a2231;
+    --theme-line: #303b50;
+    --theme-ink: #f0f3fa;
+    --theme-muted: #aab7cb;
+    --theme-accent: #64d1ff;
+    --theme-button: #43c7fb;
+    --theme-button-hover: #8bddff;
+    --theme-on-button: #09202e;
+    --theme-soft: #1c2b42;
+    --theme-error: #ffaaa6;
+    --theme-error-bg: #3a242d;
+    --theme-success: #8de1bc;
+    --theme-success-bg: #17372f;
+    --theme-warning: #f1cf87;
+    --theme-warning-bg: #332a24;
+}
+
+/* The compact control stays in reach without moving page content. */
+:root body .site-theme-toggle {
+    position: fixed;
+    z-index: 49;
+    inset-inline-end: max(8px, env(safe-area-inset-right));
+    inset-block-start: clamp(158px, 38dvh, 60dvh);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #bccbde;
+    border-radius: 10px;
+    background: #f2f6ff;
+    color: #174661;
+    box-shadow: 0 3px 10px #0002;
+    font: 24px/1 'Segoe UI Symbol', system-ui, sans-serif;
+    cursor: pointer;
+}
+:root body .site-theme-toggle:hover { background: #dae9fc; }
+:root body .site-theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:root[data-theme="dark"] body .site-theme-toggle {
+    border-color: var(--theme-line);
+    background: var(--theme-panel);
+    color: var(--theme-accent);
+}
+:root[data-theme="dark"] body .site-theme-toggle:hover { background: var(--theme-soft); }
+
+/* Shared surfaces and browser-native controls. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    background: var(--theme-bg);
+    --ts-bg: var(--theme-bg);
+    --ts-ink: var(--theme-ink);
+    --ts-muted: var(--theme-muted);
+    --ts-line: var(--theme-line);
+    --ts-green: var(--theme-accent);
+    --ts-soft: var(--theme-soft);
+}
+:root[data-theme="dark"] body {
+    background: var(--theme-bg);
+    color: var(--theme-ink);
+    accent-color: var(--theme-button);
+}
+:root[data-theme="dark"] body.terminal-page {
+    --terminal-bg: var(--theme-bg);
+    --terminal-panel: var(--theme-panel);
+    --terminal-input: var(--theme-input);
+    --terminal-line: var(--theme-line);
+    --terminal-ink: var(--theme-ink);
+    --terminal-muted: var(--theme-muted);
+    --terminal-accent: var(--theme-accent);
+    --terminal-button: var(--theme-button);
+    --terminal-on-button: var(--theme-on-button);
+    --terminal-soft: var(--theme-soft);
+}
+:root[data-theme="dark"] body :is(a, button, summary, input, textarea, select):focus-visible { outline-color: var(--theme-accent); }
+:root[data-theme="dark"] body :is(input, textarea, select):not([type="file"], [type="checkbox"], [type="radio"], [type="range"], [type="hidden"]) {
+    background: var(--theme-input);
+    border-color: var(--theme-line);
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body :is(input, textarea)::placeholder { color: var(--theme-muted); opacity: 1; }
+:root[data-theme="dark"] body :is(main, dialog, [popover]) label { color: var(--theme-muted); }
+:root[data-theme="dark"] body :is(
+    dialog,
+    [popover],
+    #community-signin-dialog,
+    #member-signin-dialog,
+    #member-profile-dialog,
+    #post-dialog,
+    #delete-post-dialog,
+    #edit-post-dialog,
+    #delete-comment-dialog,
+    #moderation-dialog,
+    #lesson-dialog
+) {
+    background: var(--theme-panel);
+    border-color: var(--theme-line);
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body :is(dialog, #community-signin-dialog, #member-signin-dialog, #lesson-dialog)::backdrop { background: #04070dc7; }
+:root[data-theme="dark"] body :is(#delete-post-description, #delete-comment-description) { color: var(--theme-muted); }
+:root[data-theme="dark"] body :is(dialog, [popover]) a { color: var(--theme-accent); }
+:root[data-theme="dark"] body progress { accent-color: var(--theme-button); }
+
+/* Main navigation, menus and footer. */
+:root[data-theme="dark"] body :is(.navbar, .navbar.navbar-scrolled, .navbar-links, .site-footer) {
+    background: var(--theme-panel);
+    border-color: var(--theme-line);
+}
+:root[data-theme="dark"] body :is(.footer-brand p, .footer-links a, .footer-bottom, .footer-legal a, .navbar-links li a) { color: var(--theme-muted); }
+:root[data-theme="dark"] body .footer-links h4 { color: var(--theme-ink); }
+:root[data-theme="dark"] body .footer-top { border-color: var(--theme-line); }
+:root[data-theme="dark"] body .navbar-links li a:is(:hover, .active) { background: var(--theme-soft); color: var(--theme-accent); }
+:root[data-theme="dark"] body :is(.navbar-toggle, .navbar-links li:last-child a) {
+    background: var(--theme-input);
+    border-color: var(--theme-line);
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body :is(.navbar-toggle:hover, .navbar-open .navbar-toggle, .navbar-links li:last-child a:hover) {
+    background: var(--theme-soft);
+    color: var(--theme-accent);
+}
+/* Use the existing wordmark that matches the selected background. */
+:root:not([data-theme="dark"]) body .navbar-logo-for-dark,
+:root[data-theme="dark"] body .navbar-logo-for-light { display: none; }
+
+/* Home, FAQ and learning pages. */
+:root[data-theme="dark"] body.home-page {
+    --ts-bg: var(--theme-bg);
+    --ts-line: var(--theme-line);
+}
+:root[data-theme="dark"] body.home-page :is(.home-main, .home-quote-wrap) { background: var(--theme-bg); }
+:root[data-theme="dark"] body.home-page :is(.home-quote, .home-community) { background: var(--theme-panel); color: var(--theme-ink); }
+:root[data-theme="dark"] body.home-page :is(.home-bridge-bar, .home-image-caption, .home-learning-note) { background: var(--theme-soft); color: var(--theme-ink); }
+:root[data-theme="dark"] body.home-page :is(.home-bridge-bar, .home-bridge-inner a, .home-main .home-offer-item, .home-community-topics > div) { border-color: var(--theme-line); }
+:root[data-theme="dark"] body.home-page :is(
+    .home-kicker,
+    .home-quote h1 em,
+    .home-main .home-text-link,
+    .home-bridge-inner a,
+    .home-offer-number,
+    .home-community-topics span
+) { color: var(--theme-accent); }
+:root[data-theme="dark"] body.home-page :is(
+    .home-quote-eyebrow,
+    .home-quote-description,
+    .home-quote-bottom,
+    .home-bridge-inner p,
+    .home-main p:not(.home-kicker, .home-image-caption),
+    .home-learning-note span
+) { color: var(--theme-muted); }
+:root[data-theme="dark"] body.home-page :is(.home-quote h1, .home-main .home-offer-item, .home-learning-note strong) { color: var(--theme-ink); }
+:root[data-theme="dark"] body.home-page .home-quote-orbit { border-color: #64d1ff25; box-shadow: 0 0 0 100px #64d1ff09, 0 0 0 200px #64d1ff05; }
+
+:root[data-theme="dark"] body :is(
+    .faq-heading,
+    .faq-item,
+    .learn-intro-page .learn-intro-hero,
+    .learn-topic-card,
+    .course-library-page .course-catalog-grid > .learn-topic-card,
+    .course-module
+) {
+    background: var(--theme-panel);
+    border-color: var(--theme-line);
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body :is(
+    .faq-contact,
+    .learn-approach[aria-labelledby],
+    .learn-topics[aria-labelledby="available-courses-title"],
+    .library-community-help,
+    .learn-topic-number,
+    .library-card-format,
+    .course-coming-status,
+    .lesson-button,
+    .course-library-track .course-upcoming,
+    #close-lesson
+) {
+    background: var(--theme-soft);
+    border-color: var(--theme-line);
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body :is(.faq-item summary:hover, .lesson-button:hover) { background: var(--theme-input); }
+:root[data-theme="dark"] body :is(
+    .faq-heading p,
+    .faq-item p,
+    .faq-contact p,
+    .learn-intro-page .learn-intro-hero p,
+    .library-hero-note,
+    .course-toolbar p,
+    .learning-shell #save-status
+) { color: var(--theme-muted); }
+:root[data-theme="dark"] body :is(
+    .faq-heading .faq-eyebrow,
+    .learn-intro-page .learn-intro-hero .learn-eyebrow,
+    .learn-eyebrow,
+    .library-card-number
+) { color: var(--theme-accent); }
+:root[data-theme="dark"] body :is(.library-hero-note, #course-player) { border-color: var(--theme-line); }
+:root[data-theme="dark"] body #course-player { background: var(--theme-panel); }
+
+/* Account, profiles, and the controls rendered by feed JavaScript. */
+:root[data-theme="dark"] body :is(
+    .auth-card,
+    .profile-summary,
+    .profile-editor,
+    .profile-about-dropdown,
+    .profile-page .profile-contacts > form,
+    .profile-activity,
+    .member-page .profile-activity .community-post,
+    .profile-post-menu-options,
+    .post-options-dropdown
+) {
+    background: var(--theme-panel);
+    border-color: var(--theme-line);
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body .profile-page .profile-summary { border-top-color: var(--theme-accent); }
+:root[data-theme="dark"] body :is(
+    .member-page .member-profile-card,
+    .member-page .member-stats,
+    .profile-email,
+    .profile-activity-tabs,
+    .profile-page .profile-activity .community-post,
+    .community-post-actions,
+    .post-comments,
+    .profile-section-links a
+) {
+    border-color: var(--theme-line);
+}
+:root[data-theme="dark"] body :is(.member-page .profile-activity, .profile-page .profile-activity .community-post) { background: transparent; }
+:root[data-theme="dark"] body :is(
+    .auth-status,
+    .identity-edit-form,
+    .profile-page .profile-learning-course,
+    .account-picture,
+    .member-page .account-picture,
+    .avatar-cropper > canvas,
+    .post-avatar,
+    .profile-post-editor,
+    .profile-post-delete,
+    .owner-panel,
+    .community-page .community-picker [data-community-results] button,
+    #post-form .community-picker button,
+    #profile-status:not(:empty)
+) {
+    background: var(--theme-soft);
+    color: var(--theme-ink);
+    border-color: var(--theme-line);
+}
+:root[data-theme="dark"] body :is(
+    .auth-divider,
+    .auth-note,
+    .identity-edit-hint,
+    .profile-page-intro,
+    .profile-card-label,
+    .profile-page #profile-handle,
+    .member-page [data-member-handle],
+    .member-stats dt,
+    .member-page .member-about h3,
+    .profile-page .profile-activity .community-post time,
+    .community-post time,
+    .community-post > p,
+    .community-picker [role="status"],
+    #post-photo-help
+) {
+    color: var(--theme-muted);
+}
+:root[data-theme="dark"] body :is(
+    .profile-about-dropdown > summary,
+    .profile-page .profile-contacts h3,
+    .member-stats dd,
+    .post-options summary,
+    .profile-post-menu summary,
+    .owner-panel > summary span
+) {
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body :is(
+    .auth-card .auth-google,
+    .profile-section-links a,
+    .profile-page .identity-edit-actions [data-identity-cancel],
+    .member-page [data-member-message],
+    .profile-post-editor button,
+    .profile-post-delete button,
+    [data-activity-more],
+    .owner-panel button,
+    .owner-content-menu button,
+    .community-post-actions button,
+    .profile-page .profile-logout
+) {
+    background: var(--theme-input);
+    border-color: var(--theme-line);
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body :is(
+    .auth-card .auth-google:hover,
+    .profile-section-links a:hover,
+    .profile-identity-editor > summary:hover,
+    .profile-about-dropdown > summary:hover,
+    .profile-page .profile-logout:hover,
+    .member-socials a:hover,
+    .member-page [data-member-message]:hover,
+    .profile-post-menu summary:hover,
+    .profile-post-menu-options button:hover,
+    .post-options-dropdown button:hover,
+    .owner-panel button:hover,
+    .community-post-actions button:hover
+) {
+    background: var(--theme-soft);
+    color: var(--theme-accent);
+}
+:root[data-theme="dark"] body :is(
+    .profile-page .profile-activity-tabs button,
+    .member-page .profile-activity-tabs button,
+    .profile-post-menu-options button,
+    .post-options-dropdown button,
+    .owner-content-menu summary
+) { color: var(--theme-muted); }
+:root[data-theme="dark"] body :is(.profile-page .profile-activity-tabs button[aria-pressed="true"], .member-page .profile-activity-tabs button[aria-pressed="true"]) {
+    border-color: var(--theme-accent);
+    color: var(--theme-accent);
+}
+:root[data-theme="dark"] body :is(.signin-dialog-actions button, #cancel-delete-post, #cancel-delete-comment, .resource-edit-dialog button, #moderation-dialog button) {
+    background: var(--theme-input);
+    border-color: var(--theme-line);
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body .trusted-trader-badge { background: var(--theme-success-bg); color: var(--theme-success); }
+:root[data-theme="dark"] body .verified-staff-badge:not(.trusted-trader-badge) { background: var(--theme-soft); color: var(--theme-accent); }
+:root[data-theme="dark"] body .moderation-notices { background: var(--theme-warning-bg); color: var(--theme-warning); border-color: #665539; }
+
+/* Messaging surfaces, including menus and dialogs created after sign-in. */
+:root[data-theme="dark"] body.messages-page .messages-shell.has-member-messaging { background: var(--theme-bg); }
+:root[data-theme="dark"] body.messages-page :is(
+    .messages-placeholder,
+    .member-messaging,
+    .member-message-chat > header,
+    [data-message-compose],
+    .message-attachment-options,
+    .message-options .message-actions,
+    .message-action-dialog.is-reaction-dialog,
+    [data-message-thread] .messages-bubble
+) {
+    background: var(--theme-panel);
+    border-color: var(--theme-line);
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body.messages-page :is(.member-message-sidebar, .member-message-chat) {
+    background: var(--theme-bg);
+    border-color: var(--theme-line);
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body.messages-page :is(
+    .member-conversation[aria-pressed="true"],
+    .member-conversation:hover,
+    .message-reply-context,
+    .message-quote,
+    .is-sent .message-quote,
+    .message-options[open] > summary,
+    [data-message-thread] .messages-bubble.is-sent
+) {
+    background: var(--theme-soft);
+    border-color: var(--theme-line);
+    box-shadow: none;
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body.messages-page :is(
+    .member-messaging button,
+    .message-attachment-menu > summary,
+    .message-action-dialog button,
+    .message-recipient-avatar,
+    .member-conversation .conversation-initial,
+    .message-reactions span,
+    [data-message-thread] .messages-bubble.is-deleted
+) {
+    background-color: var(--theme-input);
+    border-color: var(--theme-line);
+    color: var(--theme-ink);
+}
+:root[data-theme="dark"] body.messages-page :is(.member-messaging .member-conversation, .message-options .message-actions button) { background: transparent; }
+:root[data-theme="dark"] body.messages-page :is(
+    .member-messaging .member-conversation:hover,
+    .member-messaging .member-conversation[aria-pressed="true"],
+    .message-options .message-actions button:hover,
+    .message-attachment-menu[open] > summary,
+    .message-action-dialog button[aria-pressed="true"],
+    .message-action-dialog button:hover,
+    [data-message-compose] [data-add-picture]:hover
+) {
+    background: var(--theme-soft);
+    color: var(--theme-accent);
+}
+:root[data-theme="dark"] body.messages-page :is(
+    .messages-placeholder p,
+    .member-conversation small,
+    [data-message-handle],
+    [data-message-compose] small,
+    [data-message-thread] time,
+    [data-message-thread] .messages-bubble.is-deleted
+) { color: var(--theme-muted); }
+
+:root[data-theme="dark"] body.messages-page :is(.member-message-sidebar h1, .member-message-chat h2, .member-conversation strong) { color: var(--theme-ink); }
+:root[data-theme="dark"] body.messages-page :is(
+    .member-message-sidebar h1 span,
+    .member-message-sidebar h2,
+    .member-message-sidebar label,
+    .member-message-sidebar [role="status"],
+    .member-message-sidebar [data-message-inbox] > p,
+    .member-conversation span,
+    .reaction-results,
+    .message-options > summary,
+    [data-message-compose] [data-add-picture] small
+) { color: var(--theme-muted); }
+:root[data-theme="dark"] body.messages-page main .member-messaging .member-message-sidebar > a,
+:root[data-theme="dark"] body.messages-page [data-message-compose] [data-add-picture] { color: var(--theme-accent); }
+:root[data-theme="dark"] body.messages-page .member-messaging .message-react-trigger {
+    background: transparent;
+    color: var(--theme-muted);
+}
+:root[data-theme="dark"] body.messages-page .member-message-sidebar input::placeholder { color: var(--theme-muted); }
+
+/* Active actions and status feedback use consistent contrast across pages. */
+:root[data-theme="dark"] body :is(
+    .home-quote-link,
+    .home-main .home-button,
+    .faq-contact a,
+    .learning-action,
+    .library-browse-link,
+    .learn-intro-page .learn-intro-hero .learning-action,
+    .profile-settings-button,
+    .member-page [data-member-follow],
+    .auth-card button[type="submit"],
+    .profile-editor button[type="submit"],
+    .signin-dialog-actions a,
+    #post-form > button[type="submit"],
+    #edit-post-form button[type="submit"],
+    .post-comments button[type="submit"],
+    .resource-form button[type="submit"],
+    #moderation-dialog [type="submit"],
+    .member-message-sidebar form button,
+    [data-message-compose] button[type="submit"],
+    .community-post-actions button[aria-pressed="true"]
+) {
+    background: var(--theme-button);
+    border-color: transparent;
+    color: var(--theme-on-button);
+}
+:root[data-theme="dark"] body :is(
+    .home-quote-link,
+    .home-main .home-button,
+    .faq-contact a,
+    .learning-action,
+    .library-browse-link,
+    .profile-settings-button,
+    .auth-card button[type="submit"],
+    .contact-form-card button,
+    .member-message-sidebar form button,
+    [data-message-compose] button[type="submit"]
+):hover {
+    background: var(--theme-button-hover);
+    color: var(--theme-on-button);
+}
+:root[data-theme="dark"] body .learn-intro-page .learn-intro-hero [data-beginner-course] { background: transparent; border-color: var(--theme-line); color: var(--theme-accent); }
+:root[data-theme="dark"] body :is(#confirm-delete-post, #confirm-delete-comment) { background: var(--theme-error-bg); color: var(--theme-error); }
+:root[data-theme="dark"] body :is(
+    .auth-field-error,
+    .contact-errors,
+    #post-error,
+    #edit-post-error,
+    #delete-post-error,
+    #delete-comment-error,
+    #moderation-dialog [role="alert"],
+    .resource-edit-dialog [role="alert"],
+    .post-options-dropdown .comment-delete
+) { color: var(--theme-error); }
+:root[data-theme="dark"] body .contact-errors { background: var(--theme-error-bg); }
+:root[data-theme="dark"] body .contact-success { background: var(--theme-success-bg); color: var(--theme-success); }
+:root[data-theme="dark"] body :is(input, textarea)[aria-invalid="true"] { border-color: var(--theme-error); }
+
+/* About and Contact use the same palette as the community terminal. */
+:root[data-theme="dark"] body .terminal-info-hero {
+    background: linear-gradient(118deg, var(--theme-panel) 52%, var(--theme-soft));
+}
+:root[data-theme="dark"] body .contact-form-card button { color: var(--theme-on-button); }
+:root[data-theme="dark"] body .avatar-picker input::file-selector-button {
+    background: var(--theme-button);
+    color: var(--theme-on-button);
+}

@@ -24,16 +24,17 @@ export function initializeProfileLearning(root, client, userId) {
                 ? 'Revisit course →' : progress.started ? 'Continue course →' : 'Start course →';
             if (progress.completed) completed++;
         }
-        root.querySelector('[data-learning-summary]').textContent = `${completed} of ${cards.length} courses completed`;
+        const summary = root.querySelector('[data-learning-summary]');
+        if (summary) summary.textContent = `${completed} of ${cards.length} courses completed`;
     }
     render();
     const note = root.querySelector('[data-learning-note]');
-    note.textContent = 'Checking your saved account progress…';
-    Promise.resolve().then(() => restoreProgress(client, userId, localStorage)).then(() => {
+    if (userId && note) note.textContent = 'Checking your saved account progress…';
+    if (userId) Promise.resolve().then(() => restoreProgress(client, userId, localStorage)).then(() => {
         render();
-        note.textContent = 'Account progress synced.';
+        if (note) note.textContent = 'Account progress synced.';
     }).catch(() => {
-        note.textContent = 'Account sync unavailable. Showing progress saved in this browser.';
+        if (note) note.textContent = 'Account sync unavailable. Showing progress saved in this browser.';
     });
     window.addEventListener('pageshow', render);
     window.addEventListener('storage', render);

@@ -12,16 +12,23 @@ import { PHOTO_BUCKET, validatePhoto, publishPost } from './post-photo.mjs';
 import { editPost, deletePost, postEditError } from './post-management.mjs';
 import { deleteOwnComment } from './comment-management.mjs';
 import { initializeResources } from './community-resources';
+import { initializeProfileLearning } from './profile-learning';
+import { initializeDiscussionComposer } from './discussion-composer';
 
 if (document.querySelector('#community-posts')) {
     const $ = (selector) => document.querySelector(selector);
     const status = $('#community-status');
+    const questionsPage = $("[data-feed-page]")?.dataset.feedPage === "questions";
+    const draft = $('#community-draft');
+    const discussion = questionsPage ? null : initializeDiscussionComposer($('#post-form'));
+    const entry = new URLSearchParams(location.search);
     let moderation, postCommunityPicker;
     let staff = new Set();
     let trusted = null;
     let reposts = null;
     let client, user, posts = [], people = [], follows = [];
     let communityCounts;
+    let feedLoaded = false;
     let communityRegistry;
     const getCount = slug => communityCounts?.get(slug) ?? (communityCounts ? 0 : undefined);
     const requireSignIn = () => {
@@ -57,10 +64,16 @@ if (document.querySelector('#community-posts')) {
             ++generation;
             post.comments = post.comments.filter(item => item.id !== comment.id);
             row.remove();
+            renderMetrics();
             toggle.textContent = `Comments ${post.comments.length}`;
             pendingComment = null;
             commentDialog.close();
-            toggle.focus();
+            if (view === 'discussed' && post.comments.length === 0) {
+                render();
+                $('#feed-title').focus();
+            } else {
+                toggle.focus();
+            }
             status.textContent = 'Comment deleted.';
         } catch (error) { $('#delete-comment-error').textContent = error.message; }
         finally {
@@ -78,6 +91,7 @@ if (document.querySelector('#community-posts')) {
         const menu = document.querySelector('.post-options[open]');
         if (menu) { menu.open = false; menu.querySelector('summary').focus(); }
     });
+    const questionTag = '#questions ';
     const postFields = '*,post_likes(user_id),comments(id,user_id,body,created_at)';
     function clearPhoto() {
         if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -95,6 +109,8 @@ if (document.querySelector('#community-posts')) {
             if (!file) { clearPhoto(); return; }
             previewUrl = URL.createObjectURL(file);
             $('#post-photo-image').src = previewUrl;
+            const chartName = $('[data-chart-name]');
+            if (chartName) chartName.textContent = file.name;
             $('#post-photo-preview').hidden = false;
         } catch (error) { clearPhoto(); $('#post-error').textContent = error.message; }
     });
@@ -149,7 +165,14 @@ if (document.querySelector('#community-posts')) {
         });
         return node;
     };
+    function renderMetrics() {
+        if (!feedLoaded) return;
+        $('[data-discussion-count]').textContent = posts.length.toLocaleString();
+        $('[data-reply-count]').textContent = posts.filter(post => post.comments.length > 0).length.toLocaleString();
+    }
+
     function render() {
+        renderMetrics();
         const discovery = $('[data-popular-communities]');
         discovery.replaceChildren();
         if (communityCounts && communityRegistry) {
@@ -167,7 +190,7 @@ if (document.querySelector('#community-posts')) {
         const search = $('#community-search').value.trim().toLowerCase();
         const visible = filterPosts(posts, {topic, author, view, follows, search, name});
         $('#community-posts').replaceChildren();
-        $('#feed-title').textContent = author ? `Posts by ${name(author)}` : topic ? `#${topic}` : ({home: 'Community', popular: 'Popular posts', updates: 'Updates from people you follow', explore: 'Explore communities', resources:'Resources'})[view];
+        $('#feed-title').textContent = author ? `Posts by ${name(author)}` : topic ? `#${topic}` : ({home: questionsPage ? 'Questions' : 'Discussions', discussed: questionsPage ? 'Questions with replies' : 'Discussions with replies', popular: 'Popular posts', updates: 'Updates from people you follow', explore: 'Explore communities', resources:'Resources'})[view];
         $('#community-resources').hidden = view !== 'resources';
         $('#community-posts').hidden = view === 'resources';
         $('#community-search').hidden = view === 'resources';
@@ -185,7 +208,9 @@ if (document.querySelector('#community-posts')) {
         $('#community-explore').hidden = view !== 'explore';
         document.querySelectorAll('[data-feed]').forEach(node => node.setAttribute('aria-current', node.dataset.feed === view ? 'page' : 'false'));
         document.querySelectorAll('[data-topic]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.topic === topic)));
-        status.textContent = visible.length ? '' : 'No posts here yet. Try another topic, follow someone, or start a conversation.';
+        status.textContent = !feedLoaded ? 'Loading community…' : visible.length ? '' : questionsPage
+            ? 'No questions here yet. Try another filter or ask a question.'
+            : 'No posts here yet. Try another topic, follow someone, or start a conversation.';
         for (const post of visible) {
             const card = element('article', undefined, 'community-post');
             card.id = `post-${post.id}`;
@@ -310,7 +335,7 @@ if (document.querySelector('#community-posts')) {
                     const reason=postEditError(post);
                     if(reason){status.textContent=reason;return;}
                     editingPost = post;
-                    $('#edit-post-body').value = post.body;
+                    $('#edit-post-body').value = post.body.startsWith(questionTag) ? post.body.slice(questionTag.length) : post.body;
                     $('#edit-post-error').textContent = '';
                     $('#edit-post-dialog').showModal();
                 });
@@ -338,6 +363,27 @@ if (document.querySelector('#community-posts')) {
             $('#community-posts').append(card);
         }
     }
+    function renderTrustedTraders() {
+        const container = $('[data-community-trusted]');
+        container.replaceChildren();
+        const approved = people.filter(person => trusted?.has(person.id));
+        for (const person of approved) {
+            const row = element('div', undefined, 'terminal-trader');
+            row.append(memberLink(person.id));
+            if (person.id !== user?.id) {
+                const message = element('a', 'Message', 'terminal-message');
+                message.href = '/messages/' + encodeURIComponent(person.id);
+                message.addEventListener('click', event => {
+                    if (requireSignIn()) event.preventDefault();
+                });
+                row.append(message);
+            }
+            container.append(row);
+        }
+        if (!approved.length) container.append(element('p', trusted
+            ? 'No trusted traders to display.' : 'Trusted traders are currently unavailable.'));
+    }
+
     function renderPeople() {
         const container = $('#community-people');
         container.replaceChildren();
@@ -356,8 +402,10 @@ if (document.querySelector('#community-posts')) {
     }
     async function load() {
         const current = ++generation;
+        const postQuery = client.from('posts').select(postFields);
+        if (questionsPage) postQuery.ilike('body', questionTag + '%');
         const data = await Promise.all([
-            result(client.from('posts').select(postFields).order('created_at', {ascending: false}).limit(100)),
+            result(postQuery.order('created_at', {ascending: false}).limit(100)),
             result(queryWithAvatar(includeAvatar => client.from('profiles').select('id,display_name' + (includeAvatar ? ',avatar_path' : '')).order('created_at', {ascending: false}).limit(100))),
             user ? result(client.from('follows').select('followed_id').eq('follower_id', user.id)) : Promise.resolve([]),
             verifiedStaff(client),
@@ -375,13 +423,31 @@ if (document.querySelector('#community-posts')) {
         posts = data[0];
         people = data[1];
         follows = data[2].map(follow => follow.followed_id);
-        renderPeople(); render();
+        feedLoaded = true;
+        renderPeople();
+        renderTrustedTraders();
+        render();
     }
+
+    function openComposer(initialBody = '') {
+        if (requireSignIn()) return;
+        discussion?.restore(user.id, community => postCommunityPicker?.select(community));
+        if (initialBody.trim()) $('#post-body').value = initialBody;
+        discussion?.sync();
+        $('#post-dialog').showModal();
+        postCommunityPicker?.showPopular();
+    }
+
+    $('#community-composer').addEventListener('submit', event => {
+        event.preventDefault();
+        openComposer(draft.value);
+    });
+
     document.querySelectorAll('[data-feed]').forEach(node => node.addEventListener('click', event => {
         event.preventDefault();
         if (node.dataset.feed === 'add') {
-            if (requireSignIn()) return;
-            $('#post-dialog').showModal(); postCommunityPicker?.showPopular(); return;
+            openComposer();
+            return;
         }
         view = node.dataset.feed; topic = ''; author = ''; $('#community-search').value = ''; render();
     }));
@@ -439,7 +505,10 @@ if (document.querySelector('#community-posts')) {
         controls.forEach(control => { control.disabled = true; });
         $('#edit-post-error').textContent = '';
         try {
-            const updated = await editPost(client, editingPost, user.id, $('#edit-post-body').value);
+            const body = $('#edit-post-body').value.trim();
+            if (!body) throw new Error('Enter a post before saving.');
+            const prefix = editingPost.body.startsWith(questionTag) ? questionTag : '';
+            const updated = await editPost(client, editingPost, user.id, prefix + body);
             ++generation;
             if (communityCounts) {
                 for (const slug of countCommunityPosts([editingPost]).keys()) communityCounts.set(slug, Math.max(0, (communityCounts.get(slug) || 0) - 1));
@@ -454,10 +523,19 @@ if (document.querySelector('#community-posts')) {
     });
     $('#post-form').addEventListener('submit', async event => {
         event.preventDefault();
-        const body = $('#post-body').value.trim();
-        if (!body || !user || publishing) return;
+        if (!user || publishing) return;
+        if (!$('#post-body').value.trim() || (discussion && !$('#discussion-title').value.trim())) {
+            $('#post-error').textContent = discussion ? 'Enter a title and discussion content.' : 'Enter a question before publishing.';
+            return;
+        }
         if (!$('#post-topic').value) { $('#post-error').textContent = 'Choose a community from the search results, or create one first.'; return; }
+        const body = discussion?.formatBody() ?? $('#post-body').value.trim();
+        if (body.length > 5000) {
+            $('#post-error').textContent = 'Shorten your discussion so the title, details, and content total 5,000 characters or fewer.';
+            return;
+        }
         const submit = event.target.querySelector('[type="submit"]');
+        const submitLabel = submit.textContent;
         publishing = true;
         const file = $('#post-photo').files[0];
         const controls = [...event.target.querySelectorAll('input, textarea, select, button')];
@@ -465,15 +543,17 @@ if (document.querySelector('#community-posts')) {
         submit.textContent = file ? 'Uploading photo...' : 'Publishing...';
         $('#post-error').textContent = '';
         try {
-            await publishPost(client, user.id, `#${$('#post-topic').value}\n\n${body}`, file);
-            event.target.reset(); postCommunityPicker?.select({slug:'nasdaq',name:'Nasdaq'}); $('#post-dialog').close();
+            const prefix = questionsPage ? questionTag : '';
+            await publishPost(client, user.id, prefix + `#${$('#post-topic').value}\n\n${body}`, file);
+            draft.value = '';
+            event.target.reset(); discussion?.published(); postCommunityPicker?.select({slug:'nasdaq',name:'Nasdaq'}); $('#post-dialog').close();
             view = 'home'; topic = ''; author = ''; $('#community-search').value = '';
             try { await load(); } catch { status.textContent = 'Your post was published, but the feed could not refresh. Please reload.'; }
         } catch (error) { $('#post-error').textContent = error.message; }
         finally {
             publishing = false;
             controls.forEach(control => { control.disabled = false; });
-            submit.textContent = 'Publish post';
+            submit.textContent = submitLabel;
         }
     });
     async function start() {
@@ -484,6 +564,11 @@ if (document.querySelector('#community-posts')) {
             const {data, error} = await client.auth.getUser();
             if (error && error.name !== 'AuthSessionMissingError') throw error;
             user = data.user;
+            const learning = $('[data-community-learning]');
+            if (learning) {
+                initializeProfileLearning(learning, client, user?.id);
+                learning.querySelector('[data-learning-details]').hidden = false;
+            }
             initializeResources(client, user);
             postCommunityPicker = initializeCommunityPicker($('#post-community-picker'), {
                 client, user, requireSignIn, getCount, popularLimit:2, initial:{slug:'nasdaq',name:'Nasdaq'}, onSelect:()=>{},
@@ -498,6 +583,14 @@ if (document.querySelector('#community-posts')) {
             });
             if (user) {
                 await ensureProfile(client, user);
+            }
+            if (entry.get('compose') === '1') {
+                const url = new URL(location.href);
+                url.searchParams.delete('compose');
+                history.replaceState(history.state, '', url);
+                openComposer();
+            }
+            if (user) {
                 moderation = await initializeModeration(client, user, load);
             }
             await load();
@@ -514,7 +607,9 @@ if (document.querySelector('#community-posts')) {
             if (shared) {
                 const id = shared[1];
                 if (!posts.some(post => String(post.id) === id)) {
-                    const linked = await result(client.from('posts').select(postFields).eq('id', id).maybeSingle());
+                    const linkedQuery = client.from('posts').select(postFields).eq('id', id);
+                    if (questionsPage) linkedQuery.ilike('body', questionTag + '%');
+                    const linked = await result(linkedQuery.maybeSingle());
                     if (linked) { posts.unshift(linked); render(); }
                     else status.textContent = 'This shared post is no longer available.';
                 }
@@ -535,7 +630,11 @@ if (document.querySelector('#community-posts')) {
                     }
                 } else document.getElementById(`post-${id}`)?.scrollIntoView({block: 'center'});
             }
-        } catch { status.textContent = 'Community posts could not load. Please try reloading the page.'; }
+        } catch {
+            if (!feedLoaded) renderTrustedTraders();
+            status.textContent = 'Community posts could not load. Please try reloading the page.';
+        }
     }
+    $('#community-search').value = (entry.get('q') || '').slice(0, 160);
     start();
 }

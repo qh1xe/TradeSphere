@@ -14,13 +14,14 @@
     <link rel="stylesheet" href="{{ asset('site-chrome.css') }}">
     <link rel="stylesheet" href="{{ asset('responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('learn-intro-layout.css') }}">
+    @include('partials.theme')
 </head>
 <body class="learn-intro-page">
 
 <nav class="navbar" aria-label="Main navigation">
     <div class="navbar-brand">
         <a href="{{ url('home') }}">
-            <img src="{{ asset('pictures/tradesphere-logo-dark.svg') }}" alt="TradeSphere" class="navbar-logo">
+            @include('partials.navbar-logo')
         </a>
     </div>
 

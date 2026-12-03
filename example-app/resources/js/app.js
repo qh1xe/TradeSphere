@@ -12,3 +12,4 @@ import './course-library';
 
 import './contact-form';
 import './messaging';
+import './mentors';

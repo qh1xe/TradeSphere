@@ -19,12 +19,13 @@
     <link rel="stylesheet" href="{{ asset('site-chrome.css') }}">
     <link rel="stylesheet" href="{{ asset('responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('profile-layout.css') }}">
+    @include('partials.theme')
 </head>
-<body class="auth-page profile-page">
+<body @class(['auth-page', 'profile-page', 'profile-dashboard' => !($settingsPage ?? false)])>
 <nav class="navbar" aria-label="Main navigation">
     <div class="navbar-brand">
         <a href="{{ url('home') }}">
-            <img src="{{ asset('pictures/tradesphere-logo-dark.svg') }}" alt="TradeSphere" class="navbar-logo">
+            @include('partials.navbar-logo')
         </a>
     </div>
  
@@ -44,13 +45,22 @@
             <p class="profile-eyebrow">MAKE IT YOURS</p>
             <h1 id="page-title">Profile &amp; account settings</h1><p class="profile-page-intro">Manage your social links and private account details.</p>
             @else
-            <p class="profile-eyebrow">YOUR TRADESPHERE</p>
-            <h1 id="page-title">My profile</h1><p class="profile-page-intro">Your space in the community. View your activity, connections and learning.</p>
+            <p class="profile-eyebrow">YOUR TRADESPHERE <span>/ TERMINAL IDENTITY</span></p>
+            <h1 id="page-title">My profile</h1><p class="profile-page-intro">View your community activity, connections, and course progress.</p>
             @endif
             <p id="profile-status" role="status">Loading your profile…</p>
             <noscript><p>Enable JavaScript to view your profile. <a href="/login">Log in</a></p></noscript>
             <div id="profile-content" class="profile-grid" hidden>
-                <div class="profile-owner-tools">@include('partials.owner-tools')</div>
+                <div class="profile-owner-tools">
+                    @include('partials.owner-tools')
+                    @unless($settingsPage ?? false)
+                        <nav class="profile-owner-shortcuts" aria-label="Owner shortcuts">
+                            <a href="#owner-member-search" data-open-owner-panel><span aria-hidden="true">♙</span><strong>Manage members</strong><small>Search accounts and permissions</small></a>
+                            <a href="{{ url('community') }}#discussions"><span aria-hidden="true">⚑</span><strong>Moderate discussions</strong><small>Review posts and comments</small></a>
+                            <a href="#profile-learning-title"><span aria-hidden="true">▥</span><strong>Course progress</strong><small>View your learning dashboard</small></a>
+                        </nav>
+                    @endunless
+                </div>
                 <aside class="profile-summary">
 <section id="avatar-picker" class="avatar-picker" hidden aria-label="Your profile picture">
 <span data-avatar-preview class="account-picture" aria-hidden="true"></span>
@@ -85,27 +95,48 @@
                         <div><dt>Likes</dt><dd data-profile-stat="likes" title="Likes received on your posts">…</dd></div>
                     </dl>
                     <div class="profile-email"><span>Account email · Only visible to you</span><p id="profile-email"></p></div>
-                    <a class="profile-community" href="{{ url('community') }}">Explore the community &rarr;</a>
+                    <a class="profile-community profile-explore" href="{{ url('community') }}">Explore the community &rarr;</a>
+                    <div class="profile-account-actions">
                     <a class="profile-community" href="{{ route('messages') }}">Your messages &rarr;</a>
                     @unless($settingsPage ?? false)
                     <a class="profile-settings-button" href="{{ route('profile.settings') }}">Profile &amp; account settings &rarr;</a>
                     @endunless
-                    @unless($settingsPage ?? false)
+                    </div>
+                    <button id="profile-signout" type="button" class="profile-logout">Log out</button>
+                </aside>
+                @unless($settingsPage ?? false)
                     <section class="profile-learning" data-profile-learning aria-labelledby="profile-learning-title">
-                        <h2 id="profile-learning-title">Your learning</h2>
+                        <header class="profile-dashboard-section">
+                            <h2 id="profile-learning-title">Your learning</h2>
+                            <span class="profile-section-badge" data-learning-summary></span>
+                            <a class="profile-learning-all" href="{{ route('course.library') }}">Browse library &rarr;</a>
+                        </header>
                         <div class="profile-learning-list">
                             @foreach(config('courses') as $courseId => $course)
                             <article class="profile-learning-course" data-learning-course="{{ $courseId }}">
-                                <h3>{{ $course['title'] }}</h3>
-                                <a data-learning-action href="{{ route('course.show', ['courseId' => $courseId]) }}">Open course &rarr;</a>
+                                @if($loop->first)
+                                    <a class="profile-course-cover" href="{{ route('course.show', ['courseId' => $courseId]) }}" aria-label="Open {{ $course['title'] }}">
+                                        <span class="profile-course-preview-bar" aria-hidden="true">● ● ●</span>
+                                        <span class="profile-section-badge">Core curriculum</span>
+                                        <strong>{{ $course['title'] }}</strong>
+                                        <span class="profile-course-preview-description">{{ $course['description'] }}</span>
+                                    </a>
+                                @endif
+                                <div class="profile-course-details">
+                                    <h3>{{ $course['title'] }}</h3>
+                                    <p>{{ $course['description'] }}</p>
+                                    <div class="profile-course-progress">
+                                        <span data-learning-label></span>
+                                        <progress data-learning-bar max="100" aria-label="Course completion"></progress>
+                                    </div>
+                                    <a data-learning-action href="{{ route('course.show', ['courseId' => $courseId]) }}">Open course &rarr;</a>
+                                </div>
                             </article>
                             @endforeach
                         </div>
-                        <a class="profile-learning-all" href="{{ route('course.library') }}">View all courses &rarr;</a>
+                        <p class="profile-learning-sync" data-learning-note role="status"></p>
                     </section>
-                    @endunless
-                    <button id="profile-signout" type="button" class="profile-logout">Log out</button>
-                </aside>
+                @endunless
                 @unless($settingsPage ?? false)
                 <details class="profile-about-dropdown">
                 <summary><span>Make yourself known</span><span class="profile-about-chevron" aria-hidden="true">&#8964;</span></summary>
@@ -117,7 +148,7 @@
                     <button id="profile-save" type="submit" disabled>Save changes</button>
                 </form>
                 </details>
-                @include('partials.profile-activity')
+                @include('partials.profile-activity', ['activityHeading' => 'Recent activity'])
                 @endunless
                 @if($settingsPage ?? false)
                 <div class="profile-settings-grid">
@@ -159,6 +190,13 @@
     </main>
     @include('partials.moderation-dialog')
 
+@unless($settingsPage ?? false)
+<footer class="profile-terminal-footer">
+    <a class="profile-footer-brand" href="{{ url('/') }}"><img src="{{ asset('icons/icon-192x192.png') }}" alt="">TradeSphere</a>
+    <small>&copy; {{ date('Y') }} TradeSphere</small>
+    <nav aria-label="Footer"><a href="{{ route('faq') }}">FAQ</a><a href="{{ route('guidelines') }}">Community guidelines</a><a href="{{ route('contact') }}">Contact</a></nav>
+</footer>
+@else
 <footer class="site-footer">
   <div class="footer-top">
     <div class="footer-brand">
@@ -196,6 +234,7 @@
     </div>
   </div>
 </footer>
+@endunless
 </body>
 </html>
 

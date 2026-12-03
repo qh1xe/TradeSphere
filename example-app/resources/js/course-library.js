@@ -1,3 +1,4 @@
+import { initializeProfileLearning } from './profile-learning';
 import { getSupabase } from './supabase';
 import { progressKey } from './course-progress.mjs';
 import { restoreProgress, saveProgress } from './course-sync.mjs';
@@ -102,3 +103,32 @@ if (player) {
     document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 }
 
+
+const library = document.querySelector('[data-course-library]');
+if (library) {
+    const search = library.querySelector('[data-course-search]');
+    const courses = [...library.querySelectorAll('[data-library-course]')];
+    const empty = library.querySelector('[data-course-empty]');
+    search.disabled = false;
+    search.addEventListener('input', () => {
+        const query = search.value.trim().toLowerCase();
+        for (const course of courses) {
+            course.hidden = !course.textContent.toLowerCase().includes(query);
+        }
+        empty.hidden = courses.some(course => !course.hidden);
+    });
+
+    const featured = library.querySelector('[data-community-learning]');
+    async function loadFeaturedProgress() {
+        try {
+            const client = getSupabase();
+            const { data, error } = await client.auth.getSession();
+            if (error) throw error;
+            initializeProfileLearning(featured, client, data.session?.user?.id);
+            featured.querySelector('[data-learning-details]').hidden = false;
+        } catch {
+            // Course links remain available when Supabase is unavailable.
+        }
+    }
+    if (featured) loadFeaturedProgress();
+}

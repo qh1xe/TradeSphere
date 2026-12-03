@@ -13,12 +13,13 @@
 @vite('resources/js/app.js')
     <link rel="stylesheet" href="{{ asset('responsive.css') }}">
 <link rel="stylesheet" href="{{ asset('member.css') }}">
+    @include('partials.theme')
 </head>
 <body>
 <nav class="navbar" aria-label="Main navigation">
     <div class="navbar-brand">
         <a href="{{ url('/') }}">
-            <img src="{{ asset('pictures/tradesphere-logo-dark.svg') }}" alt="TradeSphere" class="navbar-logo">
+            @include('partials.navbar-logo')
         </a>
     </div>
 

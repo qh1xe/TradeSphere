@@ -9,38 +9,31 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-    <title>Community | TradeSphere</title>
+    <title>{{ ($questionsPage ?? false) ? "Questions & Answers" : "Community" }} | TradeSphere</title>
     @vite('resources/js/app.js')
     <link rel="stylesheet" href="{{ asset('site-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('site-chrome.css') }}">
     <link rel="stylesheet" href="{{ asset('responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('community-layout.css') }}">
+    <link rel="stylesheet" href="{{ asset('terminal.css') }}">
+    @include('partials.theme')
+    <link rel="stylesheet" href="{{ asset('discussion-composer.css') }}">
 </head>
-<body class="community-page">
+<body class="community-page terminal-page terminal-community">
 
-<nav class="navbar" aria-label="Main navigation">
-    <div class="navbar-brand">
-        <a href="{{ url('/') }}">
-            <img src="{{ asset('pictures/tradesphere-logo-dark.svg') }}" alt="TradeSphere" class="navbar-logo">
-        </a>
-    </div>
+@include('partials.terminal-nav')
 
-     <ul class="navbar-links">
-        <li><a href="{{ url('home') }}">Home</a></li>
-        <li><a class="active" aria-current="page" href="{{ url('community') }}">Community</a></li>
-        <li><a href="{{ url('learn-to-trade') }}">Learn to Trade</a></li>
-        <li><a href="{{ url('about-us') }}">About Us</a></li>
-        <li><a data-account-link href="{{ url('login-register') }}">Login/Register</a></li>
-    </ul>
-
-</nav>
-
-
-<header class="community-intro">
-  <div><span class="community-eyebrow">THE TRADESPHERE COMMUNITY</span><h1>The trading floor</h1><p>Your markets. Your people. Your next conversation.</p></div>
-  <button type="button" class="primary-post-button" data-feed="add">+ Create a post</button>
-</header>
-<main class="community-layout">
+<main class="community-layout" data-feed-page="{{ ($questionsPage ?? false) ? 'questions' : 'community' }}">
+  @php($catalog = config('courses', []))
+  <header class="community-intro">
+    <h1>{{ ($questionsPage ?? false) ? "Questions & Answers" : "Community Feed" }}</h1>
+    <p>Ask questions, share trade reviews, and build skills with the TradeSphere community.</p>
+    <dl class="terminal-metrics">
+      <div><dt>{{ ($questionsPage ?? false) ? "Recent questions" : "Recent discussions" }}</dt><dd data-discussion-count>—</dd><span aria-hidden="true">▤</span></div>
+      <div><dt>{{ ($questionsPage ?? false) ? "Recent questions" : "Recent discussions" }} with replies</dt><dd data-reply-count>—</dd><span aria-hidden="true">◉</span></div>
+      <div><dt>Courses in the library</dt><dd>{{ count($catalog) }}</dd><span aria-hidden="true">▦</span></div>
+    </dl>
+  </header>
 <aside class="sidenav" aria-label="Community sidebar">
 <section id="avatar-picker" class="avatar-picker community-profile-card" hidden aria-label="Your community profile">
 <span data-avatar-preview class="account-picture" aria-hidden="true"></span>
@@ -48,10 +41,10 @@
 <p id="community-profile-handle" class="community-profile-handle"></p>
 <a class="community-profile-link" href="{{ url('profile') }}">View profile <span aria-hidden="true">↗</span></a>
 </section>
-  <nav class="community-menu" aria-label="Community navigation">
+  <nav class="community-menu" aria-label="Community navigation"><p class="terminal-label">Navigation</p>
     <a href="#home" data-feed="home">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 11 10-9 10 9-2 2-8-7-8 7zM5 12l7-6 7 6v10h-5v-7h-4v7H5z"/></svg>
-      <span>Your feed</span>
+      <span>Community Feed</span>
     </a>
     <button type="button" data-feed="popular">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c1 5-3 5-3 9-2-1-3-3-3-5-3 3-5 6-5 9a10 10 0 0 0 20 0c0-5-4-10-9-13z"/></svg>
@@ -63,7 +56,7 @@
     </button>
     <button type="button" data-feed="explore">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="5" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/></svg>
-      <span>Explore</span>
+      <span>Explore communities</span>
     </button>
     <button type="button" data-feed="resources">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16"/></svg>
@@ -75,12 +68,8 @@
     </button>
   </nav>
 
-  <section class="sidebar-section" aria-labelledby="people-heading">
-    <h2 id="people-heading">Discover traders</h2>
-    <div id="community-people"></div>
-  </section>
-
-  <section class="sidebar-section sidebar-communities" aria-labelledby="communities-heading">
+  @include('partials.terminal-links')
+   <section class="sidebar-section sidebar-communities" aria-labelledby="communities-heading">
     <h2 id="communities-heading">Communities</h2>
 <div id="community-browser" class="community-picker"><label for="community-browser-search">Find a community</label><input id="community-browser-search" type="search" maxlength="50" autocomplete="off" placeholder="Search or create a community" aria-describedby="community-browser-status"><div data-community-results></div><p id="community-browser-status" role="status" aria-live="polite"></p></div>
 <div id="community-topics"><button type="button" data-topic="nasdaq">Nasdaq</button><button type="button" data-topic="forex">Forex</button><button type="button" data-topic="beginners">Beginners</button></div>
@@ -88,12 +77,18 @@
 </aside>
 <section class="community-feed" aria-label="Community feed">
 @include('partials.owner-tools')
-  <label class="community-search-label" for="community-search">Search in community</label>
-  <input class="community-search" id="community-search" type="search" placeholder="Search conversations, topics, or traders">
-
-  <div class="feed-heading"><div><span class="community-eyebrow">IDEAS &amp; CONVERSATIONS</span><h2 id="feed-title">Community</h2></div><span class="feed-heading-mark" aria-hidden="true">↗</span></div>
-  <button type="button" class="feed-composer" data-feed="add"><span class="composer-avatar" aria-hidden="true">+</span><span>What’s on your trading radar?</span><span class="composer-action">Share an idea ↗</span></button>
-  <nav class="feed-tabs" aria-label="Feed sorting"><button type="button" data-feed="home">Latest</button><button type="button" data-feed="popular">Popular</button><button type="button" data-feed="updates">Following</button></nav>
+  <div class="feed-heading" id="discussions"><h2 id="feed-title" tabindex="-1">Discussions</h2></div>
+  <form class="terminal-composer" id="community-composer">
+    <label for="community-draft">{{ ($questionsPage ?? false) ? "Ask a question" : "Start a discussion" }}</label>
+    <textarea id="community-draft" name="draft" maxlength="5000" rows="3" placeholder="What are you working on or analyzing today?"></textarea>
+    <button type="submit" class="primary-post-button">{{ ($questionsPage ?? false) ? "Continue to question" : "Continue to post" }}</button>
+  </form>
+  <nav class="feed-tabs" aria-label="Filter discussions">
+    <button type="button" data-feed="home">{{ ($questionsPage ?? false) ? "All questions" : "All discussions" }}</button>
+    <button type="button" data-feed="discussed">With replies</button>
+    <button type="button" data-feed="popular">Top voted</button>
+    <button type="button" data-feed="updates">Following</button>
+  </nav>
   <p id="community-status" role="status" aria-live="polite">Loading community...</p>
   <p id="community-login" hidden><a href="{{ url('login-register') }}">Log in or register</a> to join the conversation.</p>
   <div id="community-explore" hidden><p>Search for a community in the sidebar to explore its posts, or create a new one.</p></div>
@@ -113,10 +108,42 @@
   <noscript>Enable JavaScript to browse and participate in the community.</noscript>
 </section>
 <aside class="community-discover" aria-label="Community resources">
+  @if ($catalog)
+    <section class="community-note terminal-featured" data-community-learning>
+      <p class="terminal-label">Featured course</p>
+      @php($featuredId = array_key_first($catalog))
+      <div data-learning-course="{{ $featuredId }}">
+        <h2>{{ $catalog[$featuredId]['title'] }}</h2>
+        <p>{{ $catalog[$featuredId]['description'] }}</p>
+        <div data-learning-details hidden>
+          <progress data-learning-bar max="100" aria-label="Course completion"></progress>
+          <p data-learning-label></p>
+          <p data-learning-note aria-live="polite"></p>
+        </div>
+        <a class="terminal-course-action" data-learning-action href="{{ route('course.show', $featuredId) }}">Start course →</a>
+      </div>
+    </section>
+    <section class="discovery-card terminal-course-list">
+      <h2>Learning paths</h2>
+      @foreach ($catalog as $courseId => $course)
+        <a href="{{ route('course.show', $courseId) }}">{{ $course['title'] }} <span aria-hidden="true">↗</span></a>
+      @endforeach
+      <a href="{{ route('course.library') }}">View course library <span aria-hidden="true">→</span></a>
+    </section>
+  @endif
+  <section class="discovery-card" id="trusted-traders" aria-labelledby="trusted-traders-title">
+    <h2 id="trusted-traders-title">Trusted traders</h2>
+    <a href="{{ route('mentors') }}">Browse vetted mentors <span aria-hidden="true">→</span></a>
+    <div data-community-trusted><p>Loading trusted traders…</p></div>
+  </section>
   <section class="discovery-card"><span class="community-eyebrow">FIND YOUR CIRCLE</span><h2>Explore communities</h2><p>Explore the conversations that interest you.</p>
     <div data-popular-communities><p>Loading popular communities…</p></div>
   </section>
   <section class="community-note"><span class="community-eyebrow">GROW YOUR KNOWLEDGE</span><h2>New to trading? Start here.</h2><p>Build a stronger foundation with our trading lessons.</p><a href="{{ url('learn-to-trade') }}">Explore learning ↗</a></section>
+  <details class="discovery-card terminal-people">
+    <summary>Discover traders</summary>
+    <div id="community-people"></div>
+  </details>
   <p class="community-guidance">Keep it constructive. Share your reasoning, respect different perspectives, and help others learn.</p>
 </aside>
 </main>
@@ -129,22 +156,91 @@
     <button type="button" id="close-community-signin">Keep browsing</button>
   </div>
 </dialog>
-<dialog id="post-dialog" aria-labelledby="post-dialog-title">
+<dialog id="post-dialog" @class(['discussion-composer' => !($questionsPage ?? false)]) aria-labelledby="post-dialog-title">
   <form id="post-form">
-    <h2 id="post-dialog-title">Add a post</h2>
+    @if ($questionsPage ?? false)
+      <h2 id="post-dialog-title">Ask a question</h2>
+    @else
+      <header class="discussion-header">
+        <div><h2 id="post-dialog-title">Create New Discussion or Trade Review</h2></div>
+        <button type="button" data-close-discussion aria-label="Close composer">×</button>
+      </header>
+      <fieldset class="discussion-types">
+        <legend class="discussion-visually-hidden">Post type</legend>
+        @foreach (['Community Question', 'Trade Execution Review', 'Educational Guide / Insight'] as $type)
+          <label><input type="radio" name="discussionType" value="{{ $type }}" @checked($loop->first)><span>{{ $type }}</span></label>
+        @endforeach
+      </fieldset>
+      <div class="discussion-main">
+        <aside class="discussion-rules">
+          <strong>No solicitation</strong>
+          <p>Include your reasoning and, when relevant, your risk parameters. Leave out promotional links, signal services, and paid channels.</p>
+        </aside>
+        <label class="discussion-label" for="discussion-title">Discussion Title <span id="discussion-title-count">0 / 120</span></label>
+        <input id="discussion-title" name="title" maxlength="120" required autofocus placeholder="e.g., How to structure pre-session checklists for the NY morning session">
+        <fieldset class="discussion-topics">
+          <legend>Category / Topic Tags <span>Choose up to 3</span></legend>
+          @foreach (['Risk Management', 'Psychology', 'Order Flow', 'Auction Theory', 'Microstructure', 'Trade Journaling', 'Beginner Question'] as $tag)
+            <label><input type="checkbox" name="tags" value="{{ $tag }}"><span>{{ $tag }}</span></label>
+          @endforeach
+        </fieldset>
+    @endif
     <div id="post-community-picker" class="community-picker"><label for="post-community-picker-search">Community</label><input id="post-community-picker-search" type="search" maxlength="50" autocomplete="off" placeholder="Search or create a community" aria-describedby="post-community-picker-status"><input id="post-topic" type="hidden" value="nasdaq"><div data-community-results></div><p id="post-community-picker-status" role="status" aria-live="polite"></p></div>
-    <label for="post-body">What would you like to share?</label>
-    <textarea id="post-body" required maxlength="5000" rows="6"></textarea>
+    @unless ($questionsPage ?? false)
+      <details class="discussion-metrics">
+        <summary>Specialized Trade Review Metrics <span>Optional</span></summary>
+        <div class="discussion-metrics-fields">
+          <label>Ticker / Asset<input name="asset" maxlength="30" placeholder="e.g., NQ"></label>
+          <label>Risk Multiple (R)<input name="risk" maxlength="20" placeholder="e.g., +2.4R"></label>
+          <label>Invalidation Rule<input name="invalidation" maxlength="180" placeholder="e.g., 5-minute close beyond VWAP"></label>
+        </div>
+        <fieldset class="discussion-score">
+          <legend>Post-Trade Discipline Score</legend>
+          @foreach (range(1, 5) as $score)
+            <label><input type="radio" name="score" value="{{ $score }}"><span aria-hidden="true">★</span><span class="discussion-visually-hidden">{{ $score }} out of 5</span></label>
+          @endforeach
+        </fieldset>
+      </details>
+      <div class="discussion-editor-heading">
+        <label for="post-body">Content Composer</label>
+        <button type="button" data-discussion-preview aria-pressed="false">Preview</button>
+      </div>
+      <div class="discussion-toolbar" role="group" aria-label="Formatting">
+        <button type="button" data-format="bold" aria-label="Bold"><b>B</b></button>
+        <button type="button" data-format="italic" aria-label="Italic"><i>I</i></button>
+        <button type="button" data-format="code" aria-label="Inline code">&lt;/&gt;</button>
+        <button type="button" data-format="list">List</button>
+        <button type="button" data-attach-chart aria-describedby="post-photo-help">Attach chart</button>
+        <button type="button" data-format="mention">Tag mentor</button>
+      </div>
+      <div class="discussion-preview" data-preview-content hidden></div>
+    @else
+      <label for="post-body">What would you like to share?</label>
+    @endunless
+    <textarea id="post-body" name="body" required maxlength="5000" rows="6" @unless($questionsPage ?? false) placeholder="Describe the context, your execution criteria, what would invalidate the setup, and the lesson or question you want to share." @endunless></textarea>
+    @if ($questionsPage ?? false)
     <label for="post-photo">Photo (optional)</label>
+    @endif
     <input id="post-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="post-photo-help">
     <p id="post-photo-help">JPG, PNG, or WebP. Maximum 5 MB.</p>
     <div id="post-photo-preview" hidden>
+      @unless ($questionsPage ?? false)<span data-chart-name></span>@endunless
       <img id="post-photo-image" alt="Selected photo preview">
       <button type="button" id="remove-post-photo">Remove photo</button>
     </div>
     <p id="post-error" role="alert"></p>
-    <button type="submit">Publish post</button>
-    <button type="button" id="cancel-post">Cancel</button>
+    @if ($questionsPage ?? false)
+      <button type="submit">Publish question</button>
+      <button type="button" id="cancel-post">Cancel</button>
+    @else
+      </div>
+      <footer class="discussion-footer">
+        <span data-draft-status role="status"></span>
+        <button type="button" data-save-discussion>Save as Draft</button>
+        <button type="button" id="cancel-post">Cancel</button>
+        <button type="submit">Publish Discussion →</button>
+      </footer>
+    @endif
   </form>
 </dialog>
 <dialog id="delete-post-dialog" aria-labelledby="delete-post-title" aria-describedby="delete-post-description">

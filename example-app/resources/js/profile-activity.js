@@ -144,14 +144,19 @@ export function initializeProfileActivity(container, client, memberId, viewerId 
             more.hidden=false;more.textContent='Retry';
         } finally {if(request===generation){loading=false;more.disabled=false;}}
     }
-    container.querySelectorAll('[data-activity-tab]').forEach(button=>button.addEventListener('click',()=>{
+    const buttons = container.querySelectorAll('[data-activity-tab]');
+    function selectActivity(nextTab) {
+        if (nextTab === tab) return;
         cardResize?.disconnect();
-        tab=button.dataset.activityTab;offset=0;loading=false;list.replaceChildren();list.scrollTop=0;more.hidden=true;
+        tab=nextTab;offset=0;loading=false;list.replaceChildren();list.scrollTop=0;more.hidden=true;
         resizeList();
-        container.querySelector('[data-activity-title]').textContent=tab==='posts'?'Posts':'Reposts';
-        container.querySelectorAll('[data-activity-tab]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+        const title = container.querySelector('[data-activity-title]');
+        if (title) title.textContent = tab === 'posts' ? 'Posts' : 'Reposts';
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.activityTab === tab)));
         load(++generation);
-    }));
+    }
+    buttons.forEach(button => button.addEventListener('click', () => selectActivity(button.dataset.activityTab)));
+    container.querySelector('[data-activity-filter]')?.addEventListener('change', event => selectActivity(event.target.value));
     more.addEventListener('click',()=>load(generation));
     return load(++generation);
 }
