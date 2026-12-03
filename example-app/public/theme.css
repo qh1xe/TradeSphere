@@ -291,8 +291,7 @@
     [data-activity-more],
     .owner-panel button,
     .owner-content-menu button,
-    .community-post-actions button,
-    .profile-page .profile-logout
+    .community-post-actions button
 ) {
     background: var(--theme-input);
     border-color: var(--theme-line);
@@ -303,7 +302,6 @@
     .profile-section-links a:hover,
     .profile-identity-editor > summary:hover,
     .profile-about-dropdown > summary:hover,
-    .profile-page .profile-logout:hover,
     .member-socials a:hover,
     .member-page [data-member-message]:hover,
     .profile-post-menu summary:hover,

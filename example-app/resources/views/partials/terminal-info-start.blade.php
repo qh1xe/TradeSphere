@@ -19,8 +19,4 @@
 <body class="terminal-page terminal-info">
 @include('partials.terminal-nav')
 <div class="terminal-info-layout">
-  <aside class="terminal-info-sidebar">
-    <nav aria-label="Workspaces">
-      @include('partials.terminal-links')
-    </nav>
-  </aside>
+  @include('partials.terminal-sidebar')

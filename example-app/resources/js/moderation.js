@@ -48,6 +48,7 @@ export async function initializeModeration(client, user, refreshFeed = async () 
     const memberForm = panel.querySelector('form');
     const previous = panel.querySelector('[data-owner-previous]');
     const next = panel.querySelector('[data-owner-next]');
+    const pageLabel = panel.querySelector('[data-owner-page]');
     const history = panel.querySelector('[data-owner-history]');
     let page = 0, loadingMembers = false, generation = 0;
     let historyPage = 0;
@@ -107,8 +108,13 @@ export async function initializeModeration(client, user, refreshFeed = async () 
             members.replaceChildren();
             for (const member of rows.slice(0,20)) {
                 const row = node('article', undefined, 'owner-member');
-                row.append(node('strong', member.display_name), node('p', '@' + member.username));
-                if (trusted?.has(member.id)) row.append(trustedTraderBadge());
+                const initial = node('span', Array.from(member.display_name?.trim() || member.username || '?')[0].toLocaleUpperCase(), 'owner-member-initial');
+                initial.setAttribute('aria-hidden', 'true');
+                const identity = node('div', undefined, 'owner-member-identity');
+                identity.append(node('strong', member.display_name), node('span', '@' + member.username));
+                if (trusted?.has(member.id)) identity.append(trustedTraderBadge());
+                const actions = node('div', undefined, 'owner-member-actions');
+                row.append(initial, identity, actions);
                 if (trusted) {
                     const toggle = button(trusted.has(member.id) ? 'Remove trusted trader' : 'Add trusted trader', async () => {
                         toggle.disabled = true;
@@ -119,20 +125,26 @@ export async function initializeModeration(client, user, refreshFeed = async () 
                         } catch(error) { feedback.textContent = error.message; }
                         finally { toggle.disabled = false; }
                     });
-                    row.append(toggle);
+                    toggle.className = trusted.has(member.id) ? '' : 'owner-action-trust';
+                    actions.append(toggle);
                 }
                 const suspension = suspensions.find(item => item.user_id === member.id && (item.until_at === 'infinity' || Date.parse(item.until_at) > Date.now()));
-                if (suspension) row.append(node('p', 'Suspended · ' + moderationDuration({...suspension, action: 'suspend'}), 'owner-suspended'));
-                if (member.id === user.id) row.append(node('small', 'Your owner account'));
-                else {
-                    const actions = node('div', undefined, 'owner-member-actions');
-                    for (const action of ['warn', suspension ? 'restore' : 'suspend']) actions.append(button(moderationActions[action], () => open(action, member.id, member.display_name + ' (@' + member.username + ')')));
-                    row.append(actions);
+                identity.append(node('small', suspension
+                    ? 'Suspended · ' + moderationDuration({...suspension, action: 'suspend'})
+                    : member.id === user.id ? 'Your owner account' : 'Standard member · Active',
+                suspension ? 'owner-suspended' : undefined));
+                if (member.id !== user.id) {
+                    for (const action of ['warn', suspension ? 'restore' : 'suspend']) {
+                        const control = button(moderationActions[action], () => open(action, member.id, member.display_name + ' (@' + member.username + ')'));
+                        if (action === 'suspend') control.className = 'owner-action-suspend';
+                        actions.append(control);
+                    }
                 }
                 members.append(row);
             }
             if (!members.childElementCount) members.append(node('p', 'No members found.'));
             previous.disabled = page === 0; next.disabled = rows.length <= 20;
+            pageLabel.textContent = `Page ${String(page + 1).padStart(2, '0')}`;
         } finally { if (current === generation) loadingMembers = false; }
     }
     async function loadHistory(reset = false) {

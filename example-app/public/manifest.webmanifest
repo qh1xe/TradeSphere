@@ -29,32 +29,25 @@
   "categories": ["finance", "education", "productivity"],
   "shortcuts": [
     {
-      "name": "Trading Basics",
-      "short_name": "Basics",
-      "description": "Foundational market mechanics and beginner curricula",
-      "url": "/learntrading/trading-basics",
-      "icons": [{ "src": "/icons/shortcut-basics.png", "sizes": "96x96" }]
-    },
-    {
-      "name": "Market Structure",
-      "short_name": "Order Flow",
-      "description": "Deconstruct resting order books, sweeps, and liquidity pools",
-      "url": "/learntrading/market-structure",
-      "icons": [{ "src": "/icons/shortcut-market.png", "sizes": "96x96" }]
-    },
-    {
       "name": "My Profile",
       "short_name": "Profile",
-      "description": "View trader identity, learning telemetry, and account settings",
+      "description": "View trader identity, learning progress, and account settings",
       "url": "/profile",
       "icons": [{ "src": "/icons/shortcut-profile.png", "sizes": "96x96" }]
     },
     {
-      "name": "Create Post",
-      "short_name": "New Post",
-      "description": "Submit a trade review or start a disciplined community discussion",
-      "url": "/community/new",
-      "icons": [{ "src": "/icons/shortcut-post.png", "sizes": "96x96" }]
+      "name": "Community Feed",
+      "short_name": "Community",
+      "description": "Browse disciplined trade reviews and peer discussions",
+      "url": "/community",
+      "icons": [{ "src": "/icons/shortcut-feed.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Learning Space",
+      "short_name": "Courses",
+      "description": "Access structured trading curricula and roadmaps",
+      "url": "/learn-to-trade/courses",
+      "icons": [{ "src": "/icons/shortcut-courses.png", "sizes": "96x96" }]
     }
   ]
 }

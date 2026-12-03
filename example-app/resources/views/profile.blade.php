@@ -18,26 +18,15 @@
     <link rel="stylesheet" href="{{ asset('site-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('site-chrome.css') }}">
     <link rel="stylesheet" href="{{ asset('responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('terminal.css') }}">
     <link rel="stylesheet" href="{{ asset('profile-layout.css') }}">
     @include('partials.theme')
 </head>
-<body @class(['auth-page', 'profile-page', 'profile-dashboard' => !($settingsPage ?? false)])>
-<nav class="navbar" aria-label="Main navigation">
-    <div class="navbar-brand">
-        <a href="{{ url('home') }}">
-            @include('partials.navbar-logo')
-        </a>
-    </div>
- 
-    <ul class="navbar-links">
-        <li><a href="{{ url('home') }}">Home</a></li>
-        <li><a href="{{ url('community') }}">Community</a></li>
-        <li><a href="{{ url('learn-to-trade') }}">Learn to Trade</a></li>
-        <li><a href="{{ url('about-us') }}">About Us</a></li>
-        <li><a data-account-link href="{{ url('login-register') }}" class="active" aria-current="page">Login/Register</a></li>
-    </ul>
-</nav>
-
+<body @class(['auth-page', 'terminal-page', 'terminal-info', 'profile-page', 'profile-dashboard' => !($settingsPage ?? false)])>
+@include('partials.terminal-nav')
+<div class="terminal-info-layout">
+    @include('partials.terminal-sidebar')
+    <div class="profile-page-content">
     <main>
         <section class="profile-shell" aria-labelledby="page-title">
             @if($settingsPage ?? false)
@@ -51,6 +40,9 @@
             <p id="profile-status" role="status">Loading your profile…</p>
             <noscript><p>Enable JavaScript to view your profile. <a href="/login">Log in</a></p></noscript>
             <div id="profile-content" class="profile-grid" hidden>
+                @unless($settingsPage ?? false)
+                <p class="profile-session">Session active</p>
+                @endunless
                 <div class="profile-owner-tools">
                     @include('partials.owner-tools')
                     @unless($settingsPage ?? false)
@@ -64,11 +56,17 @@
                 <aside class="profile-summary">
 <section id="avatar-picker" class="avatar-picker" hidden aria-label="Your profile picture">
 <span data-avatar-preview class="account-picture" aria-hidden="true"></span>
+@unless($settingsPage ?? false)
+<p class="profile-card-label">YOUR TRADER PROFILE</p>
+@endunless
 <details class="profile-photo-options"><summary>Change photo</summary><label for="account-picture-file">Profile picture</label>
 <input id="account-picture-file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="avatar-help">
 <p id="avatar-help">JPG, PNG or WebP, up to 5 MB. Visible to signed-in members.</p>
 <button type="button" disabled>Save picture</button><p role="status" aria-live="polite"></p></details></section>
-                    <div class="profile-identity"><p class="profile-card-label">YOUR TRADER PROFILE</p>
+                    <div class="profile-identity">
+                    @if($settingsPage ?? false)
+                    <p class="profile-card-label">YOUR TRADER PROFILE</p>
+                    @endif
                     <details class="profile-identity-editor" data-identity-editor="display_name">
                         <summary title="Change display name"><h2 id="profile-heading"></h2><span class="identity-edit-hint" aria-hidden="true">Edit</span></summary>
                         <form class="identity-edit-form">
@@ -105,6 +103,7 @@
                     <button id="profile-signout" type="button" class="profile-logout">Log out</button>
                 </aside>
                 @unless($settingsPage ?? false)
+                    <div class="profile-dashboard-main">
                     <section class="profile-learning" data-profile-learning aria-labelledby="profile-learning-title">
                         <header class="profile-dashboard-section">
                             <h2 id="profile-learning-title">Your learning</h2>
@@ -123,8 +122,12 @@
                                     </a>
                                 @endif
                                 <div class="profile-course-details">
-                                    <h3>{{ $course['title'] }}</h3>
-                                    <p>{{ $course['description'] }}</p>
+                                    @if($loop->first)
+                                        <h3 class="profile-card-label">Module progress</h3>
+                                    @else
+                                        <h3>{{ $course['title'] }}</h3>
+                                        <p>{{ $course['description'] }}</p>
+                                    @endif
                                     <div class="profile-course-progress">
                                         <span data-learning-label></span>
                                         <progress data-learning-bar max="100" aria-label="Course completion"></progress>
@@ -136,12 +139,9 @@
                         </div>
                         <p class="profile-learning-sync" data-learning-note role="status"></p>
                     </section>
-                @endunless
-                @unless($settingsPage ?? false)
-                <details class="profile-about-dropdown">
-                <summary><span>Make yourself known</span><span class="profile-about-chevron" aria-hidden="true">&#8964;</span></summary>
+                <details class="profile-about-dropdown" open>
+                <summary><span><span class="profile-card-label">PUBLIC PROFILE</span>Make yourself known</span><span class="profile-about-chevron" aria-hidden="true">&#8964;</span></summary>
                 <form id="profile-form" class="profile-editor profile-about-editor">
-                    <p class="profile-card-label">PUBLIC PROFILE</p>
                     <p class="profile-intro" id="profile-note">Your username, display name, bio and trading interests are visible to other signed-in members. Display names do not have to be unique.</p>
                     <div class="auth-field"><label for="profile-bio">About you</label><textarea id="profile-bio" rows="4" maxlength="2000" placeholder="Tell the community a little about yourself…" aria-describedby="profile-note"></textarea></div>
                     <div class="auth-field"><label for="profile-interests">Trading interests</label><textarea id="profile-interests" rows="2" maxlength="1000" placeholder="For example: forex, stocks, technical analysis"></textarea></div>
@@ -149,6 +149,7 @@
                 </form>
                 </details>
                 @include('partials.profile-activity', ['activityHeading' => 'Recent activity'])
+                    </div>
                 @endunless
                 @if($settingsPage ?? false)
                 <div class="profile-settings-grid">
@@ -192,9 +193,8 @@
 
 @unless($settingsPage ?? false)
 <footer class="profile-terminal-footer">
-    <a class="profile-footer-brand" href="{{ url('/') }}"><img src="{{ asset('icons/icon-192x192.png') }}" alt="">TradeSphere</a>
-    <small>&copy; {{ date('Y') }} TradeSphere</small>
-    <nav aria-label="Footer"><a href="{{ route('faq') }}">FAQ</a><a href="{{ route('guidelines') }}">Community guidelines</a><a href="{{ route('contact') }}">Contact</a></nav>
+    <nav aria-label="Footer"><a href="{{ route('course.library') }}">Curriculum catalog</a><a href="{{ route('mentors') }}">Mentor directory</a><a href="{{ route('guidelines') }}">Community guidelines</a><a href="{{ route('contact') }}">Contact</a></nav>
+    <small>&copy; {{ date('Y') }} TradeSphere. Educational platform.</small>
 </footer>
 @else
 <footer class="site-footer">
@@ -235,6 +235,8 @@
   </div>
 </footer>
 @endunless
+    </div>
+</div>
 </body>
 </html>
 
