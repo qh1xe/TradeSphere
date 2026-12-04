@@ -2,6 +2,8 @@ import { openReactionDropdown, closeReactionDropdown } from './reaction-dropdown
 import { getSupabase } from './supabase';
 import { attachMessageMenu } from './message-menu.mjs';
 import { queryWithAvatar, renderAvatar } from './avatar.mjs';
+import { verifiedStaff, staffBadge } from './verified-staff.mjs';
+import { trustedTraders, trustedTraderBadge } from './trusted-traders.mjs';
 
 import { searchMessageMembers, messageMember, loadMessages, loadMessageInbox, sendMessage, actOnMessage, sendPictureMessage, validateMessagePicture } from './messaging-service.mjs';
 
@@ -69,6 +71,27 @@ async function initialize() {
         } catch (error) { clearPicture(); status.textContent = error.message; }
     });
     const avatar = root.querySelector('[data-message-avatar]');
+    const profileLink = root.querySelector('[data-message-profile]');
+    const headerProfile = root.querySelector('[data-thread-header-profile]');
+    const details = root.querySelector('[data-thread-details]');
+    const detailsToggle = root.querySelector('[data-thread-toggle]');
+    const detailsAvatar = details.querySelector('[data-thread-avatar]');
+    const media = details.querySelector('[data-thread-media]');
+    const mediaCount = details.querySelector('[data-thread-media-count]');
+    const threadSearch = details.querySelector('#thread-search');
+    const matches = details.querySelector('[data-thread-matches]');
+    const filters = root.querySelector('.message-filters');
+    const list = root.querySelector('[data-message-inbox]');
+    let entries = [], rows = [], filter = 'all', mentors, staff;
+    const seen = new Map();
+    function setDetailsOpen(open) {
+        root.classList.toggle('show-thread-details', open);
+        detailsToggle.setAttribute('aria-expanded', String(open));
+    }
+    detailsToggle.addEventListener('click', () => {
+        closeConversations();
+        setDetailsOpen(!root.classList.contains('show-thread-details'));
+    });
     const conversationsToggle = document.createElement('button');
     conversationsToggle.type = 'button';
     conversationsToggle.className = 'message-conversations-toggle';
@@ -82,10 +105,15 @@ async function initialize() {
         conversationsToggle.setAttribute('aria-expanded', 'false');
     }
     conversationsToggle.addEventListener('click', () => {
+        setDetailsOpen(false);
         const open = root.classList.toggle('show-conversations');
         conversationsToggle.setAttribute('aria-expanded', String(open));
     });
     root.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && root.classList.contains('show-thread-details')) {
+            setDetailsOpen(false);
+            detailsToggle.focus();
+        }
         if (event.key === 'Escape' && root.classList.contains('show-conversations')) {
             closeConversations(); conversationsToggle.focus();
         }
@@ -109,6 +137,19 @@ async function initialize() {
         closeReactionDropdown();
         actionDialog.close(); clearReply(); clearPicture();
         generation++; searchGeneration++; selected = null;
+        profileLink.removeAttribute('href');
+        profileLink.textContent = 'Choose a conversation';
+        headerProfile.hidden = true;
+        headerProfile.removeAttribute('href');
+        details.hidden = true;
+        detailsToggle.hidden = true;
+        detailsAvatar.avatarRequest = {};
+        detailsAvatar.replaceChildren();
+        media.replaceChildren();
+        matches.replaceChildren();
+        threadSearch.value = '';
+        rows = [];
+        entries = [];
         thread.replaceChildren();
         root.querySelector('[data-message-inbox]').replaceChildren();
         root.querySelector('[data-message-results]').replaceChildren();
@@ -130,20 +171,99 @@ async function initialize() {
         button.addEventListener('click', () => select(profile));
         return button;
     }
-    async function inbox() {
-        const entries = await loadMessageInbox(client);
-        if (root.hidden) return;
-        const list = root.querySelector('[data-message-inbox]');
-        list.replaceChildren(...entries.map(({ profile, latest }) => personButton(profile, latest.body)));
-        if (!entries.length) list.append(element('p', 'No conversations yet. Search for a trader to get started.'));
+    function readMarker(id) {
+        if (!seen.has(id)) {
+            try { seen.set(id, localStorage.getItem(`tradesphere:messages:${user.id}:${id}`) || ''); }
+            catch { seen.set(id, ''); }
+        }
+        return seen.get(id);
     }
+    function markRead(id, timestamp) {
+        if (!timestamp || timestamp <= readMarker(id)) return;
+        seen.set(id, timestamp);
+        try { localStorage.setItem(`tradesphere:messages:${user.id}:${id}`, timestamp); } catch { /* Keep the marker in memory. */ }
+    }
+    function isUnread(profile, latest) {
+        return latest.sender_id !== user.id && latest.created_at > readMarker(profile.id);
+    }
+    function renderInbox() {
+        const visible = entries.filter(({ profile, latest }) => filter === 'all'
+            || (filter === 'unread' && isUnread(profile, latest))
+            || (filter === 'mentors' && mentors?.has(profile.id)));
+        list.replaceChildren(...visible.map(({ profile, latest }) => {
+            const button = personButton(profile, latest.body);
+            if (isUnread(profile, latest)) {
+                button.classList.add('is-unread');
+                button.setAttribute('aria-label', `${profile.display_name} (@${profile.username}), unread`);
+            }
+            return button;
+        }));
+        if (!visible.length) {
+            const empty = { all: 'No conversations yet. Search for a trader to get started.', unread: 'No unread conversations.', mentors: mentors ? 'No mentor conversations.' : 'Mentor status is unavailable.' };
+            list.append(element('p', empty[filter]));
+        }
+    }
+    filters.addEventListener('click', event => {
+        const button = event.target.closest('[data-inbox-filter]');
+        if (!button) return;
+        filter = button.dataset.inboxFilter;
+        for (const option of filters.querySelectorAll('button')) option.setAttribute('aria-pressed', String(option === button));
+        renderInbox();
+    });
+    async function inbox() {
+        const latestEntries = await loadMessageInbox(client);
+        if (root.hidden) return;
+        entries = latestEntries;
+        renderInbox();
+    }
+    function jumpToMessage(id) {
+        const message = thread.querySelector(`[data-thread-message="${CSS.escape(String(id))}"]`);
+        if (!message) return;
+        setDetailsOpen(false);
+        message.focus({ preventScroll: true });
+        message.scrollIntoView({ block: 'center' });
+    }
+    function renderMatches() {
+        const query = threadSearch.value.trim().toLocaleLowerCase();
+        matches.replaceChildren();
+        if (!query) return;
+        const found = rows.filter(message => !message.deleted_at && message.body?.toLocaleLowerCase().includes(query));
+        for (const message of found) {
+            const button = element('button', message.body.slice(0, 100));
+            button.type = 'button';
+            button.addEventListener('click', () => jumpToMessage(message.id));
+            matches.append(button);
+        }
+        if (!found.length) matches.append(element('p', 'No matching messages.'));
+    }
+    threadSearch.addEventListener('input', renderMatches);
+    details.querySelector('[data-thread-export]').addEventListener('click', () => {
+        if (!selected || !rows.length) return;
+        const transcript = rows.map(message => {
+            const author = message.sender_id === user.id ? 'You' : selected.display_name;
+            const content = message.deleted_at ? 'Message deleted' : [message.body, message.picture && '[Image attachment]'].filter(Boolean).join(' ');
+            return `${new Date(message.created_at).toLocaleString()} — ${author}: ${content}`;
+        }).join('\n\n');
+        const url = URL.createObjectURL(new Blob([transcript], { type: 'text/plain;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'tradesphere-conversation.txt';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
     async function refreshThread(request = generation) {
         if (!selected) return;
-        const rows = await loadMessages(client, selected.id);
+        const loaded = await loadMessages(client, selected.id);
         if (request !== generation || root.hidden) return;
+        rows = loaded;
+        markRead(selected.id, rows.at(-1)?.created_at);
+        renderInbox();
         closeReactionDropdown();
+        const shared = [];
         const nodes = rows.map(message => {
             const bubble = element('div', '', 'messages-bubble' + (message.sender_id === user.id ? ' is-sent' : ''));
+            bubble.dataset.threadMessage = message.id;
+            bubble.tabIndex = -1;
             if (message.deleted_at) {
                 bubble.classList.add('is-deleted');
                 bubble.append(element('p', 'Message deleted'));
@@ -162,6 +282,12 @@ async function initialize() {
                 const image = document.createElement('img');
                 image.className = 'message-attached-picture'; image.src = message.picture;
                 image.alt = 'Picture attached to message'; image.loading = 'lazy'; bubble.append(image);
+                const thumbnail = element('button', '');
+                thumbnail.type = 'button';
+                thumbnail.setAttribute('aria-label', 'Jump to image from ' + new Date(message.created_at).toLocaleString());
+                thumbnail.append(image.cloneNode());
+                thumbnail.addEventListener('click', () => jumpToMessage(message.id));
+                shared.unshift(thumbnail);
             }
             if (message.edited_at) bubble.append(element('small', 'Edited'));
             const timestamp = new Date(message.created_at);
@@ -216,7 +342,20 @@ async function initialize() {
             footer.append(time, react, menu); bubble.append(footer);
             return bubble;
         });
-        thread.replaceChildren(...nodes);
+        const today = new Date().toDateString();
+        let previousDay;
+        thread.replaceChildren(...nodes.flatMap((bubble, index) => {
+            const date = new Date(rows[index].created_at);
+            const day = date.toDateString();
+            if (day === previousDay) return [bubble];
+            previousDay = day;
+            return [element('div', day === today ? 'Today' : date.toLocaleDateString(), 'message-day'), bubble];
+        }));
+        media.replaceChildren(...shared);
+        if (!shared.length) media.append(element('p', 'No shared images yet.'));
+        mediaCount.textContent = String(shared.length);
+        details.querySelector('[data-thread-export]').disabled = !rows.length;
+        renderMatches();
         if (!rows.length) thread.append(element('p', 'No messages yet. Start the conversation.'));
         status.textContent = rows.length === 100 ? 'Showing the latest 100 messages.' : '';
         thread.scrollTop = thread.scrollHeight;
@@ -226,19 +365,41 @@ async function initialize() {
         closeConversations();
         clearReply(); clearPicture(); actionDialog.close();
         selected = profile;
+        setDetailsOpen(false);
+        rows = [];
+        media.replaceChildren();
+        mediaCount.textContent = '';
+        threadSearch.value = '';
+        matches.replaceChildren();
+        details.querySelector('[data-thread-search]').open = false;
+        details.querySelector('[data-thread-export]').disabled = true;
         root.querySelectorAll('.member-conversation').forEach(button => {
             button.setAttribute('aria-pressed', String(button.dataset.memberId === profile.id));
         });
         const request = ++generation;
-        root.querySelector('#message-chat-title').textContent = profile.display_name;
+        profileLink.textContent = profile.display_name;
+        profileLink.href = '/members/' + encodeURIComponent(profile.id);
+        headerProfile.href = profileLink.href;
+        headerProfile.hidden = false;
+        details.hidden = false;
+        detailsToggle.hidden = false;
+        details.querySelector('[data-thread-name]').textContent = profile.display_name;
+        details.querySelector('[data-thread-handle]').textContent = '@' + profile.username;
+        details.querySelector('[data-thread-profile]').href = profileLink.href;
+        const badges = details.querySelector('[data-thread-badges]');
+        badges.replaceChildren();
+        if (staff?.has(profile.id)) badges.append(staffBadge());
+        if (mentors?.has(profile.id)) badges.append(trustedTraderBadge());
         root.querySelector('[data-message-handle]').textContent = '@' + profile.username;
         avatar.hidden = false;
         renderAvatar(avatar, client, null, profile.display_name);
+        renderAvatar(detailsAvatar, client, null, profile.display_name);
         // Fetch the current picture for every selection, including inbox/search results.
         queryWithAvatar(include => client.from('profiles').select(include ? 'avatar_path' : 'id').eq('id', profile.id).single())
             .then(response => {
                 if (request === generation && !root.hidden && !response.error) {
                     renderAvatar(avatar, client, response.data?.avatar_path, profile.display_name);
+                    renderAvatar(detailsAvatar, client, response.data?.avatar_path, profile.display_name);
                 }
             }).catch(() => { /* Keep the initial if the picture cannot load. */ });
         thread.replaceChildren(); body.value = ''; resizeComposer(); body.disabled = true; pictureInput.disabled = true; addPicture.disabled = pictureInput.disabled; send.disabled = true;
@@ -263,6 +424,8 @@ async function initialize() {
         if (current.error || current.data.user?.id !== user.id) { showSignIn(); return; }
         root.hidden = false; shell.classList.add('has-member-messaging');
         shell.setAttribute('aria-labelledby', 'member-messages-title');
+        [staff, mentors] = await Promise.all([verifiedStaff(client), trustedTraders(client)]);
+        if (root.hidden) return;
         try { await inbox(); } catch (error) { status.textContent = error.message; }
         if (root.dataset.recipient && root.dataset.recipient !== user.id) await select(await messageMember(client, root.dataset.recipient));
     } catch (error) {

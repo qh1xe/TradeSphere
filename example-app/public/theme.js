@@ -46,6 +46,17 @@
             }
         });
 
+        const messageSlot = document.querySelector('[data-theme-control]');
+        if (messageSlot) {
+            const messaging = messageSlot.closest('#member-messaging');
+            function placeMessageToggle() {
+                (messaging.hidden ? document.body : messageSlot).append(button);
+            }
+            placeMessageToggle();
+            new MutationObserver(placeMessageToggle).observe(messaging, { attributeFilter: ['hidden'] });
+            return;
+        }
+
         const sidebar = document.querySelector('.terminal-info-sidebar nav');
         const menu = document.querySelector('.terminal-info .navbar-links');
         if (!sidebar || !menu) {

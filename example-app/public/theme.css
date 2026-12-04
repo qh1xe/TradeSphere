@@ -415,7 +415,7 @@
     .message-options > summary,
     [data-message-compose] [data-add-picture] small
 ) { color: var(--theme-muted); }
-:root[data-theme="dark"] body.messages-page main .member-messaging .member-message-sidebar > a,
+:root[data-theme="dark"] body.messages-page main .member-messaging .member-message-sidebar .message-sidebar-content > a,
 :root[data-theme="dark"] body.messages-page [data-message-compose] [data-add-picture] { color: var(--theme-accent); }
 :root[data-theme="dark"] body.messages-page .member-messaging .message-react-trigger {
     background: transparent;

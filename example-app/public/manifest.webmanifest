@@ -1,5 +1,5 @@
 {
-  "name": "TradeSphere - Disciplined Trading Community & Academy",
+  "name": "TradeSphere",
   "short_name": "TradeSphere",
   "description": "Zero-noise educational community, structured roadmaps, and verified peer mentorship for disciplined traders.",
   "start_url": "/",
@@ -28,6 +28,13 @@
   ],
   "categories": ["finance", "education", "productivity"],
   "shortcuts": [
+    {
+      "name": "Messages",
+      "short_name": "Messages",
+      "description": "Direct peer conversations and mentorship threads",
+      "url": "/messages",
+      "icons": [{ "src": "/icons/shortcut-messages.png", "sizes": "96x96", "type": "image/png" }]
+    },
     {
       "name": "My Profile",
       "short_name": "Profile",

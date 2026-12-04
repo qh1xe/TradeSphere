@@ -13,25 +13,11 @@
 @vite('resources/js/app.js')
     <link rel="stylesheet" href="{{ asset('responsive.css') }}">
 <link rel="stylesheet" href="{{ asset('member.css') }}">
+    <link rel="stylesheet" href="{{ asset('terminal.css') }}">
     @include('partials.theme')
 </head>
-<body>
-<nav class="navbar" aria-label="Main navigation">
-    <div class="navbar-brand">
-        <a href="{{ url('/') }}">
-            @include('partials.navbar-logo')
-        </a>
-    </div>
-
-     <ul class="navbar-links">
-        <li><a href="{{ url('home') }}">Home</a></li>
-        <li><a class="active" aria-current="page" href="{{ url('community') }}">Community</a></li>
-        <li><a href="{{ url('learn-to-trade') }}">Learn to Trade</a></li>
-        <li><a href="{{ url('about-us') }}">About Us</a></li>
-        <li><a data-account-link href="{{ url('login-register') }}">Login/Register</a></li>
-    </ul>
-
-</nav>
+<body class="terminal-page terminal-info">
+@include('partials.terminal-nav')
 <main id="member-profile-page" class="member-page" data-member-id="{{ $member }}" aria-labelledby="member-profile-title">
 <a class="member-back" href="{{ url('community') }}">← Back to community</a>
 <section class="member-profile-card">
@@ -39,9 +25,11 @@
     <span data-member-avatar class="account-picture" aria-hidden="true"></span>
     <div class="member-heading-details">
         <p class="member-eyebrow">Community member</p>
-        <h1 id="member-profile-title">Member profile</h1>
+        <div class="member-title-row">
+            <h1 id="member-profile-title">Member profile</h1>
+            <span data-member-badge></span>
+        </div>
         <p data-member-handle></p>
-        <span data-member-badge></span>
         <div class="member-profile-actions">
             <button type="button" data-member-follow hidden>Follow</button>
             <a data-member-message hidden href="{{ route('messages', ['member' => $member]) }}">Message</a>
