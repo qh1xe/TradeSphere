@@ -74,6 +74,11 @@ async function initialize() {
     const profileLink = root.querySelector('[data-message-profile]');
     const headerProfile = root.querySelector('[data-thread-header-profile]');
     const details = root.querySelector('[data-thread-details]');
+    const chatHeader = headerProfile.closest('header');
+    const chatHeaderObserver = new ResizeObserver(() => {
+        details.style.setProperty('--message-chat-header-height', `${chatHeader.getBoundingClientRect().height}px`);
+    });
+    chatHeaderObserver.observe(chatHeader);
     const detailsToggle = root.querySelector('[data-thread-toggle]');
     const detailsAvatar = details.querySelector('[data-thread-avatar]');
     const media = details.querySelector('[data-thread-media]');

@@ -35,5 +35,6 @@
   </div>
 </main>
 </div>
+@include('partials.site-footer')
 </body>
 </html>

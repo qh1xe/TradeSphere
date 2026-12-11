@@ -118,43 +118,7 @@
 <script src="{{ asset('course-intro.js') }}" defer></script>
 
 <!-- Footer -->
-<footer class="site-footer">
-  <div class="footer-top">
-    <div class="footer-brand">
-      <div class="logo"></div>
-      <p>Connecting traders through ideas, questions, and conversation.</p>
-    </div>
 
-    <div class="footer-links">
-      <h4>Explore</h4>
-      <a href="#">Home</a>
-      <a href="#">Community</a>
-      <a href="{{ url('learn-to-trade') }}">Learn to Trade</a>
-      <a href="#">About us</a>
-    </div>
-
-    <div class="footer-links">
-      <h4>Support</h4>
-      <a href="{{ route('contact') }}">Contact us</a>
-      <a href="{{ route('faq') }}">FAQ</a>
-    </div>
-
-    <div class="footer-links">
-      <h4>Follow</h4>
-      <a href="#">Twitter / X</a>
-      <a href="#">Instagram</a>
-      <a href="#">YouTube</a>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; 2026 TradeSphere. All rights reserved.</p>
-    <div class="footer-legal">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
-  </div>
-</footer>
-
+@include('partials.site-footer')
 </body>
 </html>

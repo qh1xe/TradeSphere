@@ -21,5 +21,6 @@
   </section>
 </main>
 </div>
+@include('partials.site-footer')
 </body>
 </html>

@@ -9,7 +9,7 @@ import { getSupabase } from './supabase';
 const page = document.getElementById('member-profile-page');
 if (page) {
     (async () => {
-        const status = page.querySelector('[role="status"]');
+        const status = page.querySelector('[data-member-status]');
         try {
             const client = getSupabase();
             const {data, error} = await client.auth.getUser();
@@ -62,7 +62,7 @@ if (page) {
 export function initializeMemberProfile(client, requireSignIn) {
     const dialog = document.getElementById('member-profile-page') || document.getElementById('member-profile-dialog');
     const heading = dialog.querySelector('#member-profile-title') || dialog.querySelector('h2');
-    const status = dialog.querySelector('[role="status"]');
+    const status = dialog.querySelector('[data-member-status]') || dialog.querySelector('[role="status"]');
     const about = dialog.querySelector('[data-member-about]');
     const content = dialog.querySelector('[data-member-content]');
 
@@ -72,7 +72,7 @@ export function initializeMemberProfile(client, requireSignIn) {
     dialog.addEventListener('close',()=>{++generation;});
     return async id=>{
         const request=++generation;
-        content.hidden=true;if (about) about.hidden=true;status.textContent='Loading profile…';
+        content.hidden=true;if (about) about.hidden=true;status.textContent='';
         heading.textContent='Member profile';
         const stats = dialog.querySelector('[data-member-stats]');
         if (stats) { stats.hidden = true; stats.querySelectorAll('[data-profile-stat]').forEach(node => { node.textContent = '…'; }); }

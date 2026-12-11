@@ -31,8 +31,8 @@
     <p>Create an account to take part in discussions and save your course progress.</p>
     <a class="platform-primary" href="{{ route('register') }}">Create an account</a>
   </section>
-  <footer class="platform-home-footer"><a href="{{ url('about-us') }}">About TradeSphere</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('faq') }}">FAQ</a></footer>
 </main>
 </div>
+@include('partials.site-footer')
 </body>
 </html>

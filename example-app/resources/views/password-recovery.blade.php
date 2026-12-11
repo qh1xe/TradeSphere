@@ -42,4 +42,5 @@
     <p><a href="{{ route('login') }}">Back to log in</a></p>
     <noscript>Enable JavaScript to reset your password.</noscript>
 </section></main>
+@include('partials.site-footer')
 </body></html>

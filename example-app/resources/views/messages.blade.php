@@ -18,6 +18,7 @@
     @include('partials.theme')
 </head>
 <body class="messages-page terminal-page terminal-info">
+<div class="messages-viewport">
 @include('partials.terminal-nav')
 
 <main class="messages-shell" aria-labelledby="messages-title">
@@ -97,14 +98,7 @@
         <noscript><p>Enable JavaScript to use messaging.</p></noscript>
     </section>
 </main>
-<footer class="messages-footer">
-    <nav aria-label="Messaging footer">
-        <a href="{{ route('course.library') }}">Curriculum Catalog</a>
-        <a href="{{ route('mentors') }}">Mentor Directory</a>
-        <a href="{{ route('guidelines') }}">Community Guidelines</a>
-        <a href="{{ route('contact') }}">Contact</a>
-    </nav>
-    <p>&copy; {{ now()->year }} TradeSphere</p>
-</footer>
+</div>
+@include('partials.site-footer')
 </body>
 </html>

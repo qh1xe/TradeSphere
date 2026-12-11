@@ -20,5 +20,6 @@
   <p class="platform-course-disclaimer">These lessons are educational and do not provide investment recommendations.</p>
 </main>
 </div>
+@include('partials.site-footer')
 </body>
 </html>

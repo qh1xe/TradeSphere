@@ -215,13 +215,17 @@ if (document.querySelector('#community-posts')) {
             const card = element('article', undefined, 'community-post');
             card.id = `post-${post.id}`;
             const header = element('header', undefined, 'community-post-header');
-            header.append(memberLink(post.user_id));
-            if (staff.has(post.user_id)) header.append(staffBadge());
-            if (trusted?.has(post.user_id)) header.append(trustedTraderBadge());
-            moderation?.post(post, header);
+            const byline = element('div', undefined, 'community-post-byline');
+            byline.append(memberLink(post.user_id));
+            if (staff.has(post.user_id)) byline.append(staffBadge());
+            if (trusted?.has(post.user_id)) byline.append(trustedTraderBadge());
             const time = element('time', new Date(post.created_at).toLocaleString());
             time.dateTime = post.created_at;
             if (post.updated_at) time.append(' \u00b7 edited');
+            const author = element('div', undefined, 'community-post-identity');
+            author.append(byline, time);
+            header.append(author);
+            moderation?.post(post, header);
             const actions = element('div', undefined, 'community-post-actions');
             const liked = post.post_likes.some(like => like.user_id === user?.id);
             const like = button(`${liked ? '\u2665' : '\u2661'} ${post.post_likes.length}`, async () => {
@@ -355,7 +359,23 @@ if (document.querySelector('#community-posts')) {
                 menu.append(trigger, dropdown);
                 header.append(menu);
             }
-            card.append(header, time, element('p', post.body), actions, comments);
+            const body = element('p', undefined, 'community-post-body');
+            const tokens = /(#[\p{L}\p{N}_]+|[\w.%+\-]+@[a-z\d][a-z\d.\-]*\.[a-z]{2,})/giu;
+            let cursor = 0;
+            for (const match of post.body.matchAll(tokens)) {
+                const [value] = match;
+                body.append(post.body.slice(cursor, match.index));
+                if (value.startsWith('#')) {
+                    body.append(element('span', value, 'community-post-tag'));
+                } else {
+                    const email = element('a', value);
+                    email.href = 'mailto:' + encodeURIComponent(value).replace('%40', '@');
+                    body.append(email);
+                }
+                cursor = match.index + value.length;
+            }
+            body.append(post.body.slice(cursor));
+            card.append(header, body, actions, comments);
             displayPhoto(post, card, actions);
             if (user && reposted) {
                 card.insertBefore(element('p', '\u21bb You reposted this post', 'community-repost-notice'), actions);

@@ -191,52 +191,9 @@
     </main>
     @include('partials.moderation-dialog')
 
-@unless($settingsPage ?? false)
-<footer class="profile-terminal-footer">
-    <nav aria-label="Footer"><a href="{{ route('course.library') }}">Curriculum catalog</a><a href="{{ route('mentors') }}">Mentor directory</a><a href="{{ route('guidelines') }}">Community guidelines</a><a href="{{ route('contact') }}">Contact</a></nav>
-    <small>&copy; {{ date('Y') }} TradeSphere. Educational platform.</small>
-</footer>
-@else
-<footer class="site-footer">
-  <div class="footer-top">
-    <div class="footer-brand">
-      <div class="logo"></div>
-      <p>Connecting traders through ideas, questions, and conversation.</p>
-    </div>
-
-    <div class="footer-links">
-      <h4>Explore</h4>
-      <a href="{{ url('home') }}">Home</a>
-      <a href="{{ url('community') }}">Community</a>
-      <a href="{{ url('learn-to-trade') }}">Learn to Trade</a>
-      <a href="{{ url('about-us') }}">About us</a>
-    </div>
-
-    <div class="footer-links">
-      <h4>Support</h4>
-      <a href="{{ route('contact') }}">Contact us</a>
-      <a href="{{ route('faq') }}">FAQ</a>
-    </div>
-
-    <div class="footer-links">
-      <h4>Follow</h4>
-      <a href="#">Twitter / X</a>
-      <a href="#">Instagram</a>
-      <a href="#">YouTube</a>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; 2026 TradeSphere. All rights reserved.</p>
-    <div class="footer-legal">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
-  </div>
-</footer>
-@endunless
     </div>
 </div>
+@include('partials.site-footer')
 </body>
 </html>
 
