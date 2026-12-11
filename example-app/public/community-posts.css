@@ -1,0 +1,87 @@
+.terminal-community #community-posts > .community-post,
+.terminal-community #community-posts > .community-post:hover {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--terminal-line);
+    border-radius: 5px;
+    background: var(--terminal-panel);
+}
+
+#community-posts .community-post-header {
+    gap: 8px;
+}
+
+#community-posts .community-post-header:has(> .community-post-identity) {
+    position: relative;
+    min-height: 36px;
+    padding-inline-start: 46px;
+    flex-wrap: nowrap;
+}
+
+.community-post-identity { min-width: 0; }
+.community-post-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; }
+.community-post-byline .post-avatar {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 36px;
+    height: 36px;
+}
+
+#community-posts .community-post-header time {
+    margin: 2px 0 0;
+    color: var(--terminal-muted);
+    font-size: 11px;
+}
+
+#community-posts .community-post-body {
+    margin: 14px 0 0;
+    color: var(--terminal-ink);
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#community-posts :is(.community-post-tag, .community-post-body a) { color: var(--terminal-accent); }
+#community-posts .community-repost-notice { margin-top: 12px; color: var(--terminal-muted); font-weight: 400; }
+
+#community-posts .community-post-actions {
+    margin-top: 12px;
+    padding-top: 12px;
+    gap: 8px;
+    border-top: 1px solid var(--terminal-line);
+    background: transparent;
+}
+
+#community-posts .community-post-actions button {
+    min-height: 32px;
+    min-width: 44px;
+    margin: 0;
+    padding: 5px 10px;
+    border: 1px solid var(--terminal-line);
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+:root[data-theme="dark"] #community-posts .community-post-actions button {
+    background: var(--theme-bg);
+}
+
+:root[data-theme="dark"] #community-posts .community-post-actions button:hover {
+    background: var(--theme-soft);
+}
+
+:root[data-theme="dark"] #community-posts .community-post-actions button:first-child[aria-pressed="true"] {
+    background: var(--theme-soft);
+    color: var(--theme-accent);
+}
+
+:root[data-theme="dark"] #community-posts .community-post-actions button:last-child[aria-pressed="true"] {
+    background: var(--theme-accent);
+    color: var(--theme-bg);
+}
+
+@media (pointer: coarse) {
+    #community-posts .community-post-actions button { min-height: 44px; }
+}
