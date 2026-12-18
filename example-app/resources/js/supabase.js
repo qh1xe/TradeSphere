@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { watchAuthenticatorChallenge } from './account-security';
 
 let client;
 
@@ -19,7 +20,10 @@ export function getSupabase() {
         throw new Error('Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env before using Supabase.');
     }
 
-    client ??= createClient(url, key);
+    if (!client) {
+        client = createClient(url, key);
+        watchAuthenticatorChallenge(client.auth);
+    }
 
     return client;
 }

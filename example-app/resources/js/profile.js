@@ -8,6 +8,7 @@ import { initializeAvatarPicker, queryWithAvatar } from './avatar.mjs';
 import { getSupabase } from './supabase';
 import { ensureProfile } from './auth-service';
 import { initializeContactSettings } from './contact-settings';
+import { initializeAccountSecurity } from './account-security';
 import { initializeIdentityEditor } from './profile-identity.mjs';
 
 const form = document.getElementById('profile-form');
@@ -80,6 +81,7 @@ async function initializeProfile() {
         if (bio) bio.value = profile.bio || '';
         if (interests) interests.value = profile.trading_interests || '';
         document.getElementById('profile-email').textContent = user.email;
+        initializeAccountSecurity(client.auth);
         if (document.getElementById('contact-settings')) initializeContactSettings(client, user);
         initializeSocialEditor(client, user.id);
         content.hidden = false;

@@ -18,15 +18,12 @@ The CSP uses VITE_SUPABASE_URL from Laravel configuration. Keep it consistent wi
 value used to build the browser assets. Additional third-party scripts or image hosts
 require an explicit policy review.
 
-## Outstanding dependency upgrades (audit performed 2026-10-01)
+## Dependency maintenance
 
-`npm audit` reports vulnerable Vite/esbuild and the dependent Laravel Vite plugin.
-`composer audit --locked` reports Laravel framework and league/commonmark advisories.
-These are unresolved: upgrading the old framework/toolchain requires compatible major
-versions and regression testing. Available disk space was below 100 MB during this work.
-Free disk space, upgrade to supported patched releases, run both audits again, and run
-the application tests and production build before deployment. Do not expose the Vite
-development server publicly. Browser headers do not fix dependency vulnerabilities.
+Run `npm audit` and `composer audit --locked` before deployment. Install from the
+lockfiles, run the application tests and production build, and serve the built
+assets. The build toolchain requires Node.js 20.19+ or 22.12+. Laravel requires PHP
+8.2 or newer. Do not expose the Vite development server publicly.
 
 ## Hosted Supabase controls
 
@@ -38,4 +35,5 @@ Enable email confirmation, secure email changes, appropriate Auth rate limits an
 protection, and use exact production redirect URLs. Follow database/README.md for contact
 verification. Never expose service-role keys or provider credentials in VITE variables.
 
-These changes have not been deployed and hosted Supabase settings have not been changed.
+Deploy the updated frontend with the steps in database/README.md. That guide covers
+the MFA migration, hosted Auth settings, and verification using dedicated test accounts.

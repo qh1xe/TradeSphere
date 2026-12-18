@@ -48,7 +48,7 @@ try {
     await asUser(owner);
     assert.equal(await scalar('SELECT public.is_site_owner()'),true);
     await assert.rejects(sql(`SELECT public.moderate_community('suspend','test','${owner}')`), /Owner accounts/);
-    await assert.rejects(sql(`SELECT public.moderate_community('suspend','test','${member}',NULL,2)`), /Invalid suspension/);
+    await assert.rejects(sql(`SELECT public.moderate_community('suspend','test','${member}',NULL,2)`), /Invalid warning or suspension duration/);
     await assert.rejects(sql(`SELECT public.moderate_community('warn',' ','${member}')`), /Enter a reason/);
     await sql(`SELECT public.moderate_community('warn','Be respectful','${member}');
         SELECT public.moderate_community('suspend','Repeated abuse','${member}',NULL,7);`);

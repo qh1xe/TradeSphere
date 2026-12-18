@@ -35,6 +35,17 @@ Run `remove_learning.sql` instead. It permanently removes the old courses, modul
 
 ## Accounts and access
 
+### Authenticator apps and session revocation
+
+1. In Supabase Auth, enable authenticator app enrollment and verification. Set the maximum enrolled MFA factors per user to 1 (local Supabase setting `auth.mfa.max_enrolled_factors = 1`). This enforces the limit outside the settings page, including concurrent requests. Review existing accounts with multiple factors before rollout. Deploy the updated frontend, then have every site owner enroll an authenticator under **Profile & account settings → Account security**.
+2. Apply `add_account_security.sql` after the owner moderation and messaging migrations. This makes owner privileges require an MFA-verified session and requires the second factor for Data API calls, direct message access, and configured upload buckets when a user has enrolled. Apply this migration again if reinstalling `add_owner_moderation.sql`. If this project has a custom PostgREST request hook, integrate the assurance check with that hook before enabling enforcement.
+3. In hosted Auth, enable email confirmation, secure email changes and secure password changes. Review rate limits for password sign-in and recovery, enable leaked-password protection when supported by the plan, and keep only the exact redirect URLs the app requires. If enabling CAPTCHA, integrate and test token submission in the affected forms first.
+4. Verify with dedicated test accounts. Confirm a guest can browse community content and cannot read DMs, message pictures, or private account data. Check that recipients can open their own messages and an unrelated account cannot. Confirm members can edit only their own profile and upload or delete only their own files. Review readable profile fields for contact details and other private data.
+5. Test password and Google sign-in with an enrolled account. Reject an incorrect code, accept a fresh code, and confirm private data is denied before verification. Test that owner actions are denied with a first-factor-only session and succeed once MFA is verified. Also test password recovery and email changes with an enrolled account.
+6. Sign in from two browser profiles and run **Sign out of all devices**. Confirm that both sessions can no longer refresh. Already-issued access tokens remain usable until they expire. Keep the token lifetime short enough for your deployment.
+
+Use the [Supabase production security checklist](https://supabase.com/docs/guides/security/production-checklist) to review hosted settings. Use a project with test data to verify the migration and login flows before production.
+
 ### Password reset
 
 Login has a Forgot your password link, and My profile has Reset your password under Email & phone. `/forgot-password` sends a Supabase recovery email; `/reset-password` validates the resulting authenticated session and saves a matching new password of at least 8 characters. Invalid/expired links offer a fresh request. The recovery session is signed out locally after a successful update.

@@ -1,0 +1,35 @@
+.authenticator-challenge {
+    color: CanvasText;
+    background: Canvas;
+    border: 1px solid GrayText;
+    border-radius: 12px;
+    padding: 1.5rem;
+    width: min(24rem, calc(100% - 2rem));
+    box-sizing: border-box;
+}
+
+.authenticator-challenge::backdrop {
+    background: rgb(0 0 0 / 65%);
+}
+
+.authenticator-challenge form {
+    display: grid;
+    gap: .75rem;
+}
+
+.authenticator-challenge :is(h2, p) {
+    margin: 0;
+}
+
+.authenticator-challenge :is(button, input, select) {
+    min-height: 44px;
+    font: inherit;
+}
+
+#account-security {
+    grid-column: 1 / -1;
+}
+
+#authenticator-secret {
+    overflow-wrap: anywhere;
+}

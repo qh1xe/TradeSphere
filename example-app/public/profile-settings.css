@@ -1,0 +1,108 @@
+/* Loaded only on the account settings route. */
+.profile-page .profile-settings-header {
+    padding: 0;
+    margin: 20px 0 24px;
+    align-items: flex-end;
+    background: transparent;
+    border: 0;
+}
+.profile-settings-header .profile-page-intro { margin: 0; }
+.profile-page .profile-settings-grid { grid-template-columns: minmax(0, 1fr); }
+.profile-page .profile-account-actions {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+}
+.profile-page .profile-explore { justify-self: end; }
+.profile-page .profile-contacts > form:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.profile-contacts form button { align-self: flex-start; }
+#contact-email-form button { margin-top: auto; }
+.profile-settings-grid :is(section, form) { scroll-margin-top: 100px; }
+#account-security {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+}
+#account-security > * { grid-column: 1 / -1; min-width: 0; }
+#account-security > div:first-child { grid-column: 1; }
+#account-security #authenticator-add { grid-area: 2 / 2; align-self: end; }
+#account-security #authenticator-options { grid-column: 1; }
+#authenticator-provider { width: 100%; min-height: 44px; }
+#authenticator-qr { background: white; padding: 8px; }
+#account-security :is(h2, .profile-intro) { margin: 0; }
+#account-security button { width: auto; justify-self: start; margin: 0; }
+#account-security [hidden], .profile-settings-grid [role="status"]:empty,
+#authenticator-list:empty { display: none; }
+#authenticator-list { list-style: none; padding: 0; margin: 0; }
+#authenticator-list li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #8797aa38;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+#authenticator-list li[data-state="active"]::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #40bd88;
+    border-radius: 50%;
+}
+#authenticator-list li button { margin-left: auto; }
+:root body.profile-page main :is(.profile-summary, .profile-editor, .profile-contacts > form, #owner-panel) {
+    border-radius: 5px;
+}
+:root body.profile-page main :is(h1, h2, h3, .owner-tools-title) {
+    font-family: inherit;
+    text-transform: none;
+    letter-spacing: -.025em;
+}
+.profile-page main #page-title { font-size: clamp(26px, 3vw, 34px); }
+.profile-page main .profile-editor h2 { font-size: 22px; }
+:root[data-theme="dark"] body.profile-page main {
+    --settings-line: #202532;
+    --settings-panel: #11141c;
+    --settings-accent: #53b5cf;
+    --owner-accent: var(--settings-accent);
+}
+:root[data-theme="dark"] body.profile-page main :is(.profile-summary, .profile-editor, #owner-panel, .profile-section-links a) {
+    background: var(--settings-panel);
+    border: 1px solid var(--settings-line);
+    color: #f3f6fc;
+    box-shadow: none;
+}
+:root[data-theme="dark"] body.profile-page main :is(.profile-contacts > form, #authenticator-list li) {
+    background: #0c0f17;
+    border-color: var(--settings-line);
+}
+:root[data-theme="dark"] body.profile-page main :is(.profile-community, .profile-settings-back, .profile-contacts a, .profile-photo-options summary) {
+    color: var(--settings-accent);
+}
+:root[data-theme="dark"] body.profile-page main :is(.profile-editor button[type="submit"], #authenticator-add) {
+    background: var(--settings-accent);
+    color: #07151e;
+    border-radius: 4px;
+}
+:root[data-theme="dark"] body.profile-page main :is(#signout-everywhere, .profile-logout) {
+    background: #281a24;
+    border: 1px solid #482333;
+    color: #ffbaba;
+    border-radius: 4px;
+}
+:root[data-theme="dark"] #authenticator-list button {
+    background: #1b1f29;
+    color: #eef4ff;
+}
+.profile-page main button:hover:not(:disabled), .profile-section-links a:hover { filter: brightness(1.15); }
+@media (max-width: 720px) {
+    #account-security { grid-template-columns: minmax(0, 1fr); }
+    #account-security #authenticator-add { grid-area: auto; }
+    .profile-page .profile-explore { grid-column: 1 / -1; justify-self: start; }
+}

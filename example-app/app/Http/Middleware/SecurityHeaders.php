@@ -38,7 +38,10 @@ class SecurityHeaders
         if (app()->environment('production') && $request->isSecure()) {
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000');
         }
-        if ($request->is('login', 'register', 'login-register', 'profile', 'api/user')) {
+        if ($request->is(
+            'login', 'register', 'login-register', 'forgot-password', 'reset-password',
+            'profile', 'profile/settings', 'messages', 'messages/*', 'api/user'
+        )) {
             $response->headers->set('Cache-Control', 'no-store, private');
         }
 

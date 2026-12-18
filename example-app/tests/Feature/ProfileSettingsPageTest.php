@@ -20,6 +20,7 @@ class ProfileSettingsPageTest extends TestCase
             ->assertSee('id="profile-bio"', false)
             ->assertSee('id="profile-interests"', false)
             ->assertDontSee('id="social-links-form"', false)
+            ->assertDontSee('id="account-security"', false)
             ->assertDontSee('id="contact-settings"', false);
     }
 
@@ -32,6 +33,10 @@ class ProfileSettingsPageTest extends TestCase
             ->assertDontSee('Make yourself known')
             ->assertSee(route('profile').'#profile-form', false)
             ->assertSee('id="social-links-form"', false)
+            ->assertSee('id="account-security"', false)
+            ->assertSee('Microsoft Authenticator')
+            ->assertSee('Authenticator app (other)')
+            ->assertSee('Sign out of all devices')
             ->assertSee('id="contact-email-form"', false)
             ->assertSee('id="contact-phone-form"', false)
             ->assertSee('id="contact-verify-form"', false)

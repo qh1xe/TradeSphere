@@ -6,8 +6,8 @@
     },
     "devDependencies": {
         "axios": "^1.1.2",
-        "laravel-vite-plugin": "^0.7.2",
-        "vite": "^4.0.0"
+        "laravel-vite-plugin": "^3.2.1",
+        "vite": "^8.4.2"
     },
     "dependencies": {
         "@supabase/supabase-js": "^2.117.1",

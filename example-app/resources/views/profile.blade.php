@@ -21,6 +21,9 @@
     <link rel="stylesheet" href="{{ asset('terminal.css') }}">
     <link rel="stylesheet" href="{{ asset('profile-layout.css') }}">
     @include('partials.theme')
+    @if($settingsPage ?? false)
+        <link rel="stylesheet" href="{{ asset('profile-settings.css') }}">
+    @endif
 </head>
 <body @class(['auth-page', 'terminal-page', 'terminal-info', 'profile-page', 'profile-dashboard' => !($settingsPage ?? false)])>
 @include('partials.terminal-nav')
@@ -31,8 +34,11 @@
         <section class="profile-shell" aria-labelledby="page-title">
             @if($settingsPage ?? false)
             <a class="profile-settings-back" href="{{ route('profile') }}">&larr; Back to my profile</a>
-            <p class="profile-eyebrow">MAKE IT YOURS</p>
-            <h1 id="page-title">Profile &amp; account settings</h1><p class="profile-page-intro">Manage your social links and private account details.</p>
+            <header class="profile-settings-header">
+                <div><p class="profile-eyebrow">MAKE IT YOURS</p>
+            <h1 id="page-title">Profile &amp; account settings</h1><p class="profile-page-intro">Manage your social links and private account details.</p></div>
+                <nav class="profile-section-links" aria-label="Profile settings sections"><a href="{{ route('profile') }}#profile-form">About you</a><a href="#account-security">Account security</a><a href="#contact-settings">Email &amp; phone</a><a href="#social-links-form">Social links</a></nav>
+            </header>
             @else
             <p class="profile-eyebrow">YOUR TRADESPHERE <span>/ TERMINAL IDENTITY</span></p>
             <h1 id="page-title">My profile</h1><p class="profile-page-intro">View your community activity, connections, and course progress.</p>
@@ -153,9 +159,9 @@
                 @endunless
                 @if($settingsPage ?? false)
                 <div class="profile-settings-grid">
-                <header class="profile-settings-header"><div><p class="profile-eyebrow">MAKE IT YOURS</p><h2>Profile &amp; account settings</h2></div><nav class="profile-section-links" aria-label="Profile settings sections"><a href="{{ route('profile') }}#profile-form">About you</a><a href="#contact-settings">Email &amp; phone</a><a href="#social-links-form">Social links</a></nav></header>
+
                 <section id="contact-settings" class="profile-editor profile-contacts" aria-labelledby="contact-heading">
-                    <p class="profile-card-label">PRIVATE ACCOUNT DETAILS</p><h2 id="contact-heading">Email &amp; phone</h2>
+                    <h2 id="contact-heading">Email &amp; phone</h2>
                     <p><a href="{{ route('password.request') }}">Reset your password</a></p>
                     <p class="profile-intro">Only visible to you. Changes require verification before your new contact details become active.</p>
                     <p id="contact-status" role="status" aria-live="polite"></p>
@@ -177,6 +183,31 @@
                         <div class="auth-field"><label for="contact-code">SMS verification code</label><input id="contact-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" minlength="6" maxlength="10" required></div>
                         <button type="submit">Verify phone number</button>
                     </form>
+                </section>
+                <section id="account-security" class="profile-editor" aria-labelledby="account-security-heading">
+                    <div><h2 id="account-security-heading">Account security</h2>
+                        <p class="profile-intro">Only one authenticator can be active. Remove it before switching apps.</p></div>
+                    <p id="account-security-status" role="status"></p>
+                    <button id="authenticator-add" hidden type="button" disabled>Add authenticator app</button>
+                    <div id="authenticator-options" hidden>
+                        <label for="authenticator-provider">Choose an authenticator</label>
+                        <select id="authenticator-provider" required disabled>
+                            <option value="">Select an app</option>
+                            <option value="microsoft">Microsoft Authenticator</option>
+                            <option value="other">Authenticator app (other)</option>
+                        </select>
+                    </div>
+                    <form id="authenticator-setup" hidden>
+                        <p id="authenticator-instructions" aria-live="polite"></p>
+                        <img id="authenticator-qr" width="180" height="180" alt="Authenticator setup QR code">
+                        <p>Setup key <code id="authenticator-secret"></code></p>
+                        <label for="authenticator-code">Six-digit code</label>
+                        <input id="authenticator-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+                        <button type="submit">Verify authenticator</button>
+                        <button id="authenticator-cancel" type="button">Cancel setup</button>
+                    </form>
+                    <ul id="authenticator-list" aria-live="polite"></ul>
+                    <button id="signout-everywhere" type="button">Sign out of all devices</button>
                 </section>
                 <form id="social-links-form" class="profile-editor" aria-labelledby="social-links-heading">
                     <p class="profile-card-label">CONNECTIONS</p><h2 id="social-links-heading">Find me on</h2>

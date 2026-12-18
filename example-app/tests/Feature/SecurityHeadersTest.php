@@ -27,7 +27,10 @@ class SecurityHeadersTest extends TestCase
     public function test_account_pages_cannot_be_cached(): void
     {
         $this->withoutVite();
-        foreach (['/login', '/register', '/login-register', '/profile'] as $path) {
+        foreach ([
+            '/login', '/register', '/login-register', '/forgot-password', '/reset-password',
+            '/profile', '/profile/settings', '/messages', '/messages/11111111-1111-4111-8111-111111111111',
+        ] as $path) {
             $response = $this->get($path)->assertOk();
             $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
         }
