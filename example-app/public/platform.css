@@ -82,7 +82,6 @@ body.terminal-page :is(.platform-label, .terminal-label, .terminal-metrics dd, .
 .terminal-brand-icon.platform-symbol { font-family: 'Material Symbols Outlined'; font-weight: normal; font-size: 24px; }
 @media (min-width: 1101px) {
     body.terminal-info:not(.platform-auth) .terminal-info-layout { grid-template-columns: 288px minmax(0, 1fr); }
-    body.terminal-info .terminal-info-sidebar { padding: 24px; }
     body.terminal-info .terminal-info-main { padding-inline: clamp(24px, 3vw, 40px); }
 }
 .platform-global-search, .platform-header-action { display: none; }
@@ -105,7 +104,6 @@ body.terminal-page :is(.platform-label, .terminal-label, .terminal-metrics dd, .
         font: inherit;
     }
     .terminal-info .platform-header-action { display: inline-flex; }
-    .terminal-info .terminal-info-sidebar { min-height: calc(100dvh - 64px); }
     .terminal-community .community-layout { max-width: none; grid-template-columns: 288px minmax(0, 1fr) minmax(230px, 290px); }
 }
 
