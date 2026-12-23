@@ -152,3 +152,11 @@ body.terminal-page :is(.platform-label, .terminal-label, .terminal-metrics dd, .
 .platform-course-launch #course-status { margin: 0; }
 .platform-course-page #save-status { margin-top: 14px; }
 .platform-course-page .platform-course-disclaimer { margin-top: 20px; }
+
+[data-trader-directory] article { display: flex; flex-direction: column; align-items: flex-start; overflow-wrap: anywhere; }
+[data-trader-directory] .platform-monogram img { width: 48px; height: 48px; object-fit: cover; border-radius: inherit; }
+[data-trader-directory] article a { margin-bottom: 16px; }
+[data-trader-directory] article button { margin-top: auto; }
+[data-trader-directory] button { cursor: pointer; }
+[data-trader-directory] .platform-grid + button { margin-top: 16px; }
+[data-trader-directory] [hidden] { display: none; }

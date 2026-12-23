@@ -404,22 +404,6 @@ if (document.querySelector('#community-posts')) {
             ? 'No trusted traders to display.' : 'Trusted traders are currently unavailable.'));
     }
 
-    function renderPeople() {
-        const container = $('#community-people');
-        container.replaceChildren();
-        for (const person of people.filter(person => person.id !== user?.id)) {
-            const row = element('div', undefined, 'community-person');
-            row.append(memberLink(person.id));
-            row.append(button(follows.includes(person.id) ? 'Following' : 'Follow', async () => {
-                if (requireSignIn()) return;
-                if (follows.includes(person.id)) await result(client.from('follows').delete().eq('follower_id', user.id).eq('followed_id', person.id));
-                else await result(client.from('follows').insert({follower_id: user.id, followed_id: person.id}));
-                await load();
-            }));
-            container.append(row);
-        }
-        if (!container.childElementCount) container.append(element('p', user ? 'No other members yet.' : 'Sign in to discover traders.'));
-    }
     async function load() {
         const current = ++generation;
         const postQuery = client.from('posts').select(postFields);
@@ -444,7 +428,6 @@ if (document.querySelector('#community-posts')) {
         people = data[1];
         follows = data[2].map(follow => follow.followed_id);
         feedLoaded = true;
-        renderPeople();
         renderTrustedTraders();
         render();
     }
@@ -577,7 +560,7 @@ if (document.querySelector('#community-posts')) {
         }
     });
     async function start() {
-        renderPeople(); render();
+        render();
         $('#community-login').hidden = false;
         try {
             client = getSupabase();

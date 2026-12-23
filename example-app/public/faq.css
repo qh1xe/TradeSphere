@@ -1,18 +1,123 @@
-.faq-shell { max-width:1000px; margin:auto; padding:48px 24px 72px; }
-.faq-heading { padding:40px; margin-bottom:36px; border-radius:24px; background:#263f30; }
-.faq-page .faq-heading h1 { color:#fffdf7; margin:12px 0 20px; }
-.faq-heading p { color:#dbe5d8; margin:12px 0 0; }
-.faq-heading .faq-eyebrow { color:#b9cea9; font-size:11px; font-weight:700; letter-spacing:1.6px; }
-.faq-heading .faq-placeholder-note { font-size:13px; }
-.faq-questions h2 { margin:0 0 24px; }
-.faq-item { border:1px solid #e6e0d6; border-radius:14px; background:#fffdf9; margin-bottom:12px; overflow:hidden; }
-.faq-item summary { padding:22px 24px; cursor:pointer; font-size:17px; font-weight:600; line-height:1.5; }
-.faq-item summary:hover { background:#eef2e8; }
-.faq-item summary:focus-visible { outline:3px solid #6b8961; outline-offset:-4px; }
-.faq-item p { padding:0 24px 24px; margin:0; color:#647368; }
-.faq-contact { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px; padding:28px; margin-top:32px; background:#e6eddd; border-radius:18px; }
-.faq-contact h2 { margin:0 0 8px; }
-.faq-contact p { margin:0; color:#647368; }
-:root body.faq-page main .faq-contact a { padding:12px 20px; border-radius:9px; background:#31523c; color:#fff; text-decoration:none; font-weight:600; }
-body.faq-page main .faq-contact a:hover { background:#23422e; }
-@media(max-width:600px) { .faq-shell { padding:24px 16px 40px; } .faq-heading { padding:28px 24px; border-radius:18px; } .faq-item summary { padding:20px 18px; } .faq-item p { padding:0 18px 20px; } }
+body.terminal-info main.faq {
+    --edge: 1px solid color-mix(in srgb, var(--terminal-line) 60%, var(--terminal-panel));
+    max-width: 990px;
+    padding: clamp(24px, 3vw, 36px) clamp(14px, 5vw, 48px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 24px;
+}
+.faq .platform-label {
+    display: inline-block;
+    background: var(--terminal-soft);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+.faq .platform-label::before { content: "\2022  "; }
+body.terminal-info main.faq h1 {
+    margin: 10px 0;
+    font-size: clamp(28px, 3vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -.03em;
+    color: var(--terminal-ink);
+}
+main.faq p { margin: 0; line-height: 1.6; }
+.faq header p { max-width: 68ch; font-size: 16px; }
+.faq :is(.faq-tools, section, aside) {
+    background: var(--terminal-panel);
+    border: var(--edge);
+    border-radius: 5px;
+}
+.faq-tools { padding: 16px; margin-block: 6px; }
+.faq-tools label { display: flex; align-items: center; position: relative; }
+.faq-tools label span { position: absolute; left: 12px; font-size: 18px; pointer-events: none; }
+.faq-tools input {
+    width: 100%;
+    min-width: 0;
+    background: var(--terminal-bg);
+    color: var(--terminal-ink);
+    border: var(--edge);
+    padding: 10px 12px 10px 36px;
+    font: inherit;
+    border-radius: 4px;
+}
+.faq-tools input::placeholder { color: var(--terminal-muted); }
+.faq-tools div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.faq-tools button {
+    flex: auto;
+    font: 500 12px/1.5 'JetBrains Mono', monospace;
+    padding: 6px 9px;
+    border: var(--edge);
+    border-radius: 4px;
+    background: var(--terminal-input);
+    color: var(--terminal-ink);
+    cursor: pointer;
+}
+.faq-tools button[aria-pressed=true] {
+    background: var(--terminal-button);
+    color: var(--terminal-on-button);
+}
+.faq :is(button, a):hover { border-color: var(--terminal-accent); }
+.faq :focus-visible { outline: 2px solid var(--terminal-accent); outline-offset: 1px; }
+body.terminal-info main.faq h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: var(--terminal-ink);
+    font-size: 18px;
+    line-height: 1.3;
+}
+.faq section h2 {
+    padding: 14px 16px;
+    background: color-mix(in srgb, var(--terminal-input) 35%, transparent);
+}
+.faq section h2::before {
+    content: "";
+    flex: 0 0 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--terminal-accent);
+}
+.faq section:nth-of-type(2) h2::before { background: #64dba5; }
+.faq section:nth-of-type(3) h2::before { background: #59ccbf; }
+.faq small {
+    margin-left: auto;
+    white-space: nowrap;
+    color: var(--terminal-muted);
+    font: 500 11px 'JetBrains Mono', monospace;
+}
+.faq details { border-top: var(--edge); }
+.faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    padding: 12px 20px 12px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--terminal-accent); }
+.faq summary::after {
+    content: "";
+    flex: 0 0 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.faq details[open] summary::after { transform: rotate(225deg); color: var(--terminal-accent); }
+.faq details p { padding: 0 16px 14px; }
+.faq aside { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 24px; margin-top: 6px; }
+.faq aside div { flex: 1 1 360px; }
+.faq aside p { margin-top: 6px; }
+main.faq aside a { border-radius: 5px; }
+@media (max-width: 600px) {
+    .faq-tools button { min-height: 42px; }
+    .faq aside { padding: 16px; }
+    .faq aside a { flex: auto; }
+    .faq small { white-space: normal; text-align: right; }
+}

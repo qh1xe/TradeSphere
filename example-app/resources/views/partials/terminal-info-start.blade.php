@@ -15,6 +15,10 @@
     @endif
     @vite('resources/js/app.js')
     @include('partials.theme')
+    @if(request()->routeIs('faq'))
+      <link rel="stylesheet" href="{{ asset('faq.css') }}">
+      <script defer nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" src="{{ asset('faq.js') }}"></script>
+    @endif
 </head>
 <body class="terminal-page terminal-info">
 @include('partials.terminal-nav')

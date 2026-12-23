@@ -141,10 +141,7 @@
     <div data-popular-communities><p>Loading popular communities…</p></div>
   </section>
   <section class="community-note"><span class="community-eyebrow">GROW YOUR KNOWLEDGE</span><h2>New to trading? Start here.</h2><p>Build a stronger foundation with our trading lessons.</p><a href="{{ url('learn-to-trade') }}">Explore learning ↗</a></section>
-  <details class="discovery-card terminal-people">
-    <summary>Discover traders</summary>
-    <div id="community-people"></div>
-  </details>
+  <a class="discover-traders-action" href="{{ route('traders') }}">Discover traders <span aria-hidden="true">→</span></a>
   <p class="community-guidance">Keep it constructive. Share your reasoning, respect different perspectives, and help others learn.</p>
 </aside>
 </main>

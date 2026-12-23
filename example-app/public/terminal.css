@@ -241,8 +241,29 @@ body.terminal-page {
 .terminal-community :is(.discovery-card button:hover, .discovery-card button[aria-pressed="true"], .community-post-actions button:hover) { background: var(--terminal-soft); }
 .terminal-community :is(.community-post-actions button[aria-pressed="true"], #community-topics [aria-pressed="true"]) { background: var(--terminal-button); color: var(--terminal-on-button); }
 .terminal-community .community-discover { grid-column: 3; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
-.terminal-community .terminal-people summary { cursor: pointer; font-weight: 700; }
-.terminal-community .terminal-people #community-people { margin-top: 12px; }
+.terminal-community .community-discover a.discover-traders-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--terminal-button);
+    color: var(--terminal-on-button);
+    font-weight: 700;
+    text-decoration: none;
+}
+.terminal-community .community-discover a.discover-traders-action:hover {
+    background: color-mix(in srgb, var(--terminal-button) 90%, var(--terminal-ink));
+}
+.terminal-community .discover-traders-action:focus-visible {
+    outline: 2px solid var(--terminal-accent);
+    outline-offset: 3px;
+}
+.terminal-community .discover-traders-action span { font-size: 1.25em; line-height: 1; }
 .terminal-community [data-learning-note]:empty { display: none; }
 .terminal-community :is(.discovery-card, .community-note) {
     margin: 0;

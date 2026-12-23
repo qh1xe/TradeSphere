@@ -56,6 +56,7 @@ Route::view('/reset-password', 'password-recovery', ['reset' => true])->name('pa
 Route::get('/members/{member}', fn (string $member) => view('member', ['member' => $member]))
     ->whereUuid('member')->name('member');
 
+Route::view('/discover-traders', 'discover-traders')->name('traders');
 Route::view('/questions-answers', 'community', ['questionsPage' => true])->name('questions');
 Route::view('/mentors', 'mentors')->name('mentors');
 Route::view('/guidelines', 'guidelines')->name('guidelines');
